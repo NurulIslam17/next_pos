@@ -238,7 +238,12 @@ export default function Products() {
                                     <td className="px-4 py-3">
                                         <ProductPhoto image={product.images?.[0]} className="h-10 w-10 rounded object-cover ring-1 ring-slate-200" />
                                     </td>
-                                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{product.sku}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">
+                                        {product.sku}
+                                        {product.is_new && (
+                                            <span title="New" className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 align-middle font-sans text-[10px] font-semibold uppercase leading-none text-amber-700">N</span>
+                                        )}
+                                    </td>
                                     <td className="px-4 py-3 font-medium whitespace-nowrap">{product.name}</td>
                                     <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.category ?? '—'}</td>
                                     <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.brand ?? '—'}</td>
