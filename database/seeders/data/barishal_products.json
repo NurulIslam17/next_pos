@@ -3,918 +3,1224 @@
   "name": "হালিম বাটি",
   "sku": "BA26091064",
   "cost_price": 35.0,
-  "price": 35.0
+  "price": 35.0,
+  "created_at": "2026-09-02 16:31:54",
+  "updated_at": "2026-09-02 16:31:54"
  },
  {
   "name": "লা ইলাহা",
   "sku": "BA26091331",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-09-02 16:23:18",
+  "updated_at": "2026-09-02 16:23:18"
  },
  {
   "name": "মিডিয়াম প্লেট",
   "sku": "BA26092478",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-09-02 16:29:25",
+  "updated_at": "2026-09-02 16:29:25"
  },
  {
   "name": "সানকী",
   "sku": "BA26093033",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-09-02 15:56:01",
+  "updated_at": "2026-09-02 15:56:01"
  },
  {
   "name": "ওয়াল পাতা",
   "sku": "BA26093314",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-09-02 16:05:06",
+  "updated_at": "2026-09-02 16:05:06"
  },
  {
   "name": "লবন বাটি",
   "sku": "BA26093521",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-09-02 16:10:24",
+  "updated_at": "2026-09-02 16:10:24"
  },
  {
   "name": "তাওয়া",
   "sku": "BA26093597",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-09-02 16:12:49",
+  "updated_at": "2026-09-02 16:12:49"
  },
  {
   "name": "কড়াই",
   "sku": "BA26093694",
   "cost_price": 120.0,
-  "price": 120.0
+  "price": 120.0,
+  "created_at": "2026-09-02 15:45:17",
+  "updated_at": "2026-09-02 15:45:17"
  },
  {
   "name": "নকশী বেড কভার",
   "sku": "BA26094224",
   "cost_price": 1820.0,
-  "price": 1820.0
+  "price": 1820.0,
+  "created_at": "2026-09-22 10:01:16",
+  "updated_at": "2026-09-22 10:01:16"
  },
  {
   "name": "জগ",
   "sku": "BA26094521",
   "cost_price": 180.0,
-  "price": 180.0
+  "price": 180.0,
+  "created_at": "2026-09-02 16:01:30",
+  "updated_at": "2026-09-02 16:01:30"
  },
  {
   "name": "বাটনা ও কাট",
   "sku": "BA26095258",
   "cost_price": 120.0,
-  "price": 120.0
+  "price": 120.0,
+  "created_at": "2026-09-02 15:49:12",
+  "updated_at": "2026-09-02 15:49:12"
  },
  {
   "name": "মাটির মগ",
   "sku": "BA26095317",
   "cost_price": 60.0,
-  "price": 60.0
+  "price": 60.0,
+  "created_at": "2026-09-02 15:58:40",
+  "updated_at": "2026-09-02 15:58:40"
  },
  {
   "name": "দুই বাটি সেট",
   "sku": "BA26095544",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-09-02 16:26:13",
+  "updated_at": "2026-09-02 16:26:13"
  },
  {
   "name": "কারী পাতিল ৩ পিচ সেট",
   "sku": "BA26095736",
   "cost_price": 450.0,
-  "price": 450.0
+  "price": 450.0,
+  "created_at": "2026-09-02 15:43:52",
+  "updated_at": "2026-09-02 15:43:52"
  },
  {
   "name": "ব্যাংক",
   "sku": "BA26098611",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-09-02 15:51:24",
+  "updated_at": "2026-09-02 15:51:24"
  },
  {
   "name": "prantik muri",
   "sku": "BA26099506",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-09-02 13:20:58",
+  "updated_at": "2026-09-02 13:20:58"
  },
  {
   "name": "ট্রে",
   "sku": "BA26099614",
   "cost_price": 120.0,
-  "price": 120.0
+  "price": 120.0,
+  "created_at": "2026-09-02 16:08:08",
+  "updated_at": "2026-09-02 16:08:08"
  },
  {
   "name": "Three Piece",
   "sku": "PB-01",
   "cost_price": 1620.0,
-  "price": 1620.0
+  "price": 1620.0,
+  "created_at": "2026-07-07 09:34:00",
+  "updated_at": "2026-07-07 09:34:00"
  },
  {
   "name": "Two Piece",
   "sku": "PB-02",
   "cost_price": 1620.0,
-  "price": 1620.0
+  "price": 1620.0,
+  "created_at": "2026-07-07 09:35:26",
+  "updated_at": "2026-07-07 09:35:26"
  },
  {
   "name": "Bed Cover",
   "sku": "PB-03",
   "cost_price": 1850.0,
-  "price": 1850.0
+  "price": 1850.0,
+  "created_at": "2026-07-07 09:36:54",
+  "updated_at": "2026-07-07 09:36:54"
  },
  {
   "name": "Three Piece Gujrati",
   "sku": "PB-04",
   "cost_price": 1890.0,
-  "price": 1890.0
+  "price": 1890.0,
+  "created_at": "2026-07-07 09:40:16",
+  "updated_at": "2026-07-07 09:40:16"
  },
  {
   "name": "Aplik p",
   "sku": "PB-05",
   "cost_price": 1890.0,
-  "price": 1890.0
+  "price": 1890.0,
+  "created_at": "2026-07-07 09:42:40",
+  "updated_at": "2026-07-07 09:42:40"
  },
  {
   "name": "Noksi katha",
   "sku": "PB-06",
   "cost_price": 3240.0,
-  "price": 3240.0
+  "price": 3240.0,
+  "created_at": "2026-07-07 09:44:51",
+  "updated_at": "2026-07-07 09:44:51"
  },
  {
   "name": "Rans Royal Long wallet",
   "sku": "PB-07",
   "cost_price": 1550.0,
-  "price": 1550.0
+  "price": 1550.0,
+  "created_at": "2026-07-07 09:56:05",
+  "updated_at": "2026-07-07 09:56:05"
  },
  {
   "name": "Rans Elegant Long wallet",
   "sku": "PB-08",
   "cost_price": 1300.0,
-  "price": 1300.0
+  "price": 1300.0,
+  "created_at": "2026-07-07 09:57:17",
+  "updated_at": "2026-07-07 09:57:17"
  },
  {
   "name": "Rans Prime Long wallet",
   "sku": "PB-09",
   "cost_price": 1550.0,
-  "price": 1550.0
+  "price": 1550.0,
+  "created_at": "2026-07-07 09:58:21",
+  "updated_at": "2026-07-07 09:58:21"
  },
  {
   "name": "Rans Navarro Long wallet",
   "sku": "PB-10",
   "cost_price": 1300.0,
-  "price": 1300.0
+  "price": 1300.0,
+  "created_at": "2026-07-07 10:00:06",
+  "updated_at": "2026-07-07 10:00:06"
  },
  {
   "name": "লাভ ট্রে",
   "sku": "PB-100",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-09 17:27:29",
+  "updated_at": "2026-07-09 17:27:29"
  },
  {
   "name": "ওয়াল শোপিচ পাট",
   "sku": "PB-101",
   "cost_price": 600.0,
-  "price": 600.0
+  "price": 600.0,
+  "created_at": "2026-07-09 17:29:15",
+  "updated_at": "2026-07-09 17:29:15"
  },
  {
   "name": "ওয়াল শোপিচ মাছ",
   "sku": "PB-102",
   "cost_price": 800.0,
-  "price": 800.0
+  "price": 800.0,
+  "created_at": "2026-07-09 17:30:20",
+  "updated_at": "2026-07-09 17:30:20"
  },
  {
   "name": "ওয়াল শোপিচ ফুল",
   "sku": "PB-103",
   "cost_price": 800.0,
-  "price": 800.0
+  "price": 800.0,
+  "created_at": "2026-07-09 17:31:10",
+  "updated_at": "2026-07-09 17:31:10"
  },
  {
   "name": "ওয়াল শোপিচ কেনভাস",
   "sku": "PB-104",
   "cost_price": 700.0,
-  "price": 700.0
+  "price": 700.0,
+  "created_at": "2026-07-09 17:32:06",
+  "updated_at": "2026-07-09 17:32:06"
  },
  {
   "name": "খেলনা পতুল",
   "sku": "PB-105",
   "cost_price": 20.0,
-  "price": 20.0
+  "price": 20.0,
+  "created_at": "2026-07-09 17:33:25",
+  "updated_at": "2026-07-09 17:33:25"
  },
  {
   "name": "পামিস",
   "sku": "PB-106",
   "cost_price": 20.0,
-  "price": 20.0
+  "price": 20.0,
+  "created_at": "2026-07-09 17:34:21",
+  "updated_at": "2026-07-09 17:34:21"
  },
  {
   "name": "আল্লাহু",
   "sku": "PB-107",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-07-09 17:35:17",
+  "updated_at": "2026-07-09 17:35:17"
  },
  {
   "name": "নকশি কাথা",
   "sku": "PB-108",
   "cost_price": 3100.0,
-  "price": 3100.0
+  "price": 3100.0,
+  "created_at": "2026-07-09 17:37:27",
+  "updated_at": "2026-07-09 17:37:27"
  },
  {
   "name": "নকশি বিচানা চাদর",
   "sku": "PB-109",
   "cost_price": 2800.0,
-  "price": 2800.0
+  "price": 2800.0,
+  "created_at": "2026-07-09 17:38:27",
+  "updated_at": "2026-07-09 17:38:27"
  },
  {
   "name": "Rans Suprime Long wallet",
   "sku": "PB-11",
   "cost_price": 1500.0,
-  "price": 1500.0
+  "price": 1500.0,
+  "created_at": "2026-07-07 10:01:37",
+  "updated_at": "2026-07-07 10:01:37"
  },
  {
   "name": "নকশি বিচানা চাদর হলুদ",
   "sku": "PB-110",
   "cost_price": 1800.0,
-  "price": 1800.0
+  "price": 1800.0,
+  "created_at": "2026-07-09 17:39:35",
+  "updated_at": "2026-07-09 17:39:35"
  },
  {
   "name": "নকশি কাথা",
   "sku": "PB-111",
   "cost_price": 8400.0,
-  "price": 8400.0
+  "price": 8400.0,
+  "created_at": "2026-07-09 17:40:59",
+  "updated_at": "2026-07-09 17:40:59"
  },
  {
   "name": "Two Piece",
   "sku": "PB-112",
   "cost_price": 2160.0,
-  "price": 2160.0
+  "price": 2160.0,
+  "created_at": "2026-07-09 17:42:16",
+  "updated_at": "2026-07-09 17:42:16"
  },
  {
   "name": "one piece",
   "sku": "PB-113",
   "cost_price": 1080.0,
-  "price": 1080.0
+  "price": 1080.0,
+  "created_at": "2026-07-09 17:43:50",
+  "updated_at": "2026-07-09 17:43:50"
  },
  {
   "name": "monipuri ghamsa",
   "sku": "PB-114",
   "cost_price": 270.0,
-  "price": 270.0
+  "price": 270.0,
+  "created_at": "2026-07-12 16:38:55",
+  "updated_at": "2026-07-12 16:38:55"
  },
  {
   "name": "Rans Aura Short wallet",
   "sku": "PB-12",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-07 10:02:40",
+  "updated_at": "2026-07-07 10:02:40"
  },
  {
   "name": "Rans Tactiq Short wallet",
   "sku": "PB-13",
   "cost_price": 520.0,
-  "price": 520.0
+  "price": 520.0,
+  "created_at": "2026-07-07 10:04:24",
+  "updated_at": "2026-07-07 10:04:24"
  },
  {
   "name": "Rans Holdet Cart Holder",
   "sku": "PB-14",
   "cost_price": 450.0,
-  "price": 450.0
+  "price": 450.0,
+  "created_at": "2026-07-07 10:05:34",
+  "updated_at": "2026-07-07 10:05:34"
  },
  {
   "name": "Rans Corco Belt",
   "sku": "PB-15",
   "cost_price": 1100.0,
-  "price": 1100.0
+  "price": 1100.0,
+  "created_at": "2026-07-07 10:06:48",
+  "updated_at": "2026-07-07 10:06:48"
  },
  {
   "name": "Rans Jet Black Belt",
   "sku": "PB-16",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-07 10:08:02",
+  "updated_at": "2026-07-07 10:08:02"
  },
  {
   "name": "Rans Mesh Belt",
   "sku": "PB-17",
   "cost_price": 1150.0,
-  "price": 1150.0
+  "price": 1150.0,
+  "created_at": "2026-07-07 10:09:22",
+  "updated_at": "2026-07-07 10:09:22"
  },
  {
   "name": "Rans Reverse Belt",
   "sku": "PB-18",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-07 10:10:20",
+  "updated_at": "2026-07-07 10:10:20"
  },
  {
   "name": "Rans Minor Small Combo",
   "sku": "PB-19",
   "cost_price": 2225.0,
-  "price": 2225.0
+  "price": 2225.0,
+  "created_at": "2026-07-07 10:11:31",
+  "updated_at": "2026-07-07 10:11:31"
  },
  {
   "name": "Rans Mega Big Combo",
   "sku": "PB-20",
   "cost_price": 3300.0,
-  "price": 3300.0
+  "price": 3300.0,
+  "created_at": "2026-07-07 10:12:37",
+  "updated_at": "2026-07-07 10:12:37"
  },
  {
   "name": "Satoranje 4'*6'",
   "sku": "PB-21",
   "cost_price": 3640.0,
-  "price": 3640.0
+  "price": 3640.0,
+  "created_at": "2026-07-07 10:26:41",
+  "updated_at": "2026-07-07 10:26:41"
  },
  {
   "name": "Satoranje 3'*5'",
   "sku": "PB-22",
   "cost_price": 2150.0,
-  "price": 2150.0
+  "price": 2150.0,
+  "created_at": "2026-07-07 10:30:22",
+  "updated_at": "2026-07-07 10:30:22"
  },
  {
   "name": "Satoranje Mate Print",
   "sku": "PB-23",
   "cost_price": 1040.0,
-  "price": 1040.0
+  "price": 1040.0,
+  "created_at": "2026-07-07 10:31:57",
+  "updated_at": "2026-07-07 10:31:57"
  },
  {
   "name": "Satoranje Table Mate Jamdani",
   "sku": "PB-24",
   "cost_price": 1320.0,
-  "price": 1320.0
+  "price": 1320.0,
+  "created_at": "2026-07-07 10:33:22",
+  "updated_at": "2026-07-07 10:33:22"
  },
  {
   "name": "Satoranje Round Mate 36\"",
   "sku": "PB-25",
   "cost_price": 1280.0,
-  "price": 1280.0
+  "price": 1280.0,
+  "created_at": "2026-07-07 10:34:46",
+  "updated_at": "2026-07-07 10:34:46"
  },
  {
   "name": "Satoranje Round Mate 11\"",
   "sku": "PB-26",
   "cost_price": 135.0,
-  "price": 135.0
+  "price": 135.0,
+  "created_at": "2026-07-07 10:39:08",
+  "updated_at": "2026-07-07 10:39:08"
  },
  {
   "name": "Satoranje 2'*3'",
   "sku": "PB-27",
   "cost_price": 740.0,
-  "price": 740.0
+  "price": 740.0,
+  "created_at": "2026-07-07 10:41:01",
+  "updated_at": "2026-07-07 10:41:01"
  },
  {
   "name": "Satoranje Paposh 18\"*24\"",
   "sku": "PB-28",
   "cost_price": 445.0,
-  "price": 445.0
+  "price": 445.0,
+  "created_at": "2026-07-07 10:42:48",
+  "updated_at": "2026-07-07 10:42:48"
  },
  {
   "name": "Satoranje Paposh 18\"*28\"",
   "sku": "PB-29",
   "cost_price": 550.0,
-  "price": 550.0
+  "price": 550.0,
+  "created_at": "2026-07-07 10:44:16",
+  "updated_at": "2026-07-07 10:44:16"
  },
  {
   "name": "Satoranje Whall mate",
   "sku": "PB-30",
   "cost_price": 1980.0,
-  "price": 1980.0
+  "price": 1980.0,
+  "created_at": "2026-07-07 10:45:42",
+  "updated_at": "2026-07-07 10:45:42"
  },
  {
   "name": "Satoranje Table Ranar",
   "sku": "PB-31",
   "cost_price": 870.0,
-  "price": 870.0
+  "price": 870.0,
+  "created_at": "2026-07-07 10:47:05",
+  "updated_at": "2026-07-07 10:47:05"
  },
  {
   "name": "Noksi katha",
   "sku": "PB-32",
   "cost_price": 4550.0,
-  "price": 4550.0
+  "price": 4550.0,
+  "created_at": "2026-07-07 16:08:12",
+  "updated_at": "2026-07-07 16:08:12"
  },
  {
   "name": "Bed Sit Cover",
   "sku": "PB-33",
   "cost_price": 3900.0,
-  "price": 3900.0
+  "price": 3900.0,
+  "created_at": "2026-07-07 16:09:45",
+  "updated_at": "2026-07-07 16:09:45"
  },
  {
   "name": "Baxi two Piece",
   "sku": "PB-34",
   "cost_price": 3120.0,
-  "price": 3120.0
+  "price": 3120.0,
+  "created_at": "2026-07-07 16:11:03",
+  "updated_at": "2026-07-07 16:11:03"
  },
  {
   "name": "Sami Bolaka Three Piece",
   "sku": "PB-35",
   "cost_price": 3120.0,
-  "price": 3120.0
+  "price": 3120.0,
+  "created_at": "2026-07-07 16:12:25",
+  "updated_at": "2026-07-07 16:12:25"
  },
  {
   "name": "Khadi Two Piece",
   "sku": "PB-36",
   "cost_price": 2870.0,
-  "price": 2870.0
+  "price": 2870.0,
+  "created_at": "2026-07-07 16:15:07",
+  "updated_at": "2026-07-07 16:15:07"
  },
  {
   "name": "Supary pathar plate",
   "sku": "PB-37",
   "cost_price": 150.0,
-  "price": 150.0
+  "price": 150.0,
+  "created_at": "2026-07-07 16:18:37",
+  "updated_at": "2026-07-07 16:18:37"
  },
  {
   "name": "Prantik Muri",
   "sku": "PB-38",
   "cost_price": 110.0,
-  "price": 110.0
+  "price": 110.0,
+  "created_at": "2026-07-07 16:21:40",
+  "updated_at": "2026-07-07 16:21:40"
  },
  {
   "name": "Choul vaza",
   "sku": "PB-39",
   "cost_price": 110.0,
-  "price": 110.0
+  "price": 110.0,
+  "created_at": "2026-07-07 16:23:33",
+  "updated_at": "2026-07-07 16:23:33"
  },
  {
   "name": "Three Piece",
   "sku": "PB-40",
   "cost_price": 2350.0,
-  "price": 2350.0
+  "price": 2350.0,
+  "created_at": "2026-07-07 16:26:01",
+  "updated_at": "2026-07-07 16:26:01"
  },
  {
   "name": "Three Piece+one piece-3",
   "sku": "PB-41",
   "cost_price": 1950.0,
-  "price": 1950.0
+  "price": 1950.0,
+  "created_at": "2026-07-08 09:36:44",
+  "updated_at": "2026-07-08 09:36:44"
  },
  {
   "name": "Three Piece+two piece 1",
   "sku": "PB-42",
   "cost_price": 3000.0,
-  "price": 3000.0
+  "price": 3000.0,
+  "created_at": "2026-07-08 09:38:10",
+  "updated_at": "2026-07-08 09:38:10"
  },
  {
   "name": "Three Piece+two piece 3",
   "sku": "PB-43",
   "cost_price": 1050.0,
-  "price": 1050.0
+  "price": 1050.0,
+  "created_at": "2026-07-08 09:39:41",
+  "updated_at": "2026-07-08 09:39:41"
  },
  {
   "name": "one piece",
   "sku": "PB-44",
   "cost_price": 875.0,
-  "price": 875.0
+  "price": 875.0,
+  "created_at": "2026-07-08 09:41:18",
+  "updated_at": "2026-07-08 09:41:18"
  },
  {
   "name": "one piece",
   "sku": "PB-45",
   "cost_price": 1300.0,
-  "price": 1300.0
+  "price": 1300.0,
+  "created_at": "2026-07-08 09:42:32",
+  "updated_at": "2026-07-08 09:42:32"
  },
  {
   "name": "one piece",
   "sku": "PB-46",
   "cost_price": 560.0,
-  "price": 560.0
+  "price": 560.0,
+  "created_at": "2026-07-08 09:43:39",
+  "updated_at": "2026-07-08 09:43:39"
  },
  {
   "name": "Bet Sit",
   "sku": "PB-47",
   "cost_price": 1500.0,
-  "price": 1500.0
+  "price": 1500.0,
+  "created_at": "2026-07-08 09:44:54",
+  "updated_at": "2026-07-08 09:44:54"
  },
  {
   "name": "Three Piece",
   "sku": "PB-48",
   "cost_price": 2500.0,
-  "price": 2500.0
+  "price": 2500.0,
+  "created_at": "2026-07-08 09:46:09",
+  "updated_at": "2026-07-08 09:46:09"
  },
  {
   "name": "kashar plate 10\" 507g",
   "sku": "PB-49",
   "cost_price": 3165.0,
-  "price": 3165.0
+  "price": 3165.0,
+  "created_at": "2026-07-08 09:48:38",
+  "updated_at": "2026-07-08 09:48:38"
  },
  {
   "name": "kashar plate 10\" 440g",
   "sku": "PB-49-b",
   "cost_price": 2750.0,
-  "price": 2750.0
+  "price": 2750.0,
+  "created_at": "2026-07-08 09:51:31",
+  "updated_at": "2026-07-08 09:51:31"
  },
  {
   "name": "kashar plate 9\" 423g",
   "sku": "PB-50-A",
   "cost_price": 2540.0,
-  "price": 2540.0
+  "price": 2540.0,
+  "created_at": "2026-07-08 09:53:41",
+  "updated_at": "2026-07-08 09:53:41"
  },
  {
   "name": "kashar plate 9\" 378g",
   "sku": "PB-50-B",
   "cost_price": 2355.0,
-  "price": 2355.0
+  "price": 2355.0,
+  "created_at": "2026-07-08 09:55:15",
+  "updated_at": "2026-07-08 09:55:15"
  },
  {
   "name": "kashar Glass  332g",
   "sku": "PB-51-A",
   "cost_price": 2065.0,
-  "price": 2065.0
+  "price": 2065.0,
+  "created_at": "2026-07-08 09:57:04",
+  "updated_at": "2026-07-08 09:57:04"
  },
  {
   "name": "kashar Glass  325g",
   "sku": "PB-51-B",
   "cost_price": 2030.0,
-  "price": 2030.0
+  "price": 2030.0,
+  "created_at": "2026-07-08 09:58:50",
+  "updated_at": "2026-07-08 09:58:50"
  },
  {
   "name": "kashar towel Glass  416g",
   "sku": "PB-52-A",
   "cost_price": 2600.0,
-  "price": 2600.0
+  "price": 2600.0,
+  "created_at": "2026-07-08 10:02:23",
+  "updated_at": "2026-07-08 10:02:23"
  },
  {
   "name": "kashar towel Glass  372g",
   "sku": "PB-52-B",
   "cost_price": 2325.0,
-  "price": 2325.0
+  "price": 2325.0,
+  "created_at": "2026-07-08 10:05:22",
+  "updated_at": "2026-07-08 10:05:22"
  },
  {
   "name": "kashar towel Glass  428g",
   "sku": "PB-52-C",
   "cost_price": 2675.0,
-  "price": 2675.0
+  "price": 2675.0,
+  "created_at": "2026-07-08 10:06:47",
+  "updated_at": "2026-07-08 10:06:47"
  },
  {
   "name": "kashar towel Glass  416g",
   "sku": "PB-52-D",
   "cost_price": 2600.0,
-  "price": 2600.0
+  "price": 2600.0,
+  "created_at": "2026-07-08 10:08:01",
+  "updated_at": "2026-07-08 10:08:01"
  },
  {
   "name": "petal Handel mug 458g",
   "sku": "PB-53-A",
   "cost_price": 1645.0,
-  "price": 1645.0
+  "price": 1645.0,
+  "created_at": "2026-07-08 10:13:03",
+  "updated_at": "2026-07-08 10:13:03"
  },
  {
   "name": "petal Handel mug 414g",
   "sku": "PB-53-B",
   "cost_price": 1490.0,
-  "price": 1490.0
+  "price": 1490.0,
+  "created_at": "2026-07-08 10:14:18",
+  "updated_at": "2026-07-08 10:14:18"
  },
  {
   "name": "petal Handel mug 342g",
   "sku": "PB-53-C",
   "cost_price": 1230.0,
-  "price": 1230.0
+  "price": 1230.0,
+  "created_at": "2026-07-08 10:15:21",
+  "updated_at": "2026-07-08 10:15:21"
  },
  {
   "name": "petal Handel mug 334g",
   "sku": "PB-53-D",
   "cost_price": 1200.0,
-  "price": 1200.0
+  "price": 1200.0,
+  "created_at": "2026-07-08 10:16:40",
+  "updated_at": "2026-07-08 10:16:40"
  },
  {
   "name": "petal Small mug 236g",
   "sku": "PB-54-A",
   "cost_price": 850.0,
-  "price": 850.0
+  "price": 850.0,
+  "created_at": "2026-07-08 10:18:02",
+  "updated_at": "2026-07-08 10:18:02"
  },
  {
   "name": "petal Small mug 244g",
   "sku": "PB-54-B",
   "cost_price": 875.0,
-  "price": 875.0
+  "price": 875.0,
+  "created_at": "2026-07-08 10:19:14",
+  "updated_at": "2026-07-08 10:19:14"
  },
  {
   "name": "kashar BOWL  225g",
   "sku": "PB-55-A",
   "cost_price": 1405.0,
-  "price": 1405.0
+  "price": 1405.0,
+  "created_at": "2026-07-08 10:22:04",
+  "updated_at": "2026-07-08 10:22:04"
  },
  {
   "name": "kashar BOWL  212g",
   "sku": "PB-55-B",
   "cost_price": 1325.0,
-  "price": 1325.0
+  "price": 1325.0,
+  "created_at": "2026-07-08 10:23:06",
+  "updated_at": "2026-07-08 10:23:06"
  },
  {
   "name": "kashar BOWL  230g",
   "sku": "PB-55-C",
   "cost_price": 1435.0,
-  "price": 1435.0
+  "price": 1435.0,
+  "created_at": "2026-07-08 10:24:09",
+  "updated_at": "2026-07-08 10:24:09"
  },
  {
   "name": "petal Plate 500g",
   "sku": "PB-56-A",
   "cost_price": 1800.0,
-  "price": 1800.0
+  "price": 1800.0,
+  "created_at": "2026-07-08 10:26:12",
+  "updated_at": "2026-07-08 10:26:12"
  },
  {
   "name": "petal Plate 460g",
   "sku": "PB-56-B",
   "cost_price": 1655.0,
-  "price": 1655.0
+  "price": 1655.0,
+  "created_at": "2026-07-08 10:27:06",
+  "updated_at": "2026-07-08 10:27:06"
  },
  {
   "name": "petal Plate 480g",
   "sku": "PB-56-C",
   "cost_price": 1728.0,
-  "price": 1728.0
+  "price": 1728.0,
+  "created_at": "2026-07-08 10:28:14",
+  "updated_at": "2026-07-08 10:28:14"
  },
  {
   "name": "petal Plate 430g",
   "sku": "PB-56-D",
   "cost_price": 1545.0,
-  "price": 1545.0
+  "price": 1545.0,
+  "created_at": "2026-07-08 10:29:27",
+  "updated_at": "2026-07-08 10:29:27"
  },
  {
   "name": "Petal Glass 485g",
   "sku": "PB-57-A",
   "cost_price": 1745.0,
-  "price": 1745.0
+  "price": 1745.0,
+  "created_at": "2026-07-08 10:30:53",
+  "updated_at": "2026-07-08 10:30:53"
  },
  {
   "name": "petal Glass 420g",
   "sku": "PB-57-B",
   "cost_price": 1510.0,
-  "price": 1510.0
+  "price": 1510.0,
+  "created_at": "2026-07-08 10:31:58",
+  "updated_at": "2026-07-08 10:31:58"
  },
  {
   "name": "petal Glass 400g",
   "sku": "PB-57-C",
   "cost_price": 1440.0,
-  "price": 1440.0
+  "price": 1440.0,
+  "created_at": "2026-07-08 10:33:22",
+  "updated_at": "2026-07-08 10:33:22"
  },
  {
   "name": "Petal BOWL  210g",
   "sku": "PB-58-A",
   "cost_price": 775.0,
-  "price": 775.0
+  "price": 775.0,
+  "created_at": "2026-07-08 10:34:37",
+  "updated_at": "2026-07-08 10:34:37"
  },
  {
   "name": "Petal BOWL  208g",
   "sku": "PB-58-B",
   "cost_price": 710.0,
-  "price": 710.0
+  "price": 710.0,
+  "created_at": "2026-07-08 10:35:37",
+  "updated_at": "2026-07-08 10:35:37"
  },
  {
   "name": "Petal BOWL  188g",
   "sku": "PB-58-C",
   "cost_price": 675.0,
-  "price": 675.0
+  "price": 675.0,
+  "created_at": "2026-07-08 10:36:32",
+  "updated_at": "2026-07-08 10:36:32"
  },
  {
   "name": "Petal BOWL  192g",
   "sku": "PB-58-D",
   "cost_price": 685.0,
-  "price": 685.0
+  "price": 685.0,
+  "created_at": "2026-07-08 10:37:34",
+  "updated_at": "2026-07-08 10:37:34"
  },
  {
   "name": "Petal BOWL  195g",
   "sku": "PB-58-E",
   "cost_price": 700.0,
-  "price": 700.0
+  "price": 700.0,
+  "created_at": "2026-07-08 10:38:34",
+  "updated_at": "2026-07-08 10:38:34"
  },
  {
   "name": "Petal BOWL  180g",
   "sku": "PB-58-F",
   "cost_price": 650.0,
-  "price": 650.0
+  "price": 650.0,
+  "created_at": "2026-07-08 10:39:51",
+  "updated_at": "2026-07-08 10:39:51"
  },
  {
   "name": "JEPSAM TRAY",
   "sku": "PB-59",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-08 10:52:39",
+  "updated_at": "2026-07-08 10:52:39"
  },
  {
   "name": "JEPSAM FULDANI",
   "sku": "PB-60",
   "cost_price": 110.0,
-  "price": 110.0
+  "price": 110.0,
+  "created_at": "2026-07-08 10:54:45",
+  "updated_at": "2026-07-08 10:54:45"
  },
  {
   "name": "JEPSAM JEWELRY BOX",
   "sku": "PB-61",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-07-08 10:55:52",
+  "updated_at": "2026-07-08 10:55:52"
  },
  {
   "name": "JEPSAM SHANKO",
   "sku": "PB-62",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-08 10:57:03",
+  "updated_at": "2026-07-08 10:57:03"
  },
  {
   "name": "JEPSAM LOTUS",
   "sku": "PB-63",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-07-08 10:58:52",
+  "updated_at": "2026-07-08 10:58:52"
  },
  {
   "name": "JEPSAM DOLL",
   "sku": "PB-64",
   "cost_price": 130.0,
-  "price": 130.0
+  "price": 130.0,
+  "created_at": "2026-07-08 11:00:53",
+  "updated_at": "2026-07-08 11:00:53"
  },
  {
   "name": "JEPSAM HANDLE CUP",
   "sku": "PB-65",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-08 11:02:29",
+  "updated_at": "2026-07-08 11:02:29"
  },
  {
   "name": "JEPSAM STAR TRAY",
   "sku": "PB-66",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-08 11:03:33",
+  "updated_at": "2026-07-08 11:03:33"
  },
  {
   "name": "JEPSAM BOAT",
   "sku": "PB-67",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-07-08 11:04:29",
+  "updated_at": "2026-07-08 11:04:29"
  },
  {
   "name": "JEPSAM COASTER",
   "sku": "PB-68",
   "cost_price": 65.0,
-  "price": 65.0
+  "price": 65.0,
+  "created_at": "2026-07-08 11:05:35",
+  "updated_at": "2026-07-08 11:05:35"
  },
  {
   "name": "Mati Kari patil 3 set",
   "sku": "PB-69",
   "cost_price": 450.0,
-  "price": 450.0
+  "price": 450.0,
+  "created_at": "2026-07-08 11:07:51",
+  "updated_at": "2026-07-08 11:07:51"
  },
  {
   "name": "mati mug",
   "sku": "PB-70",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-07-08 11:08:57",
+  "updated_at": "2026-07-08 11:08:57"
  },
  {
   "name": "Mati cup handle",
   "sku": "PB-71",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-07-08 11:10:08",
+  "updated_at": "2026-07-08 11:10:08"
  },
  {
   "name": "Mati koel bati 1 No",
   "sku": "PB-72",
   "cost_price": 65.0,
-  "price": 65.0
+  "price": 65.0,
+  "created_at": "2026-07-08 11:12:25",
+  "updated_at": "2026-07-08 11:12:25"
  },
  {
   "name": "Mati Large Plate",
   "sku": "PB-73",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-07-08 11:36:18",
+  "updated_at": "2026-07-08 11:36:18"
  },
  {
   "name": "Mati medium plate",
   "sku": "PB-74",
   "cost_price": 90.0,
-  "price": 90.0
+  "price": 90.0,
+  "created_at": "2026-07-08 11:42:31",
+  "updated_at": "2026-07-08 11:42:31"
  },
  {
   "name": "Mati Pen Stand",
   "sku": "PB-75",
   "cost_price": 30.0,
-  "price": 30.0
+  "price": 30.0,
+  "created_at": "2026-07-08 11:44:21",
+  "updated_at": "2026-07-08 11:44:21"
  },
  {
   "name": "Mati 5 bati set",
   "sku": "PB-76",
   "cost_price": 350.0,
-  "price": 350.0
+  "price": 350.0,
+  "created_at": "2026-07-08 11:45:34",
+  "updated_at": "2026-07-08 11:45:34"
  },
  {
   "name": "Mati 4 bati set",
   "sku": "PB-77",
   "cost_price": 260.0,
-  "price": 260.0
+  "price": 260.0,
+  "created_at": "2026-07-09 09:53:22",
+  "updated_at": "2026-07-09 09:53:22"
  },
  {
   "name": "Mati 3 bati set",
   "sku": "PB-78",
   "cost_price": 180.0,
-  "price": 180.0
+  "price": 180.0,
+  "created_at": "2026-07-09 09:54:27",
+  "updated_at": "2026-07-09 09:54:27"
  },
  {
   "name": "Mati 2 bati set",
   "sku": "PB-79",
   "cost_price": 90.0,
-  "price": 90.0
+  "price": 90.0,
+  "created_at": "2026-07-09 09:55:41",
+  "updated_at": "2026-07-09 09:55:41"
  },
  {
   "name": "Mati Sup bati",
   "sku": "PB-80",
   "cost_price": 30.0,
-  "price": 30.0
+  "price": 30.0,
+  "created_at": "2026-07-09 09:56:46",
+  "updated_at": "2026-07-09 09:56:46"
  },
  {
   "name": "Mati Large fuldani",
   "sku": "PB-81",
   "cost_price": 140.0,
-  "price": 140.0
+  "price": 140.0,
+  "created_at": "2026-07-09 09:58:20",
+  "updated_at": "2026-07-09 09:58:20"
  },
  {
   "name": "Mati Wall Sopich Frame",
   "sku": "PB-82",
   "cost_price": 700.0,
-  "price": 700.0
+  "price": 700.0,
+  "created_at": "2026-07-09 10:00:09",
+  "updated_at": "2026-07-09 10:00:09"
  },
  {
   "name": "Mati Salt Bowl And Spon",
   "sku": "PB-83",
   "cost_price": 70.0,
-  "price": 70.0
+  "price": 70.0,
+  "created_at": "2026-07-09 10:01:44",
+  "updated_at": "2026-07-09 10:01:44"
  },
  {
   "name": "Mati Glass",
   "sku": "PB-84",
   "cost_price": 45.0,
-  "price": 45.0
+  "price": 45.0,
+  "created_at": "2026-07-09 10:02:45",
+  "updated_at": "2026-07-09 10:02:45"
  },
  {
   "name": "Mati Big Spoon",
   "sku": "PB-85",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-07-09 10:03:54",
+  "updated_at": "2026-07-09 10:03:54"
  },
  {
   "name": "Mati Sup Spoon",
   "sku": "PB-86",
   "cost_price": 35.0,
-  "price": 35.0
+  "price": 35.0,
+  "created_at": "2026-07-09 10:05:34",
+  "updated_at": "2026-07-09 10:05:34"
  },
  {
   "name": "Mati Batna And Cut",
   "sku": "PB-87",
   "cost_price": 120.0,
-  "price": 120.0
+  "price": 120.0,
+  "created_at": "2026-07-09 10:07:32",
+  "updated_at": "2026-07-09 10:07:32"
  },
  {
   "name": "bank",
   "sku": "PB-88",
   "cost_price": 85.0,
-  "price": 85.0
+  "price": 85.0,
+  "created_at": "2026-07-09 10:18:49",
+  "updated_at": "2026-07-09 10:18:49"
  },
  {
   "name": "kari patil",
   "sku": "PB-89",
   "cost_price": 415.0,
-  "price": 415.0
+  "price": 415.0,
+  "created_at": "2026-07-09 10:20:11",
+  "updated_at": "2026-07-09 10:20:11"
  },
  {
   "name": "kharoy",
   "sku": "PB-90",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-07-09 10:21:39",
+  "updated_at": "2026-07-09 10:21:39"
  },
  {
   "name": "toua",
   "sku": "PB-91",
   "cost_price": 95.0,
-  "price": 95.0
+  "price": 95.0,
+  "created_at": "2026-07-09 10:22:52",
+  "updated_at": "2026-07-09 10:22:52"
  },
  {
   "name": "prodip",
   "sku": "PB-92",
   "cost_price": 10.0,
-  "price": 10.0
+  "price": 10.0,
+  "created_at": "2026-07-09 10:24:14",
+  "updated_at": "2026-07-09 10:24:14"
  },
  {
   "name": "জগ",
   "sku": "PB-93",
   "cost_price": 200.0,
-  "price": 200.0
+  "price": 200.0,
+  "created_at": "2026-07-09 10:25:28",
+  "updated_at": "2026-07-09 10:25:28"
  },
  {
   "name": "আট কোনা ছোট প্লেট",
   "sku": "PB-94",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-07-09 17:20:33",
+  "updated_at": "2026-07-09 17:20:33"
  },
  {
   "name": "সানকি",
   "sku": "PB-95",
   "cost_price": 95.0,
-  "price": 95.0
+  "price": 95.0,
+  "created_at": "2026-07-09 17:21:54",
+  "updated_at": "2026-07-09 17:21:54"
  },
  {
   "name": "4 কোনা ছোট প্লেট",
   "sku": "PB-96",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-07-09 17:23:08",
+  "updated_at": "2026-07-09 17:23:08"
  },
  {
   "name": "চার কোনা ট্রে",
   "sku": "PB-97",
   "cost_price": 75.0,
-  "price": 75.0
+  "price": 75.0,
+  "created_at": "2026-07-09 17:24:00",
+  "updated_at": "2026-07-09 17:24:00"
  },
  {
   "name": "পাতা ট্রে",
   "sku": "PB-98",
   "cost_price": 100.0,
-  "price": 100.0
+  "price": 100.0,
+  "created_at": "2026-07-09 17:25:14",
+  "updated_at": "2026-07-09 17:25:14"
  },
  {
   "name": "লতা ট্রে",
   "sku": "PB-99",
   "cost_price": 80.0,
-  "price": 80.0
+  "price": 80.0,
+  "created_at": "2026-07-09 17:26:18",
+  "updated_at": "2026-07-09 17:26:18"
  }
 ]

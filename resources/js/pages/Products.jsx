@@ -211,12 +211,12 @@ export default function Products() {
                             <th className="px-4 py-3 whitespace-nowrap">Name</th>
                             <th className="px-4 py-3">Category</th>
                             <th className="px-4 py-3">Brand</th>
-                            <th className="px-4 py-3">Supplier</th>
                             <th className="px-4 py-3 text-right">Cost</th>
                             <th className="px-4 py-3 text-right">Price</th>
                             <th className="px-4 py-3 text-right ">Stock</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Stock alert</th>
                             <th className="px-4 py-3">Status</th>
+                            <th className="px-4 py-3 whitespace-nowrap">Created at</th>
                             <th className="px-4 py-3 text-center">Actions</th>
                         </tr>
                     </thead>
@@ -242,7 +242,6 @@ export default function Products() {
                                     <td className="px-4 py-3 font-medium whitespace-nowrap">{product.name}</td>
                                     <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.category ?? '—'}</td>
                                     <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.brand ?? '—'}</td>
-                                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.supplier ?? '—'}</td>
                                     <td className="px-4 py-3 text-right tabular-nums">{money(product.cost_price)}</td>
                                     <td className="px-4 py-3 text-right tabular-nums">{money(product.price)}</td>
                                     <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">{product.stock}</td>
@@ -256,6 +255,7 @@ export default function Products() {
                                             {product.is_active ? 'Active' : 'Inactive'}
                                         </span>
                                     </td>
+                                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.created_at ? new Date(product.created_at).toLocaleDateString('en-GB') : '—'}</td>
                                     <td className="whitespace-nowrap px-4 py-3 text-center">
                                         <button onClick={() => setDetails(product)} className={`${rowEditButton} mr-2`}>
                                             <FiEye className="h-3.5 w-3.5" /> Details

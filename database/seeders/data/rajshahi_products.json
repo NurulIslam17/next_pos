@@ -3,426 +3,568 @@
   "name": "Aplick 2 pich",
   "sku": "RAJ - 32",
   "cost_price": 1890.0,
-  "price": 1890.0
+  "price": 1890.0,
+  "created_at": "2026-07-16 14:52:26",
+  "updated_at": "2026-07-16 14:52:26"
  },
  {
   "name": "BORO PLATE 3 POD",
   "sku": "RAJ - 87",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-08-06 12:31:57",
+  "updated_at": "2026-08-06 12:31:57"
  },
  {
   "name": "ROYL LONG WALLET",
   "sku": "RAJ -1",
   "cost_price": 1550.0,
-  "price": 1550.0
+  "price": 1550.0,
+  "created_at": "2026-07-05 10:35:47",
+  "updated_at": "2026-07-05 10:35:47"
  },
  {
   "name": "RANS REVERSE BELT",
   "sku": "RAJ -1 2",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-05 11:07:48",
+  "updated_at": "2026-07-05 11:07:48"
  },
  {
   "name": "RANS JET BLACK",
   "sku": "RAJ -10",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-05 11:00:00",
+  "updated_at": "2026-07-05 11:00:00"
  },
  {
   "name": "SOUP CHAMOCH",
   "sku": "RAJ -100",
   "cost_price": 35.0,
-  "price": 35.0
+  "price": 35.0,
+  "created_at": "2026-08-06 14:00:52",
+  "updated_at": "2026-08-06 14:00:52"
  },
  {
   "name": "BATNA  KAT",
   "sku": "RAJ -101",
   "cost_price": 120.0,
-  "price": 120.0
+  "price": 120.0,
+  "created_at": "2026-08-06 14:02:59",
+  "updated_at": "2026-08-06 14:02:59"
  },
  {
   "name": "MURI",
   "sku": "RAJ -102",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-08-06 14:07:27",
+  "updated_at": "2026-08-06 14:07:27"
  },
  {
   "name": "chal vaja",
   "sku": "RAJ -103",
   "cost_price": 110.0,
-  "price": 110.0
+  "price": 110.0,
+  "created_at": "2026-08-24 14:56:50",
+  "updated_at": "2026-08-24 14:56:50"
  },
  {
   "name": "NAKSHI KATHA",
   "sku": "RAJ -104",
   "cost_price": 8400.0,
-  "price": 8400.0
+  "price": 8400.0,
+  "created_at": "2026-08-24 15:08:36",
+  "updated_at": "2026-08-24 15:08:36"
  },
  {
   "name": "2 PICH",
   "sku": "RAJ -105",
   "cost_price": 2160.0,
-  "price": 2160.0
+  "price": 2160.0,
+  "created_at": "2026-08-24 15:10:11",
+  "updated_at": "2026-08-24 15:10:11"
  },
  {
   "name": "One pich",
   "sku": "RAJ -106",
   "cost_price": 1080.0,
-  "price": 1080.0
+  "price": 1080.0,
+  "created_at": "2026-08-24 15:11:43",
+  "updated_at": "2026-08-24 15:11:43"
  },
  {
   "name": "one pich",
   "sku": "RAJ -107",
   "cost_price": 1050.0,
-  "price": 1050.0
+  "price": 1050.0,
+  "created_at": "2026-08-24 15:13:57",
+  "updated_at": "2026-08-24 15:13:57"
  },
  {
   "name": "2 PICH",
   "sku": "RAJ -108",
   "cost_price": 2350.0,
-  "price": 2350.0
+  "price": 2350.0,
+  "created_at": "2026-08-24 15:16:13",
+  "updated_at": "2026-08-24 15:16:13"
  },
  {
   "name": "3 PICH",
   "sku": "RAJ -109",
   "cost_price": 2350.0,
-  "price": 2350.0
+  "price": 2350.0,
+  "created_at": "2026-08-24 15:17:33",
+  "updated_at": "2026-08-24 15:17:33"
  },
  {
   "name": "RANS  MESH BELT",
   "sku": "RAJ -11",
   "cost_price": 1100.0,
-  "price": 1100.0
+  "price": 1100.0,
+  "created_at": "2026-07-05 11:06:28",
+  "updated_at": "2026-07-05 11:06:28"
  },
  {
   "name": "VOYEL 3 pich",
   "sku": "RAJ -110",
   "cost_price": 1560.0,
-  "price": 1560.0
+  "price": 1560.0,
+  "created_at": "2026-08-24 15:20:53",
+  "updated_at": "2026-08-24 15:20:53"
  },
  {
   "name": "Gujrati 3 pich",
   "sku": "RAJ -111",
   "cost_price": 1820.0,
-  "price": 1820.0
+  "price": 1820.0,
+  "created_at": "2026-08-24 15:22:59",
+  "updated_at": "2026-08-24 15:22:59"
  },
  {
   "name": "Applick 2 pich",
   "sku": "RAJ -112",
   "cost_price": 1820.0,
-  "price": 1820.0
+  "price": 1820.0,
+  "created_at": "2026-08-24 15:28:18",
+  "updated_at": "2026-08-24 15:28:18"
  },
  {
   "name": "Kusi par 2 pich pride",
   "sku": "RAJ -113",
   "cost_price": 1820.0,
-  "price": 1820.0
+  "price": 1820.0,
+  "created_at": "2026-08-24 15:29:56",
+  "updated_at": "2026-08-24 15:29:56"
  },
  {
   "name": "Bed cover nokshi",
   "sku": "RAJ -114",
   "cost_price": 1820.0,
-  "price": 1820.0
+  "price": 1820.0,
+  "created_at": "2026-08-24 15:32:08",
+  "updated_at": "2026-08-24 15:32:08"
  },
  {
   "name": "1 pich",
   "sku": "RAJ -115",
   "cost_price": 760.0,
-  "price": 760.0
+  "price": 760.0,
+  "created_at": "2026-08-24 15:34:57",
+  "updated_at": "2026-08-24 15:34:57"
  },
  {
   "name": "RANS MINOR COMBO",
   "sku": "RAJ -13",
   "cost_price": 2225.0,
-  "price": 2225.0
+  "price": 2225.0,
+  "created_at": "2026-07-05 11:09:16",
+  "updated_at": "2026-07-05 11:09:16"
  },
  {
   "name": "RANS MEGA COMBO",
   "sku": "RAJ -14",
   "cost_price": 3300.0,
-  "price": 3300.0
+  "price": 3300.0,
+  "created_at": "2026-07-05 11:10:43",
+  "updated_at": "2026-07-05 11:10:43"
  },
  {
   "name": "SOTO RONJI 3*5",
   "sku": "RAJ -18",
   "cost_price": 2080.0,
-  "price": 2080.0
+  "price": 2080.0,
+  "created_at": "2026-07-05 11:19:39",
+  "updated_at": "2026-07-05 11:19:39"
  },
  {
   "name": "TABLE MATT PRINT",
   "sku": "RAJ -19",
   "cost_price": 975.0,
-  "price": 975.0
+  "price": 975.0,
+  "created_at": "2026-07-05 11:21:18",
+  "updated_at": "2026-07-05 11:21:18"
  },
  {
   "name": "Rans Elegant",
   "sku": "RAJ -2",
   "cost_price": 1300.0,
-  "price": 1300.0
+  "price": 1300.0,
+  "created_at": "2026-07-05 10:39:53",
+  "updated_at": "2026-07-05 10:39:53"
  },
  {
   "name": "TABLE MATT JAMDANI",
   "sku": "RAJ -20",
   "cost_price": 1270.0,
-  "price": 1270.0
+  "price": 1270.0,
+  "created_at": "2026-07-05 11:23:57",
+  "updated_at": "2026-07-05 11:23:57"
  },
  {
   "name": "ROUND MATT 36 INCH",
   "sku": "RAJ -21",
   "cost_price": 1235.0,
-  "price": 1235.0
+  "price": 1235.0,
+  "created_at": "2026-07-05 11:25:31",
+  "updated_at": "2026-07-05 11:25:31"
  },
  {
   "name": "ROUND MATT 11 INCH",
   "sku": "RAJ -22",
   "cost_price": 130.0,
-  "price": 130.0
+  "price": 130.0,
+  "created_at": "2026-07-05 11:28:11",
+  "updated_at": "2026-07-05 11:28:11"
  },
  {
   "name": "SOTO RONJI 2*3 INCH",
   "sku": "RAJ -23",
   "cost_price": 715.0,
-  "price": 715.0
+  "price": 715.0,
+  "created_at": "2026-07-05 11:33:11",
+  "updated_at": "2026-07-05 11:33:11"
  },
  {
   "name": "PAPOSH 18*24",
   "sku": "RAJ -24",
   "cost_price": 430.0,
-  "price": 430.0
+  "price": 430.0,
+  "created_at": "2026-07-05 11:35:10",
+  "updated_at": "2026-07-05 11:35:10"
  },
  {
   "name": "PAPOSH 18*28",
   "sku": "RAJ -25",
   "cost_price": 490.0,
-  "price": 490.0
+  "price": 490.0,
+  "created_at": "2026-07-05 11:37:22",
+  "updated_at": "2026-07-05 11:37:22"
  },
  {
   "name": "TABLE RANAR",
   "sku": "RAJ -26",
   "cost_price": 870.0,
-  "price": 870.0
+  "price": 870.0,
+  "created_at": "2026-07-05 11:39:00",
+  "updated_at": "2026-07-05 11:39:00"
  },
  {
   "name": "WALL MATT",
   "sku": "RAJ -27",
   "cost_price": 1980.0,
-  "price": 1980.0
+  "price": 1980.0,
+  "created_at": "2026-07-05 11:41:05",
+  "updated_at": "2026-07-05 11:41:05"
  },
  {
   "name": "3 pich",
   "sku": "RAJ -28",
   "cost_price": 1560.0,
-  "price": 1560.0
+  "price": 1560.0,
+  "created_at": "2026-07-16 14:45:36",
+  "updated_at": "2026-07-16 14:45:36"
  },
  {
   "name": "2 pich",
   "sku": "RAJ -29",
   "cost_price": 1560.0,
-  "price": 1560.0
+  "price": 1560.0,
+  "created_at": "2026-07-16 14:47:25",
+  "updated_at": "2026-07-16 14:47:25"
  },
  {
   "name": "RANS PRIME",
   "sku": "RAJ -3",
   "cost_price": 1550.0,
-  "price": 1550.0
+  "price": 1550.0,
+  "created_at": "2026-07-05 10:41:20",
+  "updated_at": "2026-07-05 10:41:20"
  },
  {
   "name": "Nokshi bed cover",
   "sku": "RAJ -30",
   "cost_price": 1850.0,
-  "price": 1850.0
+  "price": 1850.0,
+  "created_at": "2026-07-16 14:49:01",
+  "updated_at": "2026-07-16 14:49:01"
  },
  {
   "name": "Gujrati 3 pich",
   "sku": "RAJ -31",
   "cost_price": 1890.0,
-  "price": 1890.0
+  "price": 1890.0,
+  "created_at": "2026-07-16 14:50:41",
+  "updated_at": "2026-07-16 14:50:41"
  },
  {
   "name": "Nokshi katha (jamalpur)",
   "sku": "RAJ -33",
   "cost_price": 3280.0,
-  "price": 3280.0
+  "price": 3280.0,
+  "created_at": "2026-07-16 14:56:00",
+  "updated_at": "2026-07-16 14:56:00"
  },
  {
   "name": "Supari pata plate",
   "sku": "RAJ -34",
   "cost_price": 150.0,
-  "price": 150.0
+  "price": 150.0,
+  "created_at": "2026-08-06 10:40:18",
+  "updated_at": "2026-08-06 10:40:18"
  },
  {
   "name": "Khadi  2 pich",
   "sku": "RAJ -35",
   "cost_price": 2870.0,
-  "price": 2870.0
+  "price": 2870.0,
+  "created_at": "2026-08-06 10:47:54",
+  "updated_at": "2026-08-06 10:47:54"
  },
  {
   "name": "Semi bolaka 3 pich",
   "sku": "RAJ -36",
   "cost_price": 3250.0,
-  "price": 3250.0
+  "price": 3250.0,
+  "created_at": "2026-08-06 10:50:02",
+  "updated_at": "2026-08-06 10:50:02"
  },
  {
   "name": "Bexi 2 pich",
   "sku": "RAJ -37",
   "cost_price": 3120.0,
-  "price": 3120.0
+  "price": 3120.0,
+  "created_at": "2026-08-06 10:51:49",
+  "updated_at": "2026-08-06 10:51:49"
  },
  {
   "name": "Bed sheet",
   "sku": "RAJ -38",
   "cost_price": 4160.0,
-  "price": 4160.0
+  "price": 4160.0,
+  "created_at": "2026-08-06 10:57:06",
+  "updated_at": "2026-08-06 10:57:06"
  },
  {
   "name": "Nokshi katha (jessore)",
   "sku": "RAJ -39",
   "cost_price": 4810.0,
-  "price": 4810.0
+  "price": 4810.0,
+  "created_at": "2026-07-16 15:07:43",
+  "updated_at": "2026-07-16 15:07:43"
  },
  {
   "name": "RANS NAVARRO",
   "sku": "RAJ -4",
   "cost_price": 1300.0,
-  "price": 1300.0
+  "price": 1300.0,
+  "created_at": "2026-07-05 10:42:56",
+  "updated_at": "2026-07-05 10:42:56"
  },
  {
   "name": "MURI",
   "sku": "RAJ -40",
   "cost_price": 105.0,
-  "price": 105.0
+  "price": 105.0,
+  "created_at": "2026-08-06 10:35:37",
+  "updated_at": "2026-08-06 10:35:37"
  },
  {
   "name": "CHAL VAJA",
   "sku": "RAJ -41",
   "cost_price": 110.0,
-  "price": 110.0
+  "price": 110.0,
+  "created_at": "2026-08-06 10:37:06",
+  "updated_at": "2026-08-06 10:37:06"
  },
  {
   "name": "RANS SUPREMME",
   "sku": "RAJ -5",
   "cost_price": 1500.0,
-  "price": 1550.0
+  "price": 1550.0,
+  "created_at": "2026-07-05 10:48:54",
+  "updated_at": "2026-07-05 10:48:54"
  },
  {
   "name": "RANS AURA SHORT WALLET",
   "sku": "RAJ -6",
   "cost_price": 950.0,
-  "price": 950.0
+  "price": 950.0,
+  "created_at": "2026-07-05 10:50:57",
+  "updated_at": "2026-07-05 10:50:57"
  },
  {
   "name": "RANS TACTIQ",
   "sku": "RAJ -7",
   "cost_price": 520.0,
-  "price": 520.0
+  "price": 520.0,
+  "created_at": "2026-07-05 10:52:15",
+  "updated_at": "2026-07-05 10:52:15"
  },
  {
   "name": "RANS HOLDET",
   "sku": "RAJ -8",
   "cost_price": 450.0,
-  "price": 450.0
+  "price": 450.0,
+  "created_at": "2026-07-05 10:54:00",
+  "updated_at": "2026-07-05 10:54:00"
  },
  {
   "name": "MUG",
   "sku": "RAJ -84",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-08-06 11:23:02",
+  "updated_at": "2026-08-06 11:23:02"
  },
  {
   "name": "CUP PIRICH",
   "sku": "RAJ -85",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-08-06 11:25:41",
+  "updated_at": "2026-08-06 11:25:41"
  },
  {
   "name": "KOYEL BATI",
   "sku": "RAJ -86",
   "cost_price": 65.0,
-  "price": 65.0
+  "price": 65.0,
+  "created_at": "2026-08-06 12:24:23",
+  "updated_at": "2026-08-06 12:24:23"
  },
  {
   "name": "MEDIUM PLATE",
   "sku": "RAJ -88",
   "cost_price": 90.0,
-  "price": 90.0
+  "price": 90.0,
+  "created_at": "2026-08-06 12:37:55",
+  "updated_at": "2026-08-06 12:37:55"
  },
  {
   "name": "KOLOM DANI 3 POD",
   "sku": "RAJ -89",
   "cost_price": 30.0,
-  "price": 30.0
+  "price": 30.0,
+  "created_at": "2026-08-06 13:15:53",
+  "updated_at": "2026-08-06 13:15:53"
  },
  {
   "name": "CORCO BELT",
   "sku": "RAJ -9",
   "cost_price": 1100.0,
-  "price": 1100.0
+  "price": 1100.0,
+  "created_at": "2026-07-05 10:55:18",
+  "updated_at": "2026-07-05 10:55:18"
  },
  {
   "name": "5 BATI SET",
   "sku": "RAJ -90",
   "cost_price": 350.0,
-  "price": 350.0
+  "price": 350.0,
+  "created_at": "2026-08-06 13:17:36",
+  "updated_at": "2026-08-06 13:17:36"
  },
  {
   "name": "4 BATI SET",
   "sku": "RAJ -91",
   "cost_price": 260.0,
-  "price": 260.0
+  "price": 260.0,
+  "created_at": "2026-08-06 13:20:26",
+  "updated_at": "2026-08-06 13:20:26"
  },
  {
   "name": "3 BATI SET",
   "sku": "RAJ -92",
   "cost_price": 180.0,
-  "price": 180.0
+  "price": 180.0,
+  "created_at": "2026-08-06 13:23:01",
+  "updated_at": "2026-08-06 13:23:01"
  },
  {
   "name": "2 BATI SET",
   "sku": "RAJ -93",
   "cost_price": 90.0,
-  "price": 90.0
+  "price": 90.0,
+  "created_at": "2026-08-06 13:24:32",
+  "updated_at": "2026-08-06 13:24:32"
  },
  {
   "name": "SOUP BATI 2 POD SINGLE",
   "sku": "RAJ -94",
   "cost_price": 30.0,
-  "price": 30.0
+  "price": 30.0,
+  "created_at": "2026-08-06 13:47:29",
+  "updated_at": "2026-08-06 13:47:29"
  },
  {
   "name": "BORO FULDANI",
   "sku": "RAJ -95",
   "cost_price": 140.0,
-  "price": 140.0
+  "price": 140.0,
+  "created_at": "2026-08-06 13:52:00",
+  "updated_at": "2026-08-06 13:52:00"
  },
  {
   "name": "WALL SOPICH FRAME",
   "sku": "RAJ -96",
   "cost_price": 700.0,
-  "price": 700.0
+  "price": 700.0,
+  "created_at": "2026-08-06 13:54:02",
+  "updated_at": "2026-08-06 13:54:02"
  },
  {
   "name": "LOBON BATI",
   "sku": "RAJ -97",
   "cost_price": 70.0,
-  "price": 70.0
+  "price": 70.0,
+  "created_at": "2026-08-06 13:55:24",
+  "updated_at": "2026-08-06 13:55:24"
  },
  {
   "name": "GLASS",
   "sku": "RAJ -98",
   "cost_price": 45.0,
-  "price": 45.0
+  "price": 45.0,
+  "created_at": "2026-08-06 13:56:57",
+  "updated_at": "2026-08-06 13:56:57"
  },
  {
   "name": "BORO CHAMOCH 3 POD",
   "sku": "RAJ -99",
   "cost_price": 55.0,
-  "price": 55.0
+  "price": 55.0,
+  "created_at": "2026-08-06 13:59:34",
+  "updated_at": "2026-08-06 13:59:34"
  },
  {
   "name": "SHOTO RONJI 4*6 INCH BORO",
   "sku": "RAJ-17",
   "cost_price": 3510.0,
-  "price": 3510.0
+  "price": 3510.0,
+  "created_at": "2026-07-05 11:18:15",
+  "updated_at": "2026-07-05 11:18:15"
  }
 ]
