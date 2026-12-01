@@ -25,7 +25,7 @@ class MymensingProductSeeder extends Seeder
             ['created_by' => User::query()->value('id')],
         );
 
-        /** @var list<array{name: string, sku: string, cost_price: float, price: float}> $products */
+        /** @var list<array{name: string, sku: string, cost_price: float, price: float, created_at: ?string, updated_at: ?string}> $products */
         $products = json_decode(file_get_contents(database_path('seeders/data/mymensing_products.json')), true);
         $now = now();
 
@@ -39,8 +39,8 @@ class MymensingProductSeeder extends Seeder
             'price' => $product['price'],
             'stock' => 0,
             'is_active' => true,
-            'created_at' => $now,
-            'updated_at' => $now,
+            'created_at' => $product['created_at'] ?? $now,
+            'updated_at' => $product['updated_at'] ?? $now,
         ], $products);
 
         foreach (array_chunk($rows, 500) as $chunk) {

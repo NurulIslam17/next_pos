@@ -1,0 +1,1610 @@
+[
+ {
+  "name": "Mas plate",
+  "sku": "CT26111266",
+  "cost_price": 125.0,
+  "price": 125.0,
+  "created_at": "2026-11-08 12:35:18",
+  "updated_at": "2026-11-08 12:35:18"
+ },
+ {
+  "name": "Prodip",
+  "sku": "CT26111455",
+  "cost_price": 10.0,
+  "price": 10.0,
+  "created_at": "2026-11-08 12:12:37",
+  "updated_at": "2026-11-08 12:12:37"
+ },
+ {
+  "name": "allahu n.",
+  "sku": "CT26111471",
+  "cost_price": 105.0,
+  "price": 105.0,
+  "created_at": "2026-11-08 12:22:31",
+  "updated_at": "2026-11-08 12:22:31"
+ },
+ {
+  "name": "Top set",
+  "sku": "CT26113765",
+  "cost_price": 210.0,
+  "price": 210.0,
+  "created_at": "2026-11-08 12:18:58",
+  "updated_at": "2026-11-08 12:18:58"
+ },
+ {
+  "name": "tray",
+  "sku": "CT26115226",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-11-08 13:00:47",
+  "updated_at": "2026-11-08 13:00:47"
+ },
+ {
+  "name": "Koyel dani",
+  "sku": "CT26115458",
+  "cost_price": 70.0,
+  "price": 70.0,
+  "created_at": "2026-11-08 12:33:09",
+  "updated_at": "2026-11-08 12:33:09"
+ },
+ {
+  "name": "Taoya N.",
+  "sku": "CT26115515",
+  "cost_price": 95.0,
+  "price": 95.0,
+  "created_at": "2026-11-08 12:10:20",
+  "updated_at": "2026-11-08 12:10:20"
+ },
+ {
+  "name": "sanki",
+  "sku": "CT26116056",
+  "cost_price": 95.0,
+  "price": 95.0,
+  "created_at": "2026-11-08 12:24:35",
+  "updated_at": "2026-11-08 12:24:35"
+ },
+ {
+  "name": "kari patil set (3pc)",
+  "sku": "CT26116271",
+  "cost_price": 450.0,
+  "price": 450.0,
+  "created_at": "2026-11-08 12:02:53",
+  "updated_at": "2026-11-08 12:10:52"
+ },
+ {
+  "name": "cup prize n.",
+  "sku": "CT26116685",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-11-08 12:25:59",
+  "updated_at": "2026-11-08 12:25:59"
+ },
+ {
+  "name": "Fish",
+  "sku": "CT26117045",
+  "cost_price": 80.0,
+  "price": 80.0,
+  "created_at": "2026-11-08 12:59:32",
+  "updated_at": "2026-11-08 12:59:32"
+ },
+ {
+  "name": "mug n.",
+  "sku": "CT26117489",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-11-08 12:30:38",
+  "updated_at": "2026-11-08 12:30:38"
+ },
+ {
+  "name": "Kodai n.",
+  "sku": "CT26118442",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-11-08 12:07:33",
+  "updated_at": "2026-11-08 12:07:33"
+ },
+ {
+  "name": "Jug N.",
+  "sku": "CT26118741",
+  "cost_price": 200.0,
+  "price": 200.0,
+  "created_at": "2026-11-08 12:17:43",
+  "updated_at": "2026-11-08 12:17:43"
+ },
+ {
+  "name": "Batna o Kat",
+  "sku": "CT26118975",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-11-08 12:58:00",
+  "updated_at": "2026-11-08 12:58:00"
+ },
+ {
+  "name": "Pamis",
+  "sku": "CT26119355",
+  "cost_price": 20.0,
+  "price": 20.0,
+  "created_at": "2026-11-08 12:21:16",
+  "updated_at": "2026-11-08 12:21:16"
+ },
+ {
+  "name": "Gol bati",
+  "sku": "CT26119409",
+  "cost_price": 35.0,
+  "price": 35.0,
+  "created_at": "2026-11-08 12:36:38",
+  "updated_at": "2026-11-08 12:36:38"
+ },
+ {
+  "name": "Lobon bati",
+  "sku": "CT26119459",
+  "cost_price": 50.0,
+  "price": 50.0,
+  "created_at": "2026-11-08 12:53:57",
+  "updated_at": "2026-11-08 12:53:57"
+ },
+ {
+  "name": "chamus (boro)",
+  "sku": "CT26119679",
+  "cost_price": 50.0,
+  "price": 50.0,
+  "created_at": "2026-11-08 12:56:39",
+  "updated_at": "2026-11-08 12:56:39"
+ },
+ {
+  "name": "royal long wallet",
+  "sku": "pc-01",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-07-01 14:53:50",
+  "updated_at": "2026-07-01 14:53:50"
+ },
+ {
+  "name": "elegant long wallet",
+  "sku": "pc-02",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-01 14:55:47",
+  "updated_at": "2026-07-01 14:55:47"
+ },
+ {
+  "name": "prime long wallet",
+  "sku": "pc-03",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-07-01 14:57:33",
+  "updated_at": "2026-07-01 14:57:33"
+ },
+ {
+  "name": "Navrro long wallet",
+  "sku": "pc-04",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-01 14:59:13",
+  "updated_at": "2026-07-01 14:59:13"
+ },
+ {
+  "name": "suprem long wallet",
+  "sku": "pc-05",
+  "cost_price": 1500.0,
+  "price": 1500.0,
+  "created_at": "2026-07-01 15:01:34",
+  "updated_at": "2026-07-01 15:01:34"
+ },
+ {
+  "name": "Aura short wallet",
+  "sku": "pc-06",
+  "cost_price": 950.0,
+  "price": 950.0,
+  "created_at": "2026-07-01 15:05:26",
+  "updated_at": "2026-07-01 15:05:26"
+ },
+ {
+  "name": "tactiq short wallet",
+  "sku": "pc-07",
+  "cost_price": 520.0,
+  "price": 520.0,
+  "created_at": "2026-07-01 15:07:25",
+  "updated_at": "2026-07-01 15:07:25"
+ },
+ {
+  "name": "holdet card holder",
+  "sku": "PC-08",
+  "cost_price": 450.0,
+  "price": 450.0,
+  "created_at": "2026-07-01 15:10:32",
+  "updated_at": "2026-07-01 15:10:32"
+ },
+ {
+  "name": "corco belt",
+  "sku": "pc-09",
+  "cost_price": 1100.0,
+  "price": 1100.0,
+  "created_at": "2026-07-01 15:14:16",
+  "updated_at": "2026-07-01 15:14:16"
+ },
+ {
+  "name": "Black belt",
+  "sku": "pc-10",
+  "cost_price": 950.0,
+  "price": 950.0,
+  "created_at": "2026-07-01 15:16:12",
+  "updated_at": "2026-07-01 15:16:12"
+ },
+ {
+  "name": "tuts fuldani",
+  "sku": "pc-100",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-27 11:55:31",
+  "updated_at": "2026-07-27 11:55:31"
+ },
+ {
+  "name": "korpi fuldani",
+  "sku": "pc-101",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-27 12:04:07",
+  "updated_at": "2026-07-27 12:04:07"
+ },
+ {
+  "name": "Ambos fuldani s",
+  "sku": "pc-102",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-27 12:08:37",
+  "updated_at": "2026-07-27 12:08:37"
+ },
+ {
+  "name": "Ambos fuldani m",
+  "sku": "pc-103",
+  "cost_price": 300.0,
+  "price": 300.0,
+  "created_at": "2026-07-27 12:13:22",
+  "updated_at": "2026-07-27 12:13:22"
+ },
+ {
+  "name": "Ambos fuldani b",
+  "sku": "pc-104",
+  "cost_price": 420.0,
+  "price": 420.0,
+  "created_at": "2026-07-27 12:18:10",
+  "updated_at": "2026-07-27 12:18:10"
+ },
+ {
+  "name": "Kolomdani",
+  "sku": "pc-105",
+  "cost_price": 155.0,
+  "price": 155.0,
+  "created_at": "2026-07-27 12:19:58",
+  "updated_at": "2026-07-27 12:19:58"
+ },
+ {
+  "name": "Ambus kolomdani",
+  "sku": "pc-106",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-27 12:33:48",
+  "updated_at": "2026-07-27 12:33:48"
+ },
+ {
+  "name": "cutting k.dani",
+  "sku": "pc-107",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-07-27 12:36:02",
+  "updated_at": "2026-07-27 12:36:02"
+ },
+ {
+  "name": "fuldani",
+  "sku": "pc-108",
+  "cost_price": 275.0,
+  "price": 275.0,
+  "created_at": "2026-07-27 15:00:14",
+  "updated_at": "2026-07-27 15:00:14"
+ },
+ {
+  "name": "Chamus",
+  "sku": "pc-109",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-27 15:02:18",
+  "updated_at": "2026-07-27 15:02:18"
+ },
+ {
+  "name": "mesh belt",
+  "sku": "pc-11",
+  "cost_price": 1150.0,
+  "price": 1150.0,
+  "created_at": "2026-07-01 15:18:42",
+  "updated_at": "2026-07-01 15:18:42"
+ },
+ {
+  "name": "scenery Setu",
+  "sku": "pc-110",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-27 15:04:19",
+  "updated_at": "2026-07-27 15:04:19"
+ },
+ {
+  "name": "Patil cos wall top",
+  "sku": "pc-111",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-27 15:08:48",
+  "updated_at": "2026-07-27 15:08:48"
+ },
+ {
+  "name": "Baka  full Dhani b",
+  "sku": "pc-112",
+  "cost_price": 235.0,
+  "price": 235.0,
+  "created_at": "2026-07-27 15:10:54",
+  "updated_at": "2026-07-27 15:10:54"
+ },
+ {
+  "name": "fun Pata wall top",
+  "sku": "pc-113",
+  "cost_price": 165.0,
+  "price": 165.0,
+  "created_at": "2026-07-27 15:12:24",
+  "updated_at": "2026-07-27 15:12:24"
+ },
+ {
+  "name": "Majha c Jhulna (m)",
+  "sku": "pc-114",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-27 15:15:45",
+  "updated_at": "2026-07-27 15:15:45"
+ },
+ {
+  "name": "Majha c Jhulna (b)",
+  "sku": "pc-115",
+  "cost_price": 145.0,
+  "price": 145.0,
+  "created_at": "2026-07-27 15:17:24",
+  "updated_at": "2026-07-27 15:17:24"
+ },
+ {
+  "name": "Patil c jhulna (b)",
+  "sku": "pc-116",
+  "cost_price": 145.0,
+  "price": 145.0,
+  "created_at": "2026-07-27 15:19:41",
+  "updated_at": "2026-07-27 15:19:41"
+ },
+ {
+  "name": "Patil c jhulna (m)",
+  "sku": "pc-117",
+  "cost_price": 135.0,
+  "price": 135.0,
+  "created_at": "2026-07-27 15:22:20",
+  "updated_at": "2026-07-27 15:22:20"
+ },
+ {
+  "name": "Bismillah",
+  "sku": "pc-118",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-27 15:23:52",
+  "updated_at": "2026-07-27 15:23:52"
+ },
+ {
+  "name": "Pata allah",
+  "sku": "pc-119",
+  "cost_price": 235.0,
+  "price": 235.0,
+  "created_at": "2026-07-27 15:25:18",
+  "updated_at": "2026-07-27 15:25:18"
+ },
+ {
+  "name": "reverse belt",
+  "sku": "pc-12",
+  "cost_price": 950.0,
+  "price": 950.0,
+  "created_at": "2026-07-01 15:21:33",
+  "updated_at": "2026-07-01 15:21:33"
+ },
+ {
+  "name": "Kosup. w.top",
+  "sku": "pc-120",
+  "cost_price": 165.0,
+  "price": 165.0,
+  "created_at": "2026-07-27 15:28:56",
+  "updated_at": "2026-07-27 15:28:56"
+ },
+ {
+  "name": "b.saqure  top",
+  "sku": "pc-121",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-27 15:31:30",
+  "updated_at": "2026-07-27 15:31:30"
+ },
+ {
+  "name": "m.saqure  top",
+  "sku": "pc-122",
+  "cost_price": 235.0,
+  "price": 235.0,
+  "created_at": "2026-07-27 15:35:17",
+  "updated_at": "2026-07-27 15:35:17"
+ },
+ {
+  "name": "s.saqure  top",
+  "sku": "pc-123",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-27 15:37:03",
+  "updated_at": "2026-07-27 15:37:03"
+ },
+ {
+  "name": "3pic t.k jhulna",
+  "sku": "pc-124",
+  "cost_price": 210.0,
+  "price": 210.0,
+  "created_at": "2026-07-27 15:40:52",
+  "updated_at": "2026-07-27 15:40:52"
+ },
+ {
+  "name": "Harikan",
+  "sku": "pc-125",
+  "cost_price": 235.0,
+  "price": 235.0,
+  "created_at": "2026-07-27 15:42:15",
+  "updated_at": "2026-07-27 15:42:15"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-126",
+  "cost_price": 2350.0,
+  "price": 2350.0,
+  "created_at": "2026-07-27 16:00:55",
+  "updated_at": "2026-07-27 16:00:55"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-127",
+  "cost_price": 1950.0,
+  "price": 1950.0,
+  "created_at": "2026-07-27 16:02:46",
+  "updated_at": "2026-07-27 16:02:46"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-128",
+  "cost_price": 3000.0,
+  "price": 3000.0,
+  "created_at": "2026-07-27 16:06:49",
+  "updated_at": "2026-07-27 16:06:49"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-129",
+  "cost_price": 1050.0,
+  "price": 1050.0,
+  "created_at": "2026-07-27 16:09:22",
+  "updated_at": "2026-07-27 16:09:22"
+ },
+ {
+  "name": "small combo",
+  "sku": "pc-13",
+  "cost_price": 2225.0,
+  "price": 2225.0,
+  "created_at": "2026-07-01 15:24:45",
+  "updated_at": "2026-07-01 15:24:45"
+ },
+ {
+  "name": "frock",
+  "sku": "pc-130",
+  "cost_price": 875.0,
+  "price": 875.0,
+  "created_at": "2026-07-27 16:12:31",
+  "updated_at": "2026-07-27 16:12:31"
+ },
+ {
+  "name": "1pic",
+  "sku": "pc-131",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-27 16:17:13",
+  "updated_at": "2026-07-27 16:17:13"
+ },
+ {
+  "name": "2pic",
+  "sku": "pc-132",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-27 16:18:43",
+  "updated_at": "2026-07-27 16:18:43"
+ },
+ {
+  "name": "1pic",
+  "sku": "pc-133",
+  "cost_price": 560.0,
+  "price": 560.0,
+  "created_at": "2026-07-27 16:21:22",
+  "updated_at": "2026-07-27 16:21:22"
+ },
+ {
+  "name": "frock",
+  "sku": "pc-134",
+  "cost_price": 560.0,
+  "price": 560.0,
+  "created_at": "2026-07-27 16:23:13",
+  "updated_at": "2026-07-27 16:23:13"
+ },
+ {
+  "name": "bed sheet",
+  "sku": "pc-135",
+  "cost_price": 1500.0,
+  "price": 1500.0,
+  "created_at": "2026-07-27 16:25:50",
+  "updated_at": "2026-07-27 16:25:50"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-136",
+  "cost_price": 2500.0,
+  "price": 2500.0,
+  "created_at": "2026-07-27 16:27:26",
+  "updated_at": "2026-07-27 16:27:26"
+ },
+ {
+  "name": "tray g",
+  "sku": "pc-137",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-27 17:23:17",
+  "updated_at": "2026-07-27 17:23:17"
+ },
+ {
+  "name": "fulldani g",
+  "sku": "pc-138",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-27 17:24:47",
+  "updated_at": "2026-07-27 17:24:47"
+ },
+ {
+  "name": "jwelery box g",
+  "sku": "pc-139",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-27 17:26:36",
+  "updated_at": "2026-07-27 17:26:36"
+ },
+ {
+  "name": "big combo",
+  "sku": "pc-14",
+  "cost_price": 3300.0,
+  "price": 3300.0,
+  "created_at": "2026-07-01 15:27:53",
+  "updated_at": "2026-07-01 15:27:53"
+ },
+ {
+  "name": "shanka g",
+  "sku": "pc-140",
+  "cost_price": 170.0,
+  "price": 170.0,
+  "created_at": "2026-07-27 17:28:35",
+  "updated_at": "2026-07-27 17:28:35"
+ },
+ {
+  "name": "padma g",
+  "sku": "pc-141",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-27 17:29:51",
+  "updated_at": "2026-07-27 17:29:51"
+ },
+ {
+  "name": "doll g",
+  "sku": "pc-142",
+  "cost_price": 130.0,
+  "price": 130.0,
+  "created_at": "2026-07-27 17:31:13",
+  "updated_at": "2026-07-27 17:31:13"
+ },
+ {
+  "name": "Cup prize g",
+  "sku": "pc-143",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-27 17:35:30",
+  "updated_at": "2026-07-27 17:35:30"
+ },
+ {
+  "name": "star tray  g",
+  "sku": "pc-144",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-27 17:37:14",
+  "updated_at": "2026-07-27 17:37:14"
+ },
+ {
+  "name": "nouka g",
+  "sku": "pc-145",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-27 17:39:58",
+  "updated_at": "2026-07-27 17:39:58"
+ },
+ {
+  "name": "coaster g",
+  "sku": "pc-146",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-27 17:41:34",
+  "updated_at": "2026-07-27 17:41:34"
+ },
+ {
+  "name": "kashar thala 530g",
+  "sku": "pc-147",
+  "cost_price": 3310.0,
+  "price": 3310.0,
+  "created_at": "2026-07-27 17:44:01",
+  "updated_at": "2026-07-27 17:44:01"
+ },
+ {
+  "name": "kashar thala 500g",
+  "sku": "pc-148",
+  "cost_price": 3025.0,
+  "price": 3025.0,
+  "created_at": "2026-07-27 17:46:49",
+  "updated_at": "2026-07-27 17:46:49"
+ },
+ {
+  "name": "kashar thala 375g",
+  "sku": "pc-149",
+  "cost_price": 2340.0,
+  "price": 2340.0,
+  "created_at": "2026-07-27 17:48:29",
+  "updated_at": "2026-07-27 17:48:29"
+ },
+ {
+  "name": "3pic",
+  "sku": "pc-15",
+  "cost_price": 1620.0,
+  "price": 1620.0,
+  "created_at": "2026-07-01 15:33:23",
+  "updated_at": "2026-07-01 15:33:23"
+ },
+ {
+  "name": "kashar thala 430g",
+  "sku": "pc-150",
+  "cost_price": 2690.0,
+  "price": 2690.0,
+  "created_at": "2026-07-27 17:50:12",
+  "updated_at": "2026-07-27 17:50:12"
+ },
+ {
+  "name": "kashar glass 425g",
+  "sku": "pc-151",
+  "cost_price": 2655.0,
+  "price": 2655.0,
+  "created_at": "2026-07-27 17:53:04",
+  "updated_at": "2026-07-27 17:53:04"
+ },
+ {
+  "name": "kashar glass  380g",
+  "sku": "pc-152",
+  "cost_price": 2375.0,
+  "price": 2375.0,
+  "created_at": "2026-07-27 17:54:48",
+  "updated_at": "2026-07-27 17:54:48"
+ },
+ {
+  "name": "kashar t. glass 235g",
+  "sku": "pc-153",
+  "cost_price": 1470.0,
+  "price": 1470.0,
+  "created_at": "2026-07-27 18:01:37",
+  "updated_at": "2026-07-27 18:01:37"
+ },
+ {
+  "name": "kashar t. glass 230g",
+  "sku": "pc-154",
+  "cost_price": 1440.0,
+  "price": 1440.0,
+  "created_at": "2026-07-27 18:03:44",
+  "updated_at": "2026-07-27 18:03:44"
+ },
+ {
+  "name": "kashar t. glass 240g",
+  "sku": "pc-155",
+  "cost_price": 1500.0,
+  "price": 1500.0,
+  "created_at": "2026-07-27 18:06:21",
+  "updated_at": "2026-07-27 18:06:21"
+ },
+ {
+  "name": "kashar t. glass 245g",
+  "sku": "pc-156",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-07-27 18:07:43",
+  "updated_at": "2026-07-27 18:07:43"
+ },
+ {
+  "name": "pitoler b.mug 325g",
+  "sku": "pc-157",
+  "cost_price": 1170.0,
+  "price": 1170.0,
+  "created_at": "2026-07-27 18:09:25",
+  "updated_at": "2026-07-27 18:09:25"
+ },
+ {
+  "name": "pitoler b.mug 405g",
+  "sku": "pc-158",
+  "cost_price": 1455.0,
+  "price": 1445.0,
+  "created_at": "2026-07-27 18:10:44",
+  "updated_at": "2026-07-27 18:10:44"
+ },
+ {
+  "name": "pitoler b.mug 435g",
+  "sku": "pc-159",
+  "cost_price": 1565.0,
+  "price": 1565.0,
+  "created_at": "2026-07-27 18:12:14",
+  "updated_at": "2026-07-27 18:12:14"
+ },
+ {
+  "name": "2pic",
+  "sku": "pc-16",
+  "cost_price": 1620.0,
+  "price": 1620.0,
+  "created_at": "2026-07-01 15:56:03",
+  "updated_at": "2026-07-01 15:56:03"
+ },
+ {
+  "name": "pitoler b.mug 475g",
+  "sku": "pc-160",
+  "cost_price": 1710.0,
+  "price": 1710.0,
+  "created_at": "2026-07-27 18:13:39",
+  "updated_at": "2026-07-27 18:13:39"
+ },
+ {
+  "name": "pitoler s.mug240g",
+  "sku": "pc-161",
+  "cost_price": 865.0,
+  "price": 865.0,
+  "created_at": "2026-07-27 18:15:02",
+  "updated_at": "2026-07-27 18:15:02"
+ },
+ {
+  "name": "pitoler s.mug245g",
+  "sku": "pc-162",
+  "cost_price": 880.0,
+  "price": 880.0,
+  "created_at": "2026-07-27 18:16:23",
+  "updated_at": "2026-07-27 18:16:23"
+ },
+ {
+  "name": "kashar bati 235g",
+  "sku": "pc-163",
+  "cost_price": 1445.0,
+  "price": 1445.0,
+  "created_at": "2026-07-27 18:17:44",
+  "updated_at": "2026-07-27 18:17:44"
+ },
+ {
+  "name": "kashar bati 245g",
+  "sku": "pc-164",
+  "cost_price": 1530.0,
+  "price": 1530.0,
+  "created_at": "2026-07-27 18:18:56",
+  "updated_at": "2026-07-27 18:18:56"
+ },
+ {
+  "name": "kashar bati 250g",
+  "sku": "pc-165",
+  "cost_price": 1560.0,
+  "price": 1560.0,
+  "created_at": "2026-07-27 18:20:36",
+  "updated_at": "2026-07-27 18:20:36"
+ },
+ {
+  "name": "pitoler thala 520g",
+  "sku": "pc-166",
+  "cost_price": 1880.0,
+  "price": 1880.0,
+  "created_at": "2026-07-27 18:23:04",
+  "updated_at": "2026-07-27 18:23:04"
+ },
+ {
+  "name": "pitoler thala490g",
+  "sku": "pc-167",
+  "cost_price": 1765.0,
+  "price": 1765.0,
+  "created_at": "2026-07-27 18:24:30",
+  "updated_at": "2026-07-27 18:24:30"
+ },
+ {
+  "name": "pitoler thala515g",
+  "sku": "pc-168",
+  "cost_price": 1870.0,
+  "price": 1870.0,
+  "created_at": "2026-07-27 18:26:00",
+  "updated_at": "2026-07-27 18:26:00"
+ },
+ {
+  "name": "pitoler thala 525g",
+  "sku": "pc-169",
+  "cost_price": 1890.0,
+  "price": 1890.0,
+  "created_at": "2026-07-27 18:27:19",
+  "updated_at": "2026-07-27 18:27:19"
+ },
+ {
+  "name": "bed cover",
+  "sku": "pc-17",
+  "cost_price": 1850.0,
+  "price": 1850.0,
+  "created_at": "2026-07-01 15:59:12",
+  "updated_at": "2026-07-01 15:59:12"
+ },
+ {
+  "name": "pitoler glass 405g",
+  "sku": "pc-170",
+  "cost_price": 1450.0,
+  "price": 1450.0,
+  "created_at": "2026-07-27 18:28:41",
+  "updated_at": "2026-07-27 18:28:41"
+ },
+ {
+  "name": "pitoler glass 425g",
+  "sku": "pc-171",
+  "cost_price": 1530.0,
+  "price": 1530.0,
+  "created_at": "2026-07-27 18:30:01",
+  "updated_at": "2026-07-27 18:30:01"
+ },
+ {
+  "name": "pitoler glass 430g",
+  "sku": "pc-172",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-07-27 18:31:37",
+  "updated_at": "2026-07-27 18:31:37"
+ },
+ {
+  "name": "pitoler bati275g",
+  "sku": "pc-173",
+  "cost_price": 990.0,
+  "price": 990.0,
+  "created_at": "2026-07-28 10:02:08",
+  "updated_at": "2026-07-28 10:02:08"
+ },
+ {
+  "name": "pitoler bati225g",
+  "sku": "pc-174",
+  "cost_price": 810.0,
+  "price": 810.0,
+  "created_at": "2026-07-28 10:03:53",
+  "updated_at": "2026-07-28 10:03:53"
+ },
+ {
+  "name": "pitoler bati295g",
+  "sku": "pc-175",
+  "cost_price": 1050.0,
+  "price": 1050.0,
+  "created_at": "2026-07-28 10:05:29",
+  "updated_at": "2026-07-28 10:05:29"
+ },
+ {
+  "name": "pitoler bati295g",
+  "sku": "pc-176",
+  "cost_price": 1050.0,
+  "price": 1050.0,
+  "created_at": "2026-07-28 10:07:31",
+  "updated_at": "2026-07-28 10:07:31"
+ },
+ {
+  "name": "pitoler bati290g",
+  "sku": "pc-177",
+  "cost_price": 1045.0,
+  "price": 1045.0,
+  "created_at": "2026-07-28 10:09:31",
+  "updated_at": "2026-07-28 10:09:31"
+ },
+ {
+  "name": "pitoler bati255g",
+  "sku": "pc-178",
+  "cost_price": 900.0,
+  "price": 900.0,
+  "created_at": "2026-07-28 10:11:27",
+  "updated_at": "2026-07-28 10:11:27"
+ },
+ {
+  "name": "noksi katha",
+  "sku": "pc-179",
+  "cost_price": 8400.0,
+  "price": 8400.0,
+  "created_at": "2026-07-28 13:23:43",
+  "updated_at": "2026-07-28 13:23:43"
+ },
+ {
+  "name": "3pic gujrati",
+  "sku": "pc-18",
+  "cost_price": 1890.0,
+  "price": 1890.0,
+  "created_at": "2026-07-05 13:13:00",
+  "updated_at": "2026-07-05 13:13:00"
+ },
+ {
+  "name": "1pice",
+  "sku": "pc-180",
+  "cost_price": 1080.0,
+  "price": 1080.0,
+  "created_at": "2026-07-28 13:26:10",
+  "updated_at": "2026-07-28 13:26:10"
+ },
+ {
+  "name": "2pice",
+  "sku": "pc-181",
+  "cost_price": 2160.0,
+  "price": 2160.0,
+  "created_at": "2026-07-28 13:28:21",
+  "updated_at": "2026-07-28 13:28:21"
+ },
+ {
+  "name": "monipuri gamsa",
+  "sku": "pc-182",
+  "cost_price": 270.0,
+  "price": 270.0,
+  "created_at": "2026-07-28 13:37:16",
+  "updated_at": "2026-07-28 13:37:16"
+ },
+ {
+  "name": "aplic 2pic",
+  "sku": "pc-19",
+  "cost_price": 1890.0,
+  "price": 1890.0,
+  "created_at": "2026-07-05 13:15:10",
+  "updated_at": "2026-07-05 13:15:10"
+ },
+ {
+  "name": "nokhsi katha",
+  "sku": "pc-20",
+  "cost_price": 3240.0,
+  "price": 3240.0,
+  "created_at": "2026-07-05 13:17:49",
+  "updated_at": "2026-07-05 13:17:49"
+ },
+ {
+  "name": "shotoranji 4*6",
+  "sku": "pc-21",
+  "cost_price": 3640.0,
+  "price": 3640.0,
+  "created_at": "2026-07-05 13:31:16",
+  "updated_at": "2026-07-05 13:31:16"
+ },
+ {
+  "name": "shotoranji 3*5",
+  "sku": "pc-22",
+  "cost_price": 2150.0,
+  "price": 2150.0,
+  "created_at": "2026-07-05 13:34:28",
+  "updated_at": "2026-07-05 13:34:28"
+ },
+ {
+  "name": "mat print",
+  "sku": "pc-23",
+  "cost_price": 1010.0,
+  "price": 1010.0,
+  "created_at": "2026-07-05 13:37:10",
+  "updated_at": "2026-07-05 13:37:10"
+ },
+ {
+  "name": "table mat jamdani",
+  "sku": "pc-24",
+  "cost_price": 1320.0,
+  "price": 1320.0,
+  "created_at": "2026-07-05 16:27:32",
+  "updated_at": "2026-07-05 16:27:32"
+ },
+ {
+  "name": "round mat36\"",
+  "sku": "PC-25",
+  "cost_price": 1280.0,
+  "price": 1280.0,
+  "created_at": "2026-07-05 16:32:58",
+  "updated_at": "2026-07-05 16:32:58"
+ },
+ {
+  "name": "round mat 11\"",
+  "sku": "pc-26",
+  "cost_price": 135.0,
+  "price": 135.0,
+  "created_at": "2026-07-05 16:36:22",
+  "updated_at": "2026-07-05 16:36:22"
+ },
+ {
+  "name": "shotoranji  papos18*24\"",
+  "sku": "pc-27",
+  "cost_price": 445.0,
+  "price": 445.0,
+  "created_at": "2026-07-05 16:40:46",
+  "updated_at": "2026-07-05 16:40:46"
+ },
+ {
+  "name": "shotoranji  papos18*28\"",
+  "sku": "pc-28",
+  "cost_price": 510.0,
+  "price": 510.0,
+  "created_at": "2026-07-05 16:43:01",
+  "updated_at": "2026-07-05 16:43:01"
+ },
+ {
+  "name": "wall mat",
+  "sku": "pc-29",
+  "cost_price": 1980.0,
+  "price": 1880.0,
+  "created_at": "2026-07-05 16:48:28",
+  "updated_at": "2026-07-05 16:48:28"
+ },
+ {
+  "name": "table runner set",
+  "sku": "pc-30",
+  "cost_price": 870.0,
+  "price": 870.0,
+  "created_at": "2026-07-05 16:51:15",
+  "updated_at": "2026-07-05 16:51:15"
+ },
+ {
+  "name": "noksi katha",
+  "sku": "pc-31",
+  "cost_price": 4550.0,
+  "price": 4550.0,
+  "created_at": "2026-07-05 17:03:46",
+  "updated_at": "2026-07-05 17:03:46"
+ },
+ {
+  "name": "Bed sheet",
+  "sku": "pc-32",
+  "cost_price": 3900.0,
+  "price": 3900.0,
+  "created_at": "2026-07-06 10:50:51",
+  "updated_at": "2026-07-06 10:50:51"
+ },
+ {
+  "name": "bekse 2pic",
+  "sku": "pc-33",
+  "cost_price": 3120.0,
+  "price": 3120.0,
+  "created_at": "2026-07-06 10:58:34",
+  "updated_at": "2026-07-06 10:58:34"
+ },
+ {
+  "name": "semi boloka 3pic",
+  "sku": "pc-34",
+  "cost_price": 3120.0,
+  "price": 3120.0,
+  "created_at": "2026-07-06 11:01:35",
+  "updated_at": "2026-07-06 11:01:35"
+ },
+ {
+  "name": "khadi 2pic",
+  "sku": "pc-35",
+  "cost_price": 2870.0,
+  "price": 2870.0,
+  "created_at": "2026-07-06 11:04:01",
+  "updated_at": "2026-07-06 11:04:01"
+ },
+ {
+  "name": "supari patar plate",
+  "sku": "pc-36",
+  "cost_price": 150.0,
+  "price": 150.0,
+  "created_at": "2026-07-06 11:11:00",
+  "updated_at": "2026-07-06 11:11:00"
+ },
+ {
+  "name": "muri 500g",
+  "sku": "pc-37",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-06 11:24:01",
+  "updated_at": "2026-07-06 11:24:01"
+ },
+ {
+  "name": "cal vaja",
+  "sku": "pc-38",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-06 11:26:39",
+  "updated_at": "2026-07-06 11:26:39"
+ },
+ {
+  "name": "cup freeze",
+  "sku": "pc-39",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-07 10:57:58",
+  "updated_at": "2026-07-07 10:57:58"
+ },
+ {
+  "name": "oval nasta plate",
+  "sku": "pc-40",
+  "cost_price": 130.0,
+  "price": 130.0,
+  "created_at": "2026-07-07 11:01:12",
+  "updated_at": "2026-07-07 11:01:12"
+ },
+ {
+  "name": "pata nasta plate",
+  "sku": "pc-41",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-07 11:04:49",
+  "updated_at": "2026-07-07 11:04:49"
+ },
+ {
+  "name": "kona nasta plate",
+  "sku": "pc-42",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-19 12:55:45",
+  "updated_at": "2026-07-19 12:55:45"
+ },
+ {
+  "name": "soup bati",
+  "sku": "pc-43",
+  "cost_price": 95.0,
+  "price": 95.0,
+  "created_at": "2026-07-19 12:59:01",
+  "updated_at": "2026-07-19 12:59:01"
+ },
+ {
+  "name": "soup chamus",
+  "sku": "pc-44",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-07-20 10:51:41",
+  "updated_at": "2026-07-20 10:51:41"
+ },
+ {
+  "name": "kona nasta  plate b",
+  "sku": "pc-45",
+  "cost_price": 130.0,
+  "price": 130.0,
+  "created_at": "2026-07-20 10:58:20",
+  "updated_at": "2026-07-20 10:58:20"
+ },
+ {
+  "name": "star plate",
+  "sku": "pc-46",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-20 11:22:28",
+  "updated_at": "2026-07-20 11:23:37"
+ },
+ {
+  "name": "lata plate b",
+  "sku": "pc-47",
+  "cost_price": 190.0,
+  "price": 190.0,
+  "created_at": "2026-07-20 11:25:59",
+  "updated_at": "2026-07-20 11:25:59"
+ },
+ {
+  "name": "daga  plate b",
+  "sku": "pc-48",
+  "cost_price": 190.0,
+  "price": 190.0,
+  "created_at": "2026-07-20 11:29:01",
+  "updated_at": "2026-07-20 11:29:01"
+ },
+ {
+  "name": "lata china plate b",
+  "sku": "pc-49",
+  "cost_price": 210.0,
+  "price": 210.0,
+  "created_at": "2026-07-20 11:34:56",
+  "updated_at": "2026-07-20 11:34:56"
+ },
+ {
+  "name": "aorong plate b",
+  "sku": "pc-50",
+  "cost_price": 190.0,
+  "price": 190.0,
+  "created_at": "2026-07-20 11:38:40",
+  "updated_at": "2026-07-20 11:38:40"
+ },
+ {
+  "name": "s plate b",
+  "sku": "pc-51",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-20 11:44:34",
+  "updated_at": "2026-07-20 11:44:34"
+ },
+ {
+  "name": "astray",
+  "sku": "pc-52",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-07-20 11:51:51",
+  "updated_at": "2026-07-20 11:51:51"
+ },
+ {
+  "name": "fruit  plate",
+  "sku": "pc-53",
+  "cost_price": 200.0,
+  "price": 200.0,
+  "created_at": "2026-07-20 12:33:10",
+  "updated_at": "2026-07-20 12:33:10"
+ },
+ {
+  "name": "notun bati s",
+  "sku": "pc-54",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-20 12:35:38",
+  "updated_at": "2026-07-20 12:35:38"
+ },
+ {
+  "name": "star  rice bol",
+  "sku": "pc-55",
+  "cost_price": 330.0,
+  "price": 330.0,
+  "created_at": "2026-07-22 14:37:47",
+  "updated_at": "2026-07-22 14:37:47"
+ },
+ {
+  "name": "Rekha kadi patil(s)",
+  "sku": "pc-56",
+  "cost_price": 270.0,
+  "price": 270.0,
+  "created_at": "2026-07-22 14:41:26",
+  "updated_at": "2026-07-22 14:41:26"
+ },
+ {
+  "name": "rekha kadi patil (m)",
+  "sku": "pc-57",
+  "cost_price": 300.0,
+  "price": 300.0,
+  "created_at": "2026-07-22 14:43:33",
+  "updated_at": "2026-07-22 14:43:33"
+ },
+ {
+  "name": "Rekha kadi patil (b)",
+  "sku": "pc-58",
+  "cost_price": 330.0,
+  "price": 330.0,
+  "created_at": "2026-07-22 14:46:38",
+  "updated_at": "2026-07-22 14:46:38"
+ },
+ {
+  "name": "star kadi patil s",
+  "sku": "pc-59",
+  "cost_price": 215.0,
+  "price": 215.0,
+  "created_at": "2026-07-23 10:09:41",
+  "updated_at": "2026-07-23 10:09:41"
+ },
+ {
+  "name": "star kadi patil b",
+  "sku": "pc-60",
+  "cost_price": 260.0,
+  "price": 260.0,
+  "created_at": "2026-07-23 10:13:26",
+  "updated_at": "2026-07-23 10:13:26"
+ },
+ {
+  "name": "star kadi patil m",
+  "sku": "pc-61",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-23 10:16:34",
+  "updated_at": "2026-07-23 10:16:34"
+ },
+ {
+  "name": "Bow k. s. k.patil",
+  "sku": "pc-62",
+  "cost_price": 260.0,
+  "price": 260.0,
+  "created_at": "2026-07-23 10:19:52",
+  "updated_at": "2026-07-23 10:19:52"
+ },
+ {
+  "name": "s plate (m)",
+  "sku": "pc-63",
+  "cost_price": 155.0,
+  "price": 155.0,
+  "created_at": "2026-07-23 10:23:57",
+  "updated_at": "2026-07-23 10:23:57"
+ },
+ {
+  "name": "star sanki",
+  "sku": "pc-64",
+  "cost_price": 165.0,
+  "price": 165.0,
+  "created_at": "2026-07-23 10:25:33",
+  "updated_at": "2026-07-23 10:25:33"
+ },
+ {
+  "name": "K.B plate (b)",
+  "sku": "pc-65",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-23 10:28:46",
+  "updated_at": "2026-07-23 10:28:46"
+ },
+ {
+  "name": "B.S khada plate",
+  "sku": "pc-66",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-23 10:30:34",
+  "updated_at": "2026-07-23 10:30:34"
+ },
+ {
+  "name": "Star m. plate",
+  "sku": "pc-67",
+  "cost_price": 190.0,
+  "price": 190.0,
+  "created_at": "2026-07-23 10:32:29",
+  "updated_at": "2026-07-23 10:32:29"
+ },
+ {
+  "name": "Star glass",
+  "sku": "pc-68",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-23 10:34:22",
+  "updated_at": "2026-07-23 10:34:22"
+ },
+ {
+  "name": "Lata grass",
+  "sku": "pc-69",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-23 10:37:08",
+  "updated_at": "2026-07-23 10:37:08"
+ },
+ {
+  "name": "Star n. bati set",
+  "sku": "pc-70",
+  "cost_price": 600.0,
+  "price": 600.0,
+  "created_at": "2026-07-23 10:40:41",
+  "updated_at": "2026-07-23 10:40:41"
+ },
+ {
+  "name": "Star panir jug(b)",
+  "sku": "pc-71",
+  "cost_price": 360.0,
+  "price": 360.0,
+  "created_at": "2026-07-26 16:26:59",
+  "updated_at": "2026-07-26 16:26:59"
+ },
+ {
+  "name": "Lota panir jug(b)",
+  "sku": "pc-72",
+  "cost_price": 370.0,
+  "price": 370.0,
+  "created_at": "2026-07-26 16:30:30",
+  "updated_at": "2026-07-26 16:30:30"
+ },
+ {
+  "name": "Rekha panir jug(b)",
+  "sku": "pc-73",
+  "cost_price": 370.0,
+  "price": 370.0,
+  "created_at": "2026-07-26 16:32:04",
+  "updated_at": "2026-07-26 16:32:04"
+ },
+ {
+  "name": "Aarong mug",
+  "sku": "pc-74",
+  "cost_price": 125.0,
+  "price": 125.0,
+  "created_at": "2026-07-26 16:50:45",
+  "updated_at": "2026-07-26 16:50:45"
+ },
+ {
+  "name": "Star k. mug",
+  "sku": "pc-75",
+  "cost_price": 115.0,
+  "price": 115.0,
+  "created_at": "2026-07-26 16:56:04",
+  "updated_at": "2026-07-26 16:56:04"
+ },
+ {
+  "name": "Dhak k. mug",
+  "sku": "pc-76",
+  "cost_price": 125.0,
+  "price": 125.0,
+  "created_at": "2026-07-26 16:57:56",
+  "updated_at": "2026-07-26 16:57:56"
+ },
+ {
+  "name": "Star m.c.mug",
+  "sku": "pc-77",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-26 17:00:55",
+  "updated_at": "2026-07-26 17:00:55"
+ },
+ {
+  "name": "Lota gol mug",
+  "sku": "pc-78",
+  "cost_price": 125.0,
+  "price": 125.0,
+  "created_at": "2026-07-26 17:08:57",
+  "updated_at": "2026-07-26 17:08:57"
+ },
+ {
+  "name": "Lota (m)plate",
+  "sku": "pc-79",
+  "cost_price": 170.0,
+  "price": 170.0,
+  "created_at": "2026-07-26 17:11:36",
+  "updated_at": "2026-07-26 17:11:36"
+ },
+ {
+  "name": "Aorang ( m) plate",
+  "sku": "pc-80",
+  "cost_price": 170.0,
+  "price": 170.0,
+  "created_at": "2026-07-26 17:13:59",
+  "updated_at": "2026-07-26 17:13:59"
+ },
+ {
+  "name": "5pic bati set",
+  "sku": "pc-81",
+  "cost_price": 635.0,
+  "price": 635.0,
+  "created_at": "2026-07-26 17:19:10",
+  "updated_at": "2026-07-26 17:19:10"
+ },
+ {
+  "name": "Star (s) bati",
+  "sku": "pc-82",
+  "cost_price": 70.0,
+  "price": 70.0,
+  "created_at": "2026-07-26 17:22:51",
+  "updated_at": "2026-07-26 17:22:51"
+ },
+ {
+  "name": "star dhakna bati(m)",
+  "sku": "pc-83",
+  "cost_price": 240.0,
+  "price": 240.0,
+  "created_at": "2026-07-26 17:25:48",
+  "updated_at": "2026-07-26 17:25:48"
+ },
+ {
+  "name": "Star dhakna bati (s)",
+  "sku": "pc-84",
+  "cost_price": 235.0,
+  "price": 235.0,
+  "created_at": "2026-07-26 17:28:01",
+  "updated_at": "2026-07-26 17:28:01"
+ },
+ {
+  "name": "l. lobon dani",
+  "sku": "pc-85",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-26 17:29:49",
+  "updated_at": "2026-07-26 17:29:49"
+ },
+ {
+  "name": "s. lobon dani",
+  "sku": "pc-86",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-07-26 17:32:22",
+  "updated_at": "2026-07-26 17:32:22"
+ },
+ {
+  "name": "Lal kodai",
+  "sku": "pc-87",
+  "cost_price": 190.0,
+  "price": 190.0,
+  "created_at": "2026-07-26 17:38:58",
+  "updated_at": "2026-07-26 17:38:58"
+ },
+ {
+  "name": "Tel kodai",
+  "sku": "pc-88",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-26 17:42:12",
+  "updated_at": "2026-07-26 17:42:12"
+ },
+ {
+  "name": "1koda k.taoya",
+  "sku": "pc-89",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-07-26 17:47:19",
+  "updated_at": "2026-07-26 17:47:19"
+ },
+ {
+  "name": "Notun koyel box",
+  "sku": "pc-90",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-26 17:54:32",
+  "updated_at": "2026-07-26 17:54:32"
+ },
+ {
+  "name": "Wash koyal box",
+  "sku": "pc-91",
+  "cost_price": 95.0,
+  "price": 95.0,
+  "created_at": "2026-07-26 18:03:07",
+  "updated_at": "2026-07-26 18:03:07"
+ },
+ {
+  "name": "buddhu ( s)",
+  "sku": "pc-92",
+  "cost_price": 155.0,
+  "price": 155.0,
+  "created_at": "2026-07-27 10:56:23",
+  "updated_at": "2026-07-27 10:56:23"
+ },
+ {
+  "name": "Buddha ( b)",
+  "sku": "pc-93",
+  "cost_price": 265.0,
+  "price": 265.0,
+  "created_at": "2026-07-27 10:59:23",
+  "updated_at": "2026-07-27 10:59:23"
+ },
+ {
+  "name": "Chad Allahu b",
+  "sku": "pc-94",
+  "cost_price": 215.0,
+  "price": 215.0,
+  "created_at": "2026-07-27 11:01:47",
+  "updated_at": "2026-07-27 11:01:47"
+ },
+ {
+  "name": "Chad Allahu s",
+  "sku": "pc-95",
+  "cost_price": 145.0,
+  "price": 145.0,
+  "created_at": "2026-07-27 11:03:57",
+  "updated_at": "2026-07-27 11:03:57"
+ },
+ {
+  "name": "Gras Allahu",
+  "sku": "pc-96",
+  "cost_price": 205.0,
+  "price": 205.0,
+  "created_at": "2026-07-27 11:05:53",
+  "updated_at": "2026-07-27 11:05:53"
+ },
+ {
+  "name": "Saqure Allahu",
+  "sku": "pc-97",
+  "cost_price": 205.0,
+  "price": 205.0,
+  "created_at": "2026-07-27 11:08:16",
+  "updated_at": "2026-07-27 11:08:16"
+ },
+ {
+  "name": "M ayina",
+  "sku": "pc-98",
+  "cost_price": 480.0,
+  "price": 480.0,
+  "created_at": "2026-07-27 11:50:25",
+  "updated_at": "2026-07-27 11:50:25"
+ },
+ {
+  "name": "Tep fuldani",
+  "sku": "pc-99",
+  "cost_price": 155.0,
+  "price": 155.0,
+  "created_at": "2026-07-27 11:52:31",
+  "updated_at": "2026-07-27 11:52:31"
+ }
+]

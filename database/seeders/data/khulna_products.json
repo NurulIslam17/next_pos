@@ -1,116 +1,154 @@
 [
-    {
-        "name": "curry patil 3 set",
-        "sku": "kh85",
-        "cost_price": 450.0,
-        "price": 450.0
-    },
-    {
-        "name": "mug",
-        "sku": "kh86",
-        "cost_price": 55.0,
-        "price": 55.0
-    },
-    {
-        "name": "cup pirich",
-        "sku": "kh87",
-        "cost_price": 55.0,
-        "price": 55.0
-    },
-    {
-        "name": "coil bati",
-        "sku": "kh88",
-        "cost_price": 65.0,
-        "price": 65.0
-    },
-    {
-        "name": "boro plate",
-        "sku": "kh89",
-        "cost_price": 105.0,
-        "price": 105.0
-    },
-    {
-        "name": "medium plate",
-        "sku": "kh90",
-        "cost_price": 90.0,
-        "price": 90.0
-    },
-    {
-        "name": "kolomdani",
-        "sku": "kh91",
-        "cost_price": 30.0,
-        "price": 30.0
-    },
-    {
-        "name": "5 bati set",
-        "sku": "kh92",
-        "cost_price": 350.0,
-        "price": 350.0
-    },
-    {
-        "name": "4 bati set",
-        "sku": "kh93",
-        "cost_price": 260.0,
-        "price": 260.0
-    },
-    {
-        "name": "3 bati set",
-        "sku": "kh94",
-        "cost_price": 180.0,
-        "price": 180.0
-    },
-    {
-        "name": "2 bati set",
-        "sku": "kh95",
-        "cost_price": 90.0,
-        "price": 90.0
-    },
-    {
-        "name": "soup bati",
-        "sku": "kh96",
-        "cost_price": 30.0,
-        "price": 30.0
-    },
-    {
-        "name": "boro fuldani",
-        "sku": "kh97",
-        "cost_price": 140.0,
-        "price": 140.0
-    },
-    {
-        "name": "wall showpich frame",
-        "sku": "kh98",
-        "cost_price": 700.0,
-        "price": 700.0
-    },
-    {
-        "name": "lobon bati & camoch",
-        "sku": "kh99",
-        "cost_price": 70.0,
-        "price": 70.0
-    },
-    {
-        "name": "glass",
-        "sku": "kh100",
-        "cost_price": 45.0,
-        "price": 45.0
-    },
-    {
-        "name": "boro camoch",
-        "sku": "kh101",
-        "cost_price": 55.0,
-        "price": 55.0
-    },
-    {
-        "name": "soup camoch",
-        "sku": "kh102",
-        "cost_price": 35.0,
-        "price": 35.0
-    },
-    {
-        "name": "batna & kat",
-        "sku": "kh103",
-        "cost_price": 120.0,
-        "price": 120.0
-    }
+ {
+  "name": "lobon bati & camoch",
+  "sku": "kh99",
+  "cost_price": 70.0,
+  "price": 70.0,
+  "created_at": "2026-06-28 12:50:00",
+  "updated_at": "2026-06-28 12:50:00"
+ },
+ {
+  "name": "wall showpich frame",
+  "sku": "kh98",
+  "cost_price": 700.0,
+  "price": 700.0,
+  "created_at": "2026-06-28 12:48:25",
+  "updated_at": "2026-06-28 12:48:25"
+ },
+ {
+  "name": "boro fuldani",
+  "sku": "kh97",
+  "cost_price": 140.0,
+  "price": 140.0,
+  "created_at": "2026-06-28 12:46:39",
+  "updated_at": "2026-06-28 12:46:39"
+ },
+ {
+  "name": "soup bati",
+  "sku": "kh96",
+  "cost_price": 30.0,
+  "price": 30.0,
+  "created_at": "2026-06-28 12:45:17",
+  "updated_at": "2026-06-28 12:45:17"
+ },
+ {
+  "name": "2 bati set",
+  "sku": "kh95",
+  "cost_price": 90.0,
+  "price": 90.0,
+  "created_at": "2026-06-28 12:43:17",
+  "updated_at": "2026-06-28 12:43:17"
+ },
+ {
+  "name": "3 bati set",
+  "sku": "kh94",
+  "cost_price": 180.0,
+  "price": 180.0,
+  "created_at": "2026-06-28 12:42:11",
+  "updated_at": "2026-06-28 12:42:11"
+ },
+ {
+  "name": "4 bati set",
+  "sku": "kh93",
+  "cost_price": 260.0,
+  "price": 260.0,
+  "created_at": "2026-06-28 12:40:23",
+  "updated_at": "2026-06-28 12:40:23"
+ },
+ {
+  "name": "5 bati set",
+  "sku": "kh92",
+  "cost_price": 350.0,
+  "price": 350.0,
+  "created_at": "2026-06-28 12:38:30",
+  "updated_at": "2026-06-28 12:38:30"
+ },
+ {
+  "name": "kolomdani",
+  "sku": "kh91",
+  "cost_price": 30.0,
+  "price": 30.0,
+  "created_at": "2026-06-28 12:36:53",
+  "updated_at": "2026-06-28 12:36:53"
+ },
+ {
+  "name": "medium plate",
+  "sku": "kh90",
+  "cost_price": 90.0,
+  "price": 90.0,
+  "created_at": "2026-06-28 12:34:34",
+  "updated_at": "2026-06-28 12:34:34"
+ },
+ {
+  "name": "boro plate",
+  "sku": "kh89",
+  "cost_price": 105.0,
+  "price": 105.0,
+  "created_at": "2026-06-28 12:33:07",
+  "updated_at": "2026-06-28 12:33:07"
+ },
+ {
+  "name": "coil bati",
+  "sku": "kh88",
+  "cost_price": 65.0,
+  "price": 65.0,
+  "created_at": "2026-06-28 12:31:10",
+  "updated_at": "2026-06-28 12:31:10"
+ },
+ {
+  "name": "cup pirich",
+  "sku": "kh87",
+  "cost_price": 55.0,
+  "price": 55.0,
+  "created_at": "2026-06-28 12:29:35",
+  "updated_at": "2026-06-28 12:29:35"
+ },
+ {
+  "name": "mug",
+  "sku": "kh86",
+  "cost_price": 55.0,
+  "price": 55.0,
+  "created_at": "2026-06-28 12:27:41",
+  "updated_at": "2026-06-28 12:27:41"
+ },
+ {
+  "name": "curry patil 3 set",
+  "sku": "kh85",
+  "cost_price": 450.0,
+  "price": 450.0,
+  "created_at": "2026-06-28 12:25:41",
+  "updated_at": "2026-06-28 12:25:41"
+ },
+ {
+  "name": "batna & kat",
+  "sku": "kh103",
+  "cost_price": 120.0,
+  "price": 120.0,
+  "created_at": "2026-06-28 12:56:02",
+  "updated_at": "2026-06-28 12:56:02"
+ },
+ {
+  "name": "soup camoch",
+  "sku": "kh102",
+  "cost_price": 35.0,
+  "price": 35.0,
+  "created_at": "2026-06-28 12:54:48",
+  "updated_at": "2026-06-28 12:54:48"
+ },
+ {
+  "name": "boro camoch",
+  "sku": "kh101",
+  "cost_price": 55.0,
+  "price": 55.0,
+  "created_at": "2026-06-28 12:53:14",
+  "updated_at": "2026-06-28 12:53:14"
+ },
+ {
+  "name": "glass",
+  "sku": "kh100",
+  "cost_price": 45.0,
+  "price": 45.0,
+  "created_at": "2026-06-28 12:51:26",
+  "updated_at": "2026-06-28 12:51:26"
+ }
 ]

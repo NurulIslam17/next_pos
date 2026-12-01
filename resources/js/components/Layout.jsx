@@ -3,6 +3,7 @@ import { BsUpcScan } from 'react-icons/bs';
 import { FiActivity, FiChevronDown, FiChevronRight, FiCreditCard, FiFileText, FiGlobe, FiGrid, FiKey, FiList, FiLogOut, FiPackage, FiPieChart, FiRotateCcw, FiSettings, FiShield, FiShoppingBag, FiShoppingCart, FiTag, FiTruck, FiUser, FiUsers, FiAward, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth';
+import logo from '../../assets/bdLogoTraa.png';
 import ChangePasswordForm from './ChangePasswordForm';
 import Modal from './Modal';
 import ProfileForm from './ProfileForm';
@@ -109,9 +110,8 @@ export default function Layout() {
     return (
         <div className="app-shell flex h-screen overflow-hidden">
             <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto bg-slate-900 text-slate-200 md:flex">
-                <div className="flex items-center gap-3 px-6 py-5">
-                    <img src="/shopflow-mark.svg" alt="" className="h-9 w-9 rounded-xl" />
-                    <span className="text-lg font-semibold tracking-tight text-white">ShopFlow</span>
+                <div className="flex items-center justify-center gap-3 px-6 py-5">
+                    <img src={logo} alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম" className="h-11 w-11 shrink-0 object-contain" />
                 </div>
                 <nav className="flex-1 space-y-1 px-3">
                     {navigation
@@ -143,8 +143,8 @@ export default function Layout() {
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">
                 <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
                     <div className="flex items-center gap-2 md:hidden">
-                        <img src="/shopflow-mark.svg" alt="" className="h-8 w-8 rounded-lg" />
-                        <span className="font-semibold">ShopFlow</span>
+                        <img src={logo} alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম" className="h-9 w-9 object-contain" />
+                        <span className="font-semibold">সমাজসেবা অধিদপ্তর</span>
                     </div>
                     <div className="ml-auto flex items-center gap-3">
                         {can('sales.create') && (

@@ -38,6 +38,7 @@ class ProductResource extends JsonResource
             ])->values()->all()),
             'image_url' => $this->whenLoaded('images', fn () => ($first = $this->images->sortBy('sort_order')->first()) ? Storage::url($first->path) : null),
             'is_active' => $this->is_active,
+            'is_new' => $this->is_new,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

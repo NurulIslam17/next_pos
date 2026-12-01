@@ -2,15 +2,19 @@ import { useState } from 'react';
 import { FiEye, FiEyeOff, FiLogIn } from 'react-icons/fi';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../auth';
+import logo from '../../assets/bdLogoTraa.png';
+
+const ORG_NAME = 'সমাজসেবা অধিদপ্তর';
+const ORG_SUBTITLE = 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার';
 
 const features = [
-    { title: 'Fast checkout', text: 'Scan, add and bill in seconds.' },
-    { title: 'Multi-shop control', text: '8 shops, one dashboard.' },
-    { title: 'Live stock', text: 'Always know what is on the shelf.' },
+    { title: 'দ্রুত বিক্রয়', text: 'স্ক্যান করে মুহূর্তেই বিল তৈরি করুন।' },
+    { title: 'একাধিক বিক্রয়কেন্দ্র', text: '৮টি বিক্রয়কেন্দ্র, একটি ড্যাশবোর্ড।' },
+    { title: 'সরাসরি মজুদ', text: 'পণ্যের মজুদ সবসময় হালনাগাদ।' },
 ];
 
-function BrandIcon({ className = 'h-11 w-11' }) {
-    return <img src="/shopflow-mark.svg" alt="" className={`${className} rounded-xl`} />;
+function BrandIcon({ className = 'h-14 w-14' }) {
+    return <img src={logo} alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম" className={`${className} object-contain`} />;
 }
 
 export default function Login() {
@@ -50,7 +54,10 @@ export default function Login() {
 
                 <div className="relative flex items-center gap-3">
                     <BrandIcon />
-                    <span className="text-xl font-semibold tracking-tight">ShopFlow</span>
+                    <div>
+                        <div className="text-xl font-semibold leading-tight">{ORG_NAME}</div>
+                        <div className="text-xs text-emerald-100">{ORG_SUBTITLE}</div>
+                    </div>
                 </div>
 
                 <div className="relative flex items-center justify-center py-6">
@@ -59,8 +66,8 @@ export default function Login() {
 
                 <div className="relative space-y-6">
                     <div>
-                        <h2 className="text-3xl font-semibold leading-tight">Run every shop from one place.</h2>
-                        <p className="mt-2 max-w-md text-emerald-100">Sales, products and stock across all your branches — simple, fast and always in sync.</p>
+                        <h2 className="text-2xl font-semibold leading-tight">সকল বিক্রয়কেন্দ্র পরিচালনা এক জায়গা থেকে।</h2>
+                        <p className="mt-2  text-emerald-100">বিক্রয়, পণ্য ও মজুদ — সব শাখায় সহজ, দ্রুত ও সমন্বিত ব্যবস্থাপনা।</p>
                     </div>
                     <ul className="grid grid-cols-3 gap-4">
                         {features.map((feature) => (
@@ -77,16 +84,19 @@ export default function Login() {
             <div className="flex flex-1 items-center justify-center bg-slate-50 px-6 py-12">
                 <div className="w-full max-w-sm">
                     <div className="mb-8 flex items-center gap-3 lg:hidden">
-                        <BrandIcon className="h-10 w-10" />
-                        <span className="text-lg font-semibold">ShopFlow</span>
+                        <BrandIcon className="h-12 w-12" />
+                        <div>
+                            <div className="text-lg font-semibold leading-tight">{ORG_NAME}</div>
+                            <div className="text-xs text-slate-500">{ORG_SUBTITLE}</div>
+                        </div>
                     </div>
 
                     <Link to="/" className="mb-5 inline-block text-sm font-medium text-emerald-600 transition hover:text-emerald-500">
-                        ← Back to home
+                        ← হোমে ফিরে যান
                     </Link>
 
-                    <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
-                    <p className="mt-1 text-sm text-slate-500">Sign in to open your register.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight">স্বাগতম</h1>
+                    <p className="mt-1 text-sm text-slate-500">আপনার রেজিস্টারে প্রবেশ করতে সাইন ইন করুন।</p>
 
                     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
                         {error && (
@@ -96,7 +106,7 @@ export default function Login() {
                         )}
 
                         <label className="block text-sm font-medium">
-                            Email
+                            ইমেইল
                             <div className="relative mt-1.5">
                                 <svg className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                                     <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -107,14 +117,14 @@ export default function Login() {
                         </label>
 
                         <label className="block text-sm font-medium">
-                            Password
+                            পাসওয়ার্ড
                             <div className="relative mt-1.5">
                                 <svg className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                                     <rect x="4" y="11" width="16" height="9" rx="2" />
                                     <path d="M8 11V8a4 4 0 018 0v3" />
                                 </svg>
                                 <input type={showPassword ? 'text' : 'password'} required autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} pr-11`} />
-                                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখান'} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
                                     {showPassword ? <FiEyeOff className="h-5 w-5" /> : <FiEye className="h-5 w-5" />}
                                 </button>
                             </div>
@@ -122,11 +132,11 @@ export default function Login() {
 
                         <button type="submit" disabled={isSubmitting} className="flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-600 px-4 py-2.5 font-medium text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-60">
                             {isSubmitting ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <FiLogIn className="h-4 w-4" />}
-                            {isSubmitting ? 'Signing in…' : 'Sign in'}
+                            {isSubmitting ? 'সাইন ইন হচ্ছে…' : 'সাইন ইন'}
                         </button>
                     </form>
 
-                    <p className="mt-8 text-center text-xs text-slate-400">© {new Date().getFullYear()} ShopFlow · All rights reserved</p>
+                    <p className="mt-8 text-center text-xs text-slate-400">© {new Date().getFullYear()} {ORG_NAME} · সর্বস্বত্ব সংরক্ষিত</p>
                 </div>
             </div>
         </div>

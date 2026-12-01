@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'brand_id', 'supplier_id', 'created_by_shop_id', 'name', 'sku', 'cost_price', 'price', 'stock', 'stock_alert', 'vat', 'vat_type', 'note', 'is_active'])]
+#[Fillable(['category_id', 'brand_id', 'supplier_id', 'created_by_shop_id', 'name', 'sku', 'cost_price', 'price', 'stock', 'stock_alert', 'vat', 'vat_type', 'note', 'is_active', 'is_new'])]
 class Product extends Model
 {
     protected static function booted(): void
@@ -24,6 +24,7 @@ class Product extends Model
             'stock_alert' => 'integer',
             'vat' => 'decimal:2',
             'is_active' => 'boolean',
+            'is_new' => 'boolean',
         ];
     }
 
