@@ -30,14 +30,17 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
             ->get();
     }
 
-    public function search(?string $term, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null): LengthAwarePaginator
+    public function search(?string $term, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null, ?string $fromDate = null, ?string $toDate = null): LengthAwarePaginator
     {
-        return $this->model
+        $query = $this->model
             ->with(['category', 'brand', 'supplier', 'createdByShop', 'images'])
             ->when($term, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('sku', 'like', "%{$term}%")))
             ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))
             ->when($shopId, fn ($q) => $q->where('created_by_shop_id', $shopId))
-            ->latest()
-            ->paginate($perPage);
+            ->when($fromDate, fn ($q) => $q->whereDate('created_at', '>=', $fromDate))
+            ->when($toDate, fn ($q) => $q->whereDate('created_at', '<=', $toDate))
+            ->latest();
+
+        return $query->paginate($perPage > 0 ? $perPage : max($query->count(), 1));
     }
 }

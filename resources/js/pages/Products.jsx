@@ -94,6 +94,9 @@ export default function Products() {
     const [search, setSearch] = useState('');
     const [query, setQuery] = useState('');
     const [page, setPage] = useState(1);
+    const [perPage, setPerPage] = useState('10');
+    const [fromDate, setFromDate] = useState('');
+    const [toDate, setToDate] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [searchParams, setSearchParams] = useSearchParams();
@@ -106,7 +109,7 @@ export default function Products() {
         setIsLoading(true);
         setError('');
         try {
-            const response = await api('/products', { params: { search: query, category_id: categoryId, page, per_page: 10 } });
+            const response = await api('/products', { params: { search: query, category_id: categoryId, from_date: fromDate, to_date: toDate, page, per_page: perPage } });
             setProducts(response.data);
             setMeta(response.meta);
         } catch (e) {
@@ -114,7 +117,7 @@ export default function Products() {
         } finally {
             setIsLoading(false);
         }
-    }, [query, categoryId, page]);
+    }, [query, categoryId, fromDate, toDate, perPage, page]);
 
     useEffect(() => {
         load();
@@ -170,7 +173,7 @@ export default function Products() {
                     <h1 className="text-xl font-semibold">Products</h1>
                     {meta && <p className="text-sm text-slate-500">{meta.total.toLocaleString()} items</p>}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <select
                         value={categoryId}
                         onChange={(e) => {
@@ -184,6 +187,54 @@ export default function Products() {
                             <option key={category.id} value={category.id}>{category.name}</option>
                         ))}
                     </select>
+                    <select
+                        aria-label="Rows per page"
+                        value={perPage}
+                        onChange={(e) => {
+                            setPage(1);
+                            setPerPage(e.target.value);
+                        }}
+                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    >
+                        {['10', '20', '50', '100', '250', '500', 'all'].map((size) => (
+                            <option key={size} value={size}>{size === 'all' ? 'All' : `${size} per page`}</option>
+                        ))}
+                    </select>
+                    <input
+                        type="date"
+                        aria-label="From date"
+                        value={fromDate}
+                        max={toDate || undefined}
+                        onChange={(e) => {
+                            setPage(1);
+                            setFromDate(e.target.value);
+                        }}
+                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    />
+                    <input
+                        type="date"
+                        aria-label="To date"
+                        value={toDate}
+                        min={fromDate || undefined}
+                        onChange={(e) => {
+                            setPage(1);
+                            setToDate(e.target.value);
+                        }}
+                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    />
+                    {(fromDate || toDate) && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setPage(1);
+                                setFromDate('');
+                                setToDate('');
+                            }}
+                            className={secondaryButton}
+                        >
+                            Clear dates
+                        </button>
+                    )}
                     <input
                         type="search"
                         placeholder="Search name or code…"
