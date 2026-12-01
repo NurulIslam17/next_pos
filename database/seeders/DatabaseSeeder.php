@@ -27,6 +27,8 @@ class DatabaseSeeder extends Seeder
             KhulnaProductSeeder::class,
             RajshahiProductSeeder::class,
             MymensingProductSeeder::class,
+            RangpurProductSeeder::class,
+            ChottogramProductSeeder::class,
             SupplierSeeder::class,
             PaymentTypeSeeder::class,
             CustomerSeeder::class,

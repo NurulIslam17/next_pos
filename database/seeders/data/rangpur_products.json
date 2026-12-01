@@ -1,0 +1,882 @@
+[
+ {
+  "name": "Nokshi Katha",
+  "sku": "RN26112682",
+  "cost_price": 8400.0,
+  "price": 8400.0,
+  "created_at": "2026-11-26 14:38:00",
+  "updated_at": "2026-11-26 14:38:00"
+ },
+ {
+  "name": "Monipuri Gamsa",
+  "sku": "RN26113462",
+  "cost_price": 270.0,
+  "price": 270.0,
+  "created_at": "2026-11-30 15:20:12",
+  "updated_at": "2026-11-30 15:20:12"
+ },
+ {
+  "name": "2-pic",
+  "sku": "RN26114855",
+  "cost_price": 2160.0,
+  "price": 2160.0,
+  "created_at": "2026-11-26 14:43:20",
+  "updated_at": "2026-11-26 14:43:20"
+ },
+ {
+  "name": "1 pic",
+  "sku": "RN26116793",
+  "cost_price": 1080.0,
+  "price": 1080.0,
+  "created_at": "2026-11-26 14:45:01",
+  "updated_at": "2026-11-26 14:45:01"
+ },
+ {
+  "name": "মিডিয়াম ফুলদানী",
+  "sku": "RN26121646",
+  "cost_price": 90.0,
+  "price": 90.0,
+  "created_at": "2026-12-01 10:59:51",
+  "updated_at": "2026-12-01 10:59:51"
+ },
+ {
+  "name": "গোল শো-পিচ",
+  "sku": "RN26122198",
+  "cost_price": 45.0,
+  "price": 45.0,
+  "created_at": "2026-12-01 11:00:58",
+  "updated_at": "2026-12-01 11:00:58"
+ },
+ {
+  "name": "খারা পাতিল",
+  "sku": "RN26122281",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-12-01 10:56:42",
+  "updated_at": "2026-12-01 10:56:42"
+ },
+ {
+  "name": "পা-ঘসা",
+  "sku": "RN26122838",
+  "cost_price": 20.0,
+  "price": 20.0,
+  "created_at": "2026-12-01 11:01:50",
+  "updated_at": "2026-12-01 11:01:50"
+ },
+ {
+  "name": "৪ বাটি সেট",
+  "sku": "RN26123061",
+  "cost_price": 225.0,
+  "price": 225.0,
+  "created_at": "2026-12-01 10:57:46",
+  "updated_at": "2026-12-01 10:57:46"
+ },
+ {
+  "name": "কারি পাতিল ৩সেট",
+  "sku": "RN26123129",
+  "cost_price": 430.0,
+  "price": 430.0,
+  "created_at": "2026-12-01 10:34:23",
+  "updated_at": "2026-12-01 10:34:23"
+ },
+ {
+  "name": "মগ",
+  "sku": "RN26123954",
+  "cost_price": 70.0,
+  "price": 70.0,
+  "created_at": "2026-12-01 10:11:36",
+  "updated_at": "2026-12-01 10:11:36"
+ },
+ {
+  "name": "কাঠ",
+  "sku": "RN26124011",
+  "cost_price": 40.0,
+  "price": 40.0,
+  "created_at": "2026-12-01 10:29:39",
+  "updated_at": "2026-12-01 10:29:39"
+ },
+ {
+  "name": "টি-পট সেট",
+  "sku": "RN26124346",
+  "cost_price": 1235.0,
+  "price": 1235.0,
+  "created_at": "2026-12-01 11:03:00",
+  "updated_at": "2026-12-01 11:03:00"
+ },
+ {
+  "name": "গ্লাস",
+  "sku": "RN26124846",
+  "cost_price": 50.0,
+  "price": 50.0,
+  "created_at": "2026-12-01 10:14:28",
+  "updated_at": "2026-12-01 10:14:28"
+ },
+ {
+  "name": "Allahu",
+  "sku": "RN26125823",
+  "cost_price": 55.0,
+  "price": 55.0,
+  "created_at": "2026-12-01 10:06:38",
+  "updated_at": "2026-12-01 10:06:38"
+ },
+ {
+  "name": "জগ",
+  "sku": "RN26125838",
+  "cost_price": 185.0,
+  "price": 185.0,
+  "created_at": "2026-12-01 10:35:23",
+  "updated_at": "2026-12-01 10:35:23"
+ },
+ {
+  "name": "ঢাকনা বাটি",
+  "sku": "RN26128078",
+  "cost_price": 95.0,
+  "price": 95.0,
+  "created_at": "2026-12-01 11:04:10",
+  "updated_at": "2026-12-01 11:04:10"
+ },
+ {
+  "name": "বড় প্লেট",
+  "sku": "RN26128339",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-12-01 10:55:31",
+  "updated_at": "2026-12-01 10:55:31"
+ },
+ {
+  "name": "কয়েলবাটি",
+  "sku": "RN26128656",
+  "cost_price": 60.0,
+  "price": 60.0,
+  "created_at": "2026-12-01 10:16:13",
+  "updated_at": "2026-12-01 10:16:13"
+ },
+ {
+  "name": "বাটনা",
+  "sku": "RN26128808",
+  "cost_price": 70.0,
+  "price": 70.0,
+  "created_at": "2026-12-01 10:18:17",
+  "updated_at": "2026-12-01 10:18:17"
+ },
+ {
+  "name": "কলমদানী",
+  "sku": "RN26128819",
+  "cost_price": 40.0,
+  "price": 40.0,
+  "created_at": "2026-12-01 10:32:09",
+  "updated_at": "2026-12-01 10:32:09"
+ },
+ {
+  "name": "কাপ-প্রিচ",
+  "sku": "RN26128914",
+  "cost_price": 65.0,
+  "price": 65.0,
+  "created_at": "2026-12-01 10:30:58",
+  "updated_at": "2026-12-01 10:30:58"
+ },
+ {
+  "name": "বড় ফুলদানী",
+  "sku": "RN26129510",
+  "cost_price": 140.0,
+  "price": 140.0,
+  "created_at": "2026-12-01 10:58:48",
+  "updated_at": "2026-12-01 10:58:48"
+ },
+ {
+  "name": "ঝুলনা টপ ৩সেট",
+  "sku": "RN26129626",
+  "cost_price": 300.0,
+  "price": 300.0,
+  "created_at": "2026-12-01 10:54:33",
+  "updated_at": "2026-12-01 10:54:33"
+ },
+ {
+  "name": "KASAR THALA  9\"",
+  "sku": "RPS-52",
+  "cost_price": 2425.0,
+  "price": 2425.0,
+  "created_at": "2026-07-02 13:56:48",
+  "updated_at": "2026-07-02 13:56:48"
+ },
+ {
+  "name": "KASAR GLASH",
+  "sku": "RPS-53",
+  "cost_price": 1990.0,
+  "price": 1990.0,
+  "created_at": "2026-07-02 13:58:05",
+  "updated_at": "2026-07-02 13:58:05"
+ },
+ {
+  "name": "KASAR GLASH",
+  "sku": "RPS-54",
+  "cost_price": 2230.0,
+  "price": 2230.0,
+  "created_at": "2026-07-02 13:59:22",
+  "updated_at": "2026-07-02 13:59:22"
+ },
+ {
+  "name": "KASAR TOAL GLASH",
+  "sku": "RPS-55",
+  "cost_price": 1870.0,
+  "price": 1870.0,
+  "created_at": "2026-07-02 14:00:26",
+  "updated_at": "2026-07-02 14:00:26"
+ },
+ {
+  "name": "KASAR TOAL GLASH",
+  "sku": "RPS-56",
+  "cost_price": 1950.0,
+  "price": 1950.0,
+  "created_at": "2026-07-02 14:01:28",
+  "updated_at": "2026-07-02 14:01:28"
+ },
+ {
+  "name": "KASAR TOAL GLASH",
+  "sku": "RPS-57",
+  "cost_price": 1850.0,
+  "price": 1850.0,
+  "created_at": "2026-07-02 14:02:32",
+  "updated_at": "2026-07-02 14:02:32"
+ },
+ {
+  "name": "PIT.BORO.MOG",
+  "sku": "RPS-58",
+  "cost_price": 1235.0,
+  "price": 1235.0,
+  "created_at": "2026-07-02 14:04:04",
+  "updated_at": "2026-07-02 14:04:04"
+ },
+ {
+  "name": "PIT.BORO.MOG",
+  "sku": "RPS-59",
+  "cost_price": 1650.0,
+  "price": 1650.0,
+  "created_at": "2026-07-02 14:05:06",
+  "updated_at": "2026-07-02 14:05:06"
+ },
+ {
+  "name": "PIT.BORO.MOG",
+  "sku": "RPS-60",
+  "cost_price": 1585.0,
+  "price": 1585.0,
+  "created_at": "2026-07-02 14:06:08",
+  "updated_at": "2026-07-02 14:06:08"
+ },
+ {
+  "name": "PIT.CHOTO.MOG",
+  "sku": "RPS-61",
+  "cost_price": 885.0,
+  "price": 885.0,
+  "created_at": "2026-07-02 14:07:19",
+  "updated_at": "2026-07-02 14:07:19"
+ },
+ {
+  "name": "PIT.CHOTO.MOG",
+  "sku": "RPS-62",
+  "cost_price": 865.0,
+  "price": 865.0,
+  "created_at": "2026-07-02 14:08:15",
+  "updated_at": "2026-07-02 14:08:15"
+ },
+ {
+  "name": "KASAR BATI",
+  "sku": "RPS-63",
+  "cost_price": 1080.0,
+  "price": 1080.0,
+  "created_at": "2026-07-02 14:09:34",
+  "updated_at": "2026-07-02 14:09:34"
+ },
+ {
+  "name": "KASAR BATI",
+  "sku": "RPS-64",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-02 14:10:32",
+  "updated_at": "2026-07-02 14:10:32"
+ },
+ {
+  "name": "KASAR BATI",
+  "sku": "RPS-65",
+  "cost_price": 1280.0,
+  "price": 1280.0,
+  "created_at": "2026-07-02 14:11:40",
+  "updated_at": "2026-07-02 14:11:40"
+ },
+ {
+  "name": "PIT.THALA",
+  "sku": "RPS-66",
+  "cost_price": 1820.0,
+  "price": 1820.0,
+  "created_at": "2026-07-02 14:12:52",
+  "updated_at": "2026-07-02 14:12:52"
+ },
+ {
+  "name": "PIT.THALA",
+  "sku": "RPS-67",
+  "cost_price": 1930.0,
+  "price": 1930.0,
+  "created_at": "2026-07-02 14:14:01",
+  "updated_at": "2026-07-02 14:14:01"
+ },
+ {
+  "name": "PIT.THALA",
+  "sku": "RPS-68",
+  "cost_price": 1850.0,
+  "price": 1850.0,
+  "created_at": "2026-07-02 14:15:05",
+  "updated_at": "2026-07-02 14:15:05"
+ },
+ {
+  "name": "PIT.THALA",
+  "sku": "RPS-69",
+  "cost_price": 1730.0,
+  "price": 1730.0,
+  "created_at": "2026-07-02 14:17:11",
+  "updated_at": "2026-07-02 14:17:11"
+ },
+ {
+  "name": "PIT.GLASH",
+  "sku": "RPS-70",
+  "cost_price": 1435.0,
+  "price": 1435.0,
+  "created_at": "2026-07-02 14:19:43",
+  "updated_at": "2026-07-02 14:19:43"
+ },
+ {
+  "name": "PIT.GLASH",
+  "sku": "RPS-71",
+  "cost_price": 1465.0,
+  "price": 1465.0,
+  "created_at": "2026-07-02 14:21:46",
+  "updated_at": "2026-07-02 14:21:46"
+ },
+ {
+  "name": "PIT.GLASH",
+  "sku": "RPS-72",
+  "cost_price": 1180.0,
+  "price": 1180.0,
+  "created_at": "2026-07-02 14:23:11",
+  "updated_at": "2026-07-02 14:23:11"
+ },
+ {
+  "name": "PIT.BATI",
+  "sku": "RPS-73",
+  "cost_price": 1080.0,
+  "price": 1080.0,
+  "created_at": "2026-07-02 14:25:22",
+  "updated_at": "2026-07-02 14:25:22"
+ },
+ {
+  "name": "PIT.BATI",
+  "sku": "RPS-74",
+  "cost_price": 1025.0,
+  "price": 1025.0,
+  "created_at": "2026-07-02 14:27:14",
+  "updated_at": "2026-07-02 14:27:14"
+ },
+ {
+  "name": "PIT.BATI",
+  "sku": "RPS-75",
+  "cost_price": 1115.0,
+  "price": 1115.0,
+  "created_at": "2026-07-02 14:30:36",
+  "updated_at": "2026-07-02 14:30:36"
+ },
+ {
+  "name": "PIT.BATI",
+  "sku": "RPS-76",
+  "cost_price": 1045.0,
+  "price": 1045.0,
+  "created_at": "2026-07-02 14:32:39",
+  "updated_at": "2026-07-02 14:32:39"
+ },
+ {
+  "name": "PIT.BATI",
+  "sku": "RPS-77",
+  "cost_price": 1130.0,
+  "price": 1130.0,
+  "created_at": "2026-07-02 14:34:41",
+  "updated_at": "2026-07-02 14:34:41"
+ },
+ {
+  "name": "TREE",
+  "sku": "RPS-78",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-02 14:36:33",
+  "updated_at": "2026-07-02 14:36:33"
+ },
+ {
+  "name": "FULDANI",
+  "sku": "RPS-79",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-02 15:15:14",
+  "updated_at": "2026-07-02 15:15:14"
+ },
+ {
+  "name": "JUELARY BOX",
+  "sku": "RPS-80",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-02 15:16:28",
+  "updated_at": "2026-07-02 15:16:28"
+ },
+ {
+  "name": "SONGKHO",
+  "sku": "RPS-81",
+  "cost_price": 170.0,
+  "price": 170.0,
+  "created_at": "2026-07-02 15:17:39",
+  "updated_at": "2026-07-02 15:17:39"
+ },
+ {
+  "name": "PODDO",
+  "sku": "RPS-82",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-02 15:19:54",
+  "updated_at": "2026-07-02 15:19:54"
+ },
+ {
+  "name": "PUTUL",
+  "sku": "RPS-83",
+  "cost_price": 130.0,
+  "price": 130.0,
+  "created_at": "2026-07-02 15:20:56",
+  "updated_at": "2026-07-02 15:20:56"
+ },
+ {
+  "name": "STAR TRE",
+  "sku": "RPS-84",
+  "cost_price": 85.0,
+  "price": 85.0,
+  "created_at": "2026-07-02 15:21:59",
+  "updated_at": "2026-07-02 15:21:59"
+ },
+ {
+  "name": "NOUKA",
+  "sku": "RPS-85",
+  "cost_price": 100.0,
+  "price": 100.0,
+  "created_at": "2026-07-02 15:23:07",
+  "updated_at": "2026-07-02 15:23:07"
+ },
+ {
+  "name": "KOSTAR",
+  "sku": "RPS-86",
+  "cost_price": 65.0,
+  "price": 65.0,
+  "created_at": "2026-07-02 15:24:06",
+  "updated_at": "2026-07-02 15:24:06"
+ },
+ {
+  "name": "Royal Long Wallet",
+  "sku": "RPS1",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-06-28 14:46:22",
+  "updated_at": "2026-06-28 14:46:22"
+ },
+ {
+  "name": "Black Belt",
+  "sku": "RPS10",
+  "cost_price": 990.0,
+  "price": 990.0,
+  "created_at": "2026-06-28 15:06:11",
+  "updated_at": "2026-06-28 15:06:11"
+ },
+ {
+  "name": "Mesh Belt",
+  "sku": "RPS11",
+  "cost_price": 1150.0,
+  "price": 1150.0,
+  "created_at": "2026-06-28 15:12:50",
+  "updated_at": "2026-06-28 15:12:50"
+ },
+ {
+  "name": "Reverse Belt",
+  "sku": "RPS12",
+  "cost_price": 950.0,
+  "price": 950.0,
+  "created_at": "2026-06-28 15:13:48",
+  "updated_at": "2026-06-28 15:13:48"
+ },
+ {
+  "name": "Small Combo",
+  "sku": "RPS13",
+  "cost_price": 2225.0,
+  "price": 2225.0,
+  "created_at": "2026-06-28 15:15:47",
+  "updated_at": "2026-06-28 15:15:47"
+ },
+ {
+  "name": "Big Combo",
+  "sku": "RPS14",
+  "cost_price": 3300.0,
+  "price": 3300.0,
+  "created_at": "2026-06-28 15:16:55",
+  "updated_at": "2026-06-28 15:16:55"
+ },
+ {
+  "name": "3-pics",
+  "sku": "RPS15",
+  "cost_price": 1620.0,
+  "price": 1620.0,
+  "created_at": "2026-07-01 11:13:04",
+  "updated_at": "2026-07-01 11:13:04"
+ },
+ {
+  "name": "2-pics",
+  "sku": "RPS16",
+  "cost_price": 1620.0,
+  "price": 1620.0,
+  "created_at": "2026-07-01 11:59:57",
+  "updated_at": "2026-07-01 11:59:57"
+ },
+ {
+  "name": "Cover Bed",
+  "sku": "RPS17",
+  "cost_price": 1850.0,
+  "price": 1850.0,
+  "created_at": "2026-07-01 12:02:14",
+  "updated_at": "2026-07-01 12:02:14"
+ },
+ {
+  "name": "3Pic Gujrati",
+  "sku": "RPS18",
+  "cost_price": 1620.0,
+  "price": 1620.0,
+  "created_at": "2026-07-01 12:05:14",
+  "updated_at": "2026-07-01 12:05:14"
+ },
+ {
+  "name": "Aplic 2Pic",
+  "sku": "RPS19",
+  "cost_price": 1890.0,
+  "price": 1890.0,
+  "created_at": "2026-07-01 12:11:34",
+  "updated_at": "2026-07-01 12:11:34"
+ },
+ {
+  "name": "Elegant Long Wallet",
+  "sku": "RPS2",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-06-28 14:49:07",
+  "updated_at": "2026-06-28 14:49:07"
+ },
+ {
+  "name": "Noksi katha",
+  "sku": "RPS20",
+  "cost_price": 3240.0,
+  "price": 3240.0,
+  "created_at": "2026-07-01 12:13:03",
+  "updated_at": "2026-07-01 12:13:03"
+ },
+ {
+  "name": "SOTORONJI-4’*6’",
+  "sku": "RPS21",
+  "cost_price": 3640.0,
+  "price": 3640.0,
+  "created_at": "2026-07-01 12:23:01",
+  "updated_at": "2026-07-01 12:23:01"
+ },
+ {
+  "name": "SOTORONJI-3’*5’",
+  "sku": "RPS22",
+  "cost_price": 2150.0,
+  "price": 2150.0,
+  "created_at": "2026-07-01 12:24:55",
+  "updated_at": "2026-07-01 12:24:55"
+ },
+ {
+  "name": "MATE PRINT",
+  "sku": "RPS23",
+  "cost_price": 2150.0,
+  "price": 2150.0,
+  "created_at": "2026-07-01 12:27:23",
+  "updated_at": "2026-07-01 12:27:23"
+ },
+ {
+  "name": "TEBLE MATE JAMDANI",
+  "sku": "RPS24",
+  "cost_price": 1320.0,
+  "price": 1320.0,
+  "created_at": "2026-07-01 12:28:50",
+  "updated_at": "2026-07-01 12:28:50"
+ },
+ {
+  "name": "RAUND MATE 36”",
+  "sku": "RPS25",
+  "cost_price": 1280.0,
+  "price": 1280.0,
+  "created_at": "2026-07-01 12:29:58",
+  "updated_at": "2026-07-01 12:29:58"
+ },
+ {
+  "name": "RAUND MATE 11”",
+  "sku": "RPS26",
+  "cost_price": 135.0,
+  "price": 135.0,
+  "created_at": "2026-07-01 12:31:57",
+  "updated_at": "2026-07-01 12:31:57"
+ },
+ {
+  "name": "SOTORONJI-2’*3’",
+  "sku": "RPS27",
+  "cost_price": 740.0,
+  "price": 740.0,
+  "created_at": "2026-07-01 12:33:16",
+  "updated_at": "2026-07-01 12:33:16"
+ },
+ {
+  "name": "SOTORONJI PAPOSH – 18”*24”",
+  "sku": "RPS28",
+  "cost_price": 445.0,
+  "price": 445.0,
+  "created_at": "2026-07-01 12:34:28",
+  "updated_at": "2026-07-01 12:34:28"
+ },
+ {
+  "name": "SOTORONJI PAPOSH –18”*28”",
+  "sku": "RPS29",
+  "cost_price": 510.0,
+  "price": 510.0,
+  "created_at": "2026-07-01 12:35:44",
+  "updated_at": "2026-07-01 12:35:44"
+ },
+ {
+  "name": "Prime Long Wallet",
+  "sku": "RPS3",
+  "cost_price": 1550.0,
+  "price": 1550.0,
+  "created_at": "2026-06-28 14:52:14",
+  "updated_at": "2026-06-28 14:52:14"
+ },
+ {
+  "name": "WALL MATE",
+  "sku": "RPS30",
+  "cost_price": 1980.0,
+  "price": 1980.0,
+  "created_at": "2026-07-01 12:36:49",
+  "updated_at": "2026-07-01 12:36:49"
+ },
+ {
+  "name": "TEBLE RUNER",
+  "sku": "RPS31",
+  "cost_price": 870.0,
+  "price": 870.0,
+  "created_at": "2026-07-01 13:31:47",
+  "updated_at": "2026-07-01 13:31:47"
+ },
+ {
+  "name": "LAL MURI",
+  "sku": "RPS32",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-01 14:24:35",
+  "updated_at": "2026-07-01 14:24:35"
+ },
+ {
+  "name": "CHAL VAJA",
+  "sku": "RPS33",
+  "cost_price": 110.0,
+  "price": 110.0,
+  "created_at": "2026-07-01 14:25:45",
+  "updated_at": "2026-07-01 14:25:45"
+ },
+ {
+  "name": "Noksi katha",
+  "sku": "RPS34",
+  "cost_price": 4550.0,
+  "price": 4550.0,
+  "created_at": "2026-07-01 14:31:54",
+  "updated_at": "2026-07-01 14:31:54"
+ },
+ {
+  "name": "3-pic",
+  "sku": "RPS340",
+  "cost_price": 2350.0,
+  "price": 2350.0,
+  "created_at": "2026-07-02 11:52:02",
+  "updated_at": "2026-07-02 11:52:02"
+ },
+ {
+  "name": "BED SHEED",
+  "sku": "RPS35",
+  "cost_price": 3900.0,
+  "price": 3900.0,
+  "created_at": "2026-07-01 14:33:44",
+  "updated_at": "2026-07-01 14:33:44"
+ },
+ {
+  "name": "BEXI 2 PICE",
+  "sku": "RPS36",
+  "cost_price": 3120.0,
+  "price": 3120.0,
+  "created_at": "2026-07-01 14:35:33",
+  "updated_at": "2026-07-01 14:35:33"
+ },
+ {
+  "name": "SEMI BOLAKA 3 PICE",
+  "sku": "RPS37",
+  "cost_price": 3120.0,
+  "price": 3120.0,
+  "created_at": "2026-07-01 14:36:40",
+  "updated_at": "2026-07-01 14:36:40"
+ },
+ {
+  "name": "KHADI 2 PICE",
+  "sku": "RPS38",
+  "cost_price": 2870.0,
+  "price": 2870.0,
+  "created_at": "2026-07-02 10:06:53",
+  "updated_at": "2026-07-02 10:06:53"
+ },
+ {
+  "name": "SUPARI PAATA",
+  "sku": "RPS39",
+  "cost_price": 150.0,
+  "price": 150.0,
+  "created_at": "2026-07-02 10:10:56",
+  "updated_at": "2026-07-02 10:10:56"
+ },
+ {
+  "name": "Navrro Long Wallet",
+  "sku": "RPS4",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-06-28 14:54:16",
+  "updated_at": "2026-06-28 14:54:16"
+ },
+ {
+  "name": "3-pic",
+  "sku": "RPS41",
+  "cost_price": 1950.0,
+  "price": 1950.0,
+  "created_at": "2026-07-02 11:56:43",
+  "updated_at": "2026-07-02 11:56:43"
+ },
+ {
+  "name": "3-pic",
+  "sku": "RPS42",
+  "cost_price": 3000.0,
+  "price": 3000.0,
+  "created_at": "2026-07-02 11:59:09",
+  "updated_at": "2026-07-02 11:59:09"
+ },
+ {
+  "name": "2-pic",
+  "sku": "RPS43",
+  "cost_price": 3000.0,
+  "price": 3000.0,
+  "created_at": "2026-07-02 12:03:22",
+  "updated_at": "2026-07-02 12:03:22"
+ },
+ {
+  "name": "3-pic",
+  "sku": "RPS44",
+  "cost_price": 1050.0,
+  "price": 1050.0,
+  "created_at": "2026-07-02 12:08:40",
+  "updated_at": "2026-07-02 12:08:40"
+ },
+ {
+  "name": "2-pic",
+  "sku": "RPS45",
+  "cost_price": 1050.0,
+  "price": 1550.0,
+  "created_at": "2026-07-02 12:09:45",
+  "updated_at": "2026-07-02 12:09:45"
+ },
+ {
+  "name": "Little frog dress",
+  "sku": "RPS46",
+  "cost_price": 875.0,
+  "price": 875.0,
+  "created_at": "2026-07-02 12:29:37",
+  "updated_at": "2026-07-02 12:29:37"
+ },
+ {
+  "name": "PARTY DRESS",
+  "sku": "RPS47",
+  "cost_price": 1300.0,
+  "price": 1300.0,
+  "created_at": "2026-07-02 12:32:16",
+  "updated_at": "2026-07-02 12:32:16"
+ },
+ {
+  "name": "Little frog dress",
+  "sku": "RPS48",
+  "cost_price": 560.0,
+  "price": 560.0,
+  "created_at": "2026-07-02 12:37:18",
+  "updated_at": "2026-07-02 12:37:18"
+ },
+ {
+  "name": "BED COVER",
+  "sku": "RPS49",
+  "cost_price": 1500.0,
+  "price": 1500.0,
+  "created_at": "2026-07-02 12:38:25",
+  "updated_at": "2026-07-02 12:38:25"
+ },
+ {
+  "name": "Suprem Long Wallet",
+  "sku": "RPS5",
+  "cost_price": 1500.0,
+  "price": 1500.0,
+  "created_at": "2026-06-28 14:59:11",
+  "updated_at": "2026-06-28 14:59:11"
+ },
+ {
+  "name": "KASAR THALA 10\"",
+  "sku": "RPS50",
+  "cost_price": 2935.0,
+  "price": 2935.0,
+  "created_at": "2026-07-02 13:41:15",
+  "updated_at": "2026-07-02 13:41:15"
+ },
+ {
+  "name": "KASAR THALA  9\"",
+  "sku": "RPS51",
+  "cost_price": 2635.0,
+  "price": 2635.0,
+  "created_at": "2026-07-02 13:55:55",
+  "updated_at": "2026-07-02 13:55:55"
+ },
+ {
+  "name": "Aura Short Wallet",
+  "sku": "RPS6",
+  "cost_price": 950.0,
+  "price": 950.0,
+  "created_at": "2026-06-28 15:00:47",
+  "updated_at": "2026-06-28 15:00:47"
+ },
+ {
+  "name": "Tactiq Short Wallet",
+  "sku": "RPS7",
+  "cost_price": 520.0,
+  "price": 520.0,
+  "created_at": "2026-06-28 15:02:18",
+  "updated_at": "2026-06-28 15:02:18"
+ },
+ {
+  "name": "Holdet Card Holder",
+  "sku": "RPS8",
+  "cost_price": 450.0,
+  "price": 450.0,
+  "created_at": "2026-06-28 15:03:32",
+  "updated_at": "2026-06-28 15:03:32"
+ },
+ {
+  "name": "Corco Belt",
+  "sku": "RPS9",
+  "cost_price": 1100.0,
+  "price": 1100.0,
+  "created_at": "2026-06-28 15:05:04",
+  "updated_at": "2026-06-28 15:05:04"
+ }
+]
