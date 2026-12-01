@@ -1,0 +1,1250 @@
+[
+ {
+  "name": "Rans Royal Long wallet",
+  "sku": "PS-1",
+  "cost_price": 1550.0,
+  "price": 1550.0
+ },
+ {
+  "name": "Rans Black belt",
+  "sku": "PS-10",
+  "cost_price": 990.0,
+  "price": 990.0
+ },
+ {
+  "name": "5P বাটি সেট(৫পদ)",
+  "sku": "PS-100",
+  "cost_price": 635.0,
+  "price": 635.0
+ },
+ {
+  "name": "স্টার ৩P বাটি সেট",
+  "sku": "PS-101",
+  "cost_price": 600.0,
+  "price": 600.0
+ },
+ {
+  "name": "খড়খড়ি নাস্তার প্লেট",
+  "sku": "PS-102",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লাল কড়াই",
+  "sku": "PS-103",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "1 কড়া কালো তাওয়া",
+  "sku": "PS-104",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "তেল কড়াই",
+  "sku": "PS-105",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "চাঁদ আল্লাহু",
+  "sku": "PS-106",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "লতা পাতা আল্লাহু",
+  "sku": "PS-107",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "গাছ আল্লাহু",
+  "sku": "PS-108",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "বিসমিল্লাহ",
+  "sku": "PS-109",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "Rans Mesh Belt",
+  "sku": "PS-11",
+  "cost_price": 1150.0,
+  "price": 1150.0
+ },
+ {
+  "name": "বৌদ্ধ (B)",
+  "sku": "PS-110",
+  "cost_price": 265.0,
+  "price": 265.0
+ },
+ {
+  "name": "বৌদ্ধ ( S)",
+  "sku": "PS-111",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "আয়না (৩) পদ",
+  "sku": "PS-112",
+  "cost_price": 480.0,
+  "price": 480.0
+ },
+ {
+  "name": "টেপ ফুলদানি",
+  "sku": "PS-113",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "ছোট ফুলদানি",
+  "sku": "PS-114",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "করবি ফুলদানি",
+  "sku": "PS-115",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "এমবুস ফুলদানি (S)",
+  "sku": "PS-116",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "এমবুস ফুলদানি(M)",
+  "sku": "PS-117",
+  "cost_price": 300.0,
+  "price": 300.0
+ },
+ {
+  "name": "এমবুস ফুল দানি (B)",
+  "sku": "PS-118",
+  "cost_price": 420.0,
+  "price": 420.0
+ },
+ {
+  "name": "বাকাঁ ফুল দানি(M)",
+  "sku": "PS-119",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "Rans Reverse Belt",
+  "sku": "PS-12",
+  "cost_price": 950.0,
+  "price": 950.0
+ },
+ {
+  "name": "ইট ফুলদানি",
+  "sku": "PS-120",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "বট,চালতা,ইট,গোলাপ 4পদ",
+  "sku": "PS-121",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "নতুন কয়েল বক্স",
+  "sku": "PS-122",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "ওয়াস কয়েল বক্স",
+  "sku": "PS-123",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "কাটিং বাকাঁ ঝুলনা (B)",
+  "sku": "PS-124",
+  "cost_price": 145.0,
+  "price": 145.0
+ },
+ {
+  "name": "কাটিং বাকাঁ ঝুলনা ( M)",
+  "sku": "PS-125",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "পাটিল কাটিং ঝুলনা (B",
+  "sku": "PS-126",
+  "cost_price": 145.0,
+  "price": 145.0
+ },
+ {
+  "name": "পাটিল কাটিং ঝুলনা( M)",
+  "sku": "PS-127",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "কলমদানি ,ইট,প্রজা,৫পদ",
+  "sku": "PS-128",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "এমবুস কলম দানি",
+  "sku": "PS-129",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "Rans Small Combo",
+  "sku": "PS-13",
+  "cost_price": 2225.0,
+  "price": 2225.0
+ },
+ {
+  "name": "কাটিং কলমদানি( নরমাল)",
+  "sku": "PS-130",
+  "cost_price": 60.0,
+  "price": 60.0
+ },
+ {
+  "name": "কস পাতিল ওয়াল টব(S)",
+  "sku": "PS-131",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "নিচে গোল মগ",
+  "sku": "PS-132",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "নতুন বাটি",
+  "sku": "PS-133",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "সিগারেট স্ট্র( বিসিক)",
+  "sku": "PS-134",
+  "cost_price": 70.0,
+  "price": 70.0
+ },
+ {
+  "name": "হারিকেন (B)",
+  "sku": "PS-135",
+  "cost_price": 260.0,
+  "price": 260.0
+ },
+ {
+  "name": "ডাকনা বাটি",
+  "sku": "PS-136",
+  "cost_price": 780.0,
+  "price": 780.0
+ },
+ {
+  "name": "S Plate (M)",
+  "sku": "PS-137",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "রাইচ বোল সেট (মোর) ৩",
+  "sku": "PS-138",
+  "cost_price": 660.0,
+  "price": 660.0
+ },
+ {
+  "name": "দাগ বাসন",
+  "sku": "PS-139",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "Rans Big Combo",
+  "sku": "PS-14",
+  "cost_price": 3300.0,
+  "price": 3300.0
+ },
+ {
+  "name": "টিয়া পাখি",
+  "sku": "PS-140",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "হাসঁ",
+  "sku": "PS-141",
+  "cost_price": 60.0,
+  "price": 60.0
+ },
+ {
+  "name": "ফল",
+  "sku": "PS-142",
+  "cost_price": 15.0,
+  "price": 15.0
+ },
+ {
+  "name": "বাটনা (B)",
+  "sku": "PS-143",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "বাটনা ( M)",
+  "sku": "PS-144",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "কাটিং মদন",
+  "sku": "PS-145",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "পাতা ওয়াল টব",
+  "sku": "PS-146",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "কচুপাতা ওয়াল টপ",
+  "sku": "PS-147",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "কালো পাতিল",
+  "sku": "PS-148",
+  "cost_price": 300.0,
+  "price": 300.0
+ },
+ {
+  "name": "৬ কোনা বাটি সেট",
+  "sku": "PS-149",
+  "cost_price": 660.0,
+  "price": 660.0
+ },
+ {
+  "name": "3pic",
+  "sku": "PS-15",
+  "cost_price": 1620.0,
+  "price": 1620.0
+ },
+ {
+  "name": "পা-ঘসা",
+  "sku": "PS-150",
+  "cost_price": 25.0,
+  "price": 25.0
+ },
+ {
+  "name": "ঝুলনা (৩পিস)",
+  "sku": "PS-151",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "ফুড প্লেট",
+  "sku": "PS-152",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "3Pic",
+  "sku": "PS-153",
+  "cost_price": 2350.0,
+  "price": 2350.0
+ },
+ {
+  "name": "3Pic",
+  "sku": "PS-154",
+  "cost_price": 1950.0,
+  "price": 1950.0
+ },
+ {
+  "name": "2Pic",
+  "sku": "PS-155",
+  "cost_price": 3000.0,
+  "price": 3000.0
+ },
+ {
+  "name": "3Pic",
+  "sku": "PS-156",
+  "cost_price": 3000.0,
+  "price": 3000.0
+ },
+ {
+  "name": "3pic",
+  "sku": "PS-157",
+  "cost_price": 1050.0,
+  "price": 1050.0
+ },
+ {
+  "name": "ফ্রোগ জামা",
+  "sku": "PS-158",
+  "cost_price": 875.0,
+  "price": 875.0
+ },
+ {
+  "name": "ফ্রোগ জামা B",
+  "sku": "PS-159",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "2Pic",
+  "sku": "PS-16",
+  "cost_price": 1620.0,
+  "price": 1620.0
+ },
+ {
+  "name": "1pic",
+  "sku": "PS-160",
+  "cost_price": 560.0,
+  "price": 560.0
+ },
+ {
+  "name": "Bed sit",
+  "sku": "PS-161",
+  "cost_price": 1500.0,
+  "price": 1500.0
+ },
+ {
+  "name": "3pic",
+  "sku": "PS-162",
+  "cost_price": 2500.0,
+  "price": 2500.0
+ },
+ {
+  "name": "ট্রে",
+  "sku": "PS-163",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "ফুলদানি",
+  "sku": "PS-164",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "জুয়েলারি বক্স",
+  "sku": "PS-165",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "শংখ",
+  "sku": "PS-166",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "পদ্ম",
+  "sku": "PS-167",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "পুতুল",
+  "sku": "PS-168",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "কাপ- পিরিচ",
+  "sku": "PS-169",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "Bed Cover",
+  "sku": "PS-17",
+  "cost_price": 1850.0,
+  "price": 1850.0
+ },
+ {
+  "name": "স্টার ট্রে",
+  "sku": "PS-170",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "নৌকা",
+  "sku": "PS-171",
+  "cost_price": 100.0,
+  "price": 100.0
+ },
+ {
+  "name": "কোস্টার",
+  "sku": "PS-172",
+  "cost_price": 65.0,
+  "price": 65.0
+ },
+ {
+  "name": "কাসার থালা ৮১৫ গ্রাম",
+  "sku": "PS-173",
+  "cost_price": 5090.0,
+  "price": 5090.0
+ },
+ {
+  "name": "কাসার থালা ৮৪০ গ্রাম",
+  "sku": "PS-174",
+  "cost_price": 5250.0,
+  "price": 5250.0
+ },
+ {
+  "name": "কাসার থালা ৬৫০ গ্রাম",
+  "sku": "PS-175",
+  "cost_price": 4060.0,
+  "price": 4060.0
+ },
+ {
+  "name": "কাসার থালা ৫৯২ গ্রাম",
+  "sku": "PS-176",
+  "cost_price": 3700.0,
+  "price": 3700.0
+ },
+ {
+  "name": "কাসার গ্লাস ৩২০ গ্রাম",
+  "sku": "PS-177",
+  "cost_price": 2000.0,
+  "price": 2000.0
+ },
+ {
+  "name": "কাসার গ্লাস ৩৮৫ গ্রাম",
+  "sku": "PS-178",
+  "cost_price": 2400.0,
+  "price": 2400.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস৩৩৫ গ্রাম",
+  "sku": "PS-179",
+  "cost_price": 2090.0,
+  "price": 2090.0
+ },
+ {
+  "name": "3pic Gujrati",
+  "sku": "PS-18",
+  "cost_price": 1890.0,
+  "price": 1890.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস৩০৫ গ্রাম",
+  "sku": "PS-180",
+  "cost_price": 1905.0,
+  "price": 1905.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস৩৫৫গ্রাম",
+  "sku": "PS-181",
+  "cost_price": 2215.0,
+  "price": 2215.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস৩৪০গ্রাম",
+  "sku": "PS-182",
+  "cost_price": 2125.0,
+  "price": 2125.0
+ },
+ {
+  "name": "পিতলের বড় মগ ৪৪৪ গ্রাম",
+  "sku": "PS-183",
+  "cost_price": 1595.0,
+  "price": 1595.0
+ },
+ {
+  "name": "পিতলের বড় মগ৪৬৫ গ্রাম",
+  "sku": "PS-184",
+  "cost_price": 1670.0,
+  "price": 1670.0
+ },
+ {
+  "name": "পিতলের বড় মগ৩৬৫ গ্রাম",
+  "sku": "PS-185",
+  "cost_price": 1310.0,
+  "price": 1310.0
+ },
+ {
+  "name": "পিতলের বড় মগ৩৭০ গ্রাম",
+  "sku": "PS-186",
+  "cost_price": 1330.0,
+  "price": 1330.0
+ },
+ {
+  "name": "পিতলের ছোট মগ ২৩২ গ্রাম",
+  "sku": "PS-187",
+  "cost_price": 840.0,
+  "price": 840.0
+ },
+ {
+  "name": "পিতলের ছোট মগ২৫৫ গ্রাম",
+  "sku": "PS-188",
+  "cost_price": 910.0,
+  "price": 910.0
+ },
+ {
+  "name": "কাসার বাটি ৪০৫ গ্রাম",
+  "sku": "PS-189",
+  "cost_price": 2350.0,
+  "price": 2350.0
+ },
+ {
+  "name": "Aplic 2pic",
+  "sku": "PS-19",
+  "cost_price": 1890.0,
+  "price": 1890.0
+ },
+ {
+  "name": "কাসার বাটি ৪১৫ গ্রাম",
+  "sku": "PS-190",
+  "cost_price": 2590.0,
+  "price": 2590.0
+ },
+ {
+  "name": "কাসার বাটি ৪৬০ গ্রাম",
+  "sku": "PS-191",
+  "cost_price": 2875.0,
+  "price": 2875.0
+ },
+ {
+  "name": "পিতলের থালা ৬৪০ গ্রাম",
+  "sku": "PS-192",
+  "cost_price": 2300.0,
+  "price": 2300.0
+ },
+ {
+  "name": "পিতলের থালা ৬৬০ গ্রাম",
+  "sku": "PS-193",
+  "cost_price": 2375.0,
+  "price": 2375.0
+ },
+ {
+  "name": "পিতলের থালা ৬৩৬ গ্রাম",
+  "sku": "PS-194",
+  "cost_price": 2280.0,
+  "price": 2280.0
+ },
+ {
+  "name": "পিতলের থালা ৬২৩ গ্রাম",
+  "sku": "PS-195",
+  "cost_price": 2240.0,
+  "price": 2240.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৪০০ গ্রাম",
+  "sku": "PS-196",
+  "cost_price": 1440.0,
+  "price": 1440.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৩৬০ গ্রাম",
+  "sku": "PS-197",
+  "cost_price": 1295.0,
+  "price": 1295.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৪৩৮ গ্রাম",
+  "sku": "PS-198",
+  "cost_price": 1575.0,
+  "price": 1575.0
+ },
+ {
+  "name": "পিতলের বাটি ১৮৬ গ্রাম",
+  "sku": "PS-199",
+  "cost_price": 700.0,
+  "price": 700.0
+ },
+ {
+  "name": "Rans Elegant Long wallet",
+  "sku": "PS-2",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "Noksi katha",
+  "sku": "PS-20",
+  "cost_price": 3240.0,
+  "price": 3240.0
+ },
+ {
+  "name": "পিতলের বাটি ২১২ গ্রাম",
+  "sku": "PS-200",
+  "cost_price": 760.0,
+  "price": 760.0
+ },
+ {
+  "name": "পিতলের বাটি ২০৫ গ্রাম",
+  "sku": "PS-201",
+  "cost_price": 735.0,
+  "price": 735.0
+ },
+ {
+  "name": "পিতলের বাটি ২০০ গ্রাম",
+  "sku": "PS-202",
+  "cost_price": 720.0,
+  "price": 720.0
+ },
+ {
+  "name": "পিতলের বাটি ২২০ গ্রাম",
+  "sku": "PS-203",
+  "cost_price": 790.0,
+  "price": 790.0
+ },
+ {
+  "name": "পিতলের বাটি ২১৫ গ্রাম",
+  "sku": "PS-204",
+  "cost_price": 770.0,
+  "price": 770.0
+ },
+ {
+  "name": "Noksi katha",
+  "sku": "PS-205",
+  "cost_price": 8400.0,
+  "price": 8400.0
+ },
+ {
+  "name": "1 pic",
+  "sku": "PS-206",
+  "cost_price": 1080.0,
+  "price": 1080.0
+ },
+ {
+  "name": "2 pic",
+  "sku": "PS-207",
+  "cost_price": 2160.0,
+  "price": 2160.0
+ },
+ {
+  "name": "Monipuri gamsha",
+  "sku": "PS-208",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "Satoronji 4\"6\"",
+  "sku": "PS-21",
+  "cost_price": 3640.0,
+  "price": 3640.0
+ },
+ {
+  "name": "Satoronji 3\"5\"",
+  "sku": "PS-22",
+  "cost_price": 2150.0,
+  "price": 2150.0
+ },
+ {
+  "name": "Table Mat print",
+  "sku": "PS-23",
+  "cost_price": 1010.0,
+  "price": 1010.0
+ },
+ {
+  "name": "Table Mat Jamdani",
+  "sku": "PS-24",
+  "cost_price": 1320.0,
+  "price": 1320.0
+ },
+ {
+  "name": "Raund Mat 36\"",
+  "sku": "PS-25",
+  "cost_price": 1280.0,
+  "price": 1280.0
+ },
+ {
+  "name": "Raund Mat 11\"",
+  "sku": "PS-26",
+  "cost_price": 135.0,
+  "price": 135.0
+ },
+ {
+  "name": "Satoronji Papos 20\"30\"",
+  "sku": "PS-27",
+  "cost_price": 490.0,
+  "price": 490.0
+ },
+ {
+  "name": "Satoronji Papos 18\"24\"",
+  "sku": "PS-28",
+  "cost_price": 445.0,
+  "price": 445.0
+ },
+ {
+  "name": "Satoronji Papos 18\"28\"",
+  "sku": "PS-29",
+  "cost_price": 510.0,
+  "price": 510.0
+ },
+ {
+  "name": "Rans Prime Long Wallet",
+  "sku": "PS-3",
+  "cost_price": 1550.0,
+  "price": 1550.0
+ },
+ {
+  "name": "Wall Met",
+  "sku": "PS-30",
+  "cost_price": 1980.0,
+  "price": 1980.0
+ },
+ {
+  "name": "Tabel Ranar 7pc",
+  "sku": "PS-31",
+  "cost_price": 870.0,
+  "price": 870.0
+ },
+ {
+  "name": "Noksi katha",
+  "sku": "PS-32",
+  "cost_price": 4450.0,
+  "price": 4450.0
+ },
+ {
+  "name": "Bed Sheet",
+  "sku": "PS-33",
+  "cost_price": 3900.0,
+  "price": 3900.0
+ },
+ {
+  "name": "Bakse 2pc",
+  "sku": "PS-34",
+  "cost_price": 3120.0,
+  "price": 3120.0
+ },
+ {
+  "name": "Semi Balaka 3pc",
+  "sku": "PS-35",
+  "cost_price": 3120.0,
+  "price": 3120.0
+ },
+ {
+  "name": "Khadi 2pc",
+  "sku": "PS-36",
+  "cost_price": 2870.0,
+  "price": 2870.0
+ },
+ {
+  "name": "Supari patr plate",
+  "sku": "PS-37",
+  "cost_price": 150.0,
+  "price": 150.0
+ },
+ {
+  "name": "Muri 500g",
+  "sku": "PS-38",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "Cal vaja 500g",
+  "sku": "PS-39",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "Rans Navrro Long Wallet",
+  "sku": "PS-4",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "লতা খাড়া কাপ প্রিচ",
+  "sku": "PS-40",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ওভাল নাস্তা প্লেট",
+  "sku": "PS-41",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "পাতা নাস্তা প্লেট",
+  "sku": "PS-42",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "স্যূপ বাটি (S)",
+  "sku": "PS-43",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "কোনা নাস্তা প্লেট (B)",
+  "sku": "PS-44",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "স্যূপ বাটি স্কয়ার",
+  "sku": "PS-45",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "স্যূপ চামুচ",
+  "sku": "PS-46",
+  "cost_price": 60.0,
+  "price": 60.0
+ },
+ {
+  "name": "আট কোনা নাস্তা প্লেট",
+  "sku": "PS-47",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "স্টার প্লেট (B)",
+  "sku": "Ps-48",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "স্টার প্লেট(M)",
+  "sku": "PS-49",
+  "cost_price": 145.0,
+  "price": 145.0
+ },
+ {
+  "name": "Rans Suprem Long Wallet",
+  "sku": "PS-5",
+  "cost_price": 1500.0,
+  "price": 1500.0
+ },
+ {
+  "name": "আড়ং প্লেট (B)",
+  "sku": "PS-50",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "আড়ং প্লেট (M)",
+  "sku": "PS-51",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "লতা প্লেট (B)",
+  "sku": "PS-52",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "লতা প্লেট (M)",
+  "sku": "PS-53",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "স্টার চায়না প্লেট(B)",
+  "sku": "PS-54",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "লতা চায়না প্লেট(B)",
+  "sku": "PS-55",
+  "cost_price": 210.0,
+  "price": 210.0
+ },
+ {
+  "name": "দাগ প্লেট",
+  "sku": "PS-56",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "B.S প্লেট",
+  "sku": "PS-57",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "রিং প্লেট",
+  "sku": "PS-58",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "স্টার সানকি",
+  "sku": "PS-59",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "Rans Aura Short wallet",
+  "sku": "PS-6",
+  "cost_price": 950.0,
+  "price": 950.0
+ },
+ {
+  "name": "আড়ং সানকি",
+  "sku": "PS-60",
+  "cost_price": 170.0,
+  "price": 170.0
+ },
+ {
+  "name": "টান কাপ",
+  "sku": "PS-61",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লতা কাপ প্রিচ ওভাল",
+  "sku": "PS-62",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "আড়ং কাপ প্রিচ সোজা",
+  "sku": "PS-63",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "আড়ং কাপ প্রিচ ওভাল",
+  "sku": "PS-64",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "বিউটি কাপ",
+  "sku": "PS-65",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "দাগ কাপ প্রিচ সোজা",
+  "sku": "PS-66",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "দাগ কাপ প্রিচ মাজা চিকন",
+  "sku": "PS-67",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার কাপ প্রিচ সোজা",
+  "sku": "PS-68",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার কাপ প্রিচ মাজা চিকন",
+  "sku": "PS-69",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "Rans Tactiq Short Wallet",
+  "sku": "PS-7",
+  "cost_price": 520.0,
+  "price": 520.0
+ },
+ {
+  "name": "চোখ কাপ প্রিচ",
+  "sku": "PS-70",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ছাপা কাপ প্রিচ",
+  "sku": "PS-71",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "সূর্য কাপ প্রিচ",
+  "sku": "PS-72",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি আড়ং",
+  "sku": "PS-73",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি  লতা",
+  "sku": "PS-74",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি স্টার",
+  "sku": "PS-75",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "তরকারির চামুচ",
+  "sku": "PS-76",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ভাতের চামুচ",
+  "sku": "PS-77",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ডালের চামুচ",
+  "sku": "PS-78",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার গ্লাস",
+  "sku": "PS-79",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "Rans Holdet Card Holder",
+  "sku": "PS-8",
+  "cost_price": 450.0,
+  "price": 450.0
+ },
+ {
+  "name": "লতা গ্লাস",
+  "sku": "PS-80",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "স্টার জগ (S)",
+  "sku": "PS-81",
+  "cost_price": 325.0,
+  "price": 325.0
+ },
+ {
+  "name": "লতা জগ(B)",
+  "sku": "PS-82",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "আড়ং জগ",
+  "sku": "PS-83",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "রেখা কাড়ি পাতিল(S)",
+  "sku": "PS-84",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "রেখা কাড়ি পাতিল (M)",
+  "sku": "PS-85",
+  "cost_price": 300.0,
+  "price": 300.0
+ },
+ {
+  "name": "রেখা কাড়ি পাতিল (B)",
+  "sku": "PS-86",
+  "cost_price": 330.0,
+  "price": 330.0
+ },
+ {
+  "name": "আড়ং কাড়ি পাতিল(S)",
+  "sku": "PS-87",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "আড়ং কারি পাতিল (M)",
+  "sku": "PS-88",
+  "cost_price": 300.0,
+  "price": 300.0
+ },
+ {
+  "name": "আড়ং কারি পাতিল (B)",
+  "sku": "PS-89",
+  "cost_price": 330.0,
+  "price": 330.0
+ },
+ {
+  "name": "Rans Corco Belt",
+  "sku": "PS-9",
+  "cost_price": 1100.0,
+  "price": 1100.0
+ },
+ {
+  "name": "রাইচ বোল লতা",
+  "sku": "PS-90",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "স্টার সোজা  মগ",
+  "sku": "PS-91",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "স্টার সোজা মাজা চিকন মগ",
+  "sku": "PS-92",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লতা মগ গোল",
+  "sku": "PS-93",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "দাগ মগ সোজা",
+  "sku": "PS-94",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "রাইচ বোল",
+  "sku": "PS-95",
+  "cost_price": 330.0,
+  "price": 330.0
+ },
+ {
+  "name": "দাগ মগ মাজা চিকন",
+  "sku": "PS-96",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "টানা মগ",
+  "sku": "PS-97",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "আড়ং মগ",
+  "sku": "PS-98",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "স্টার বাটি (S)",
+  "sku": "PS-99",
+  "cost_price": 70.0,
+  "price": 70.0
+ }
+]

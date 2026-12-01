@@ -22,11 +22,14 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             BrandSeeder::class,
             ProductSeeder::class,
+            ShylProductSeeder::class,
+            BarishalProductSeeder::class,
+            KhulnaProductSeeder::class,
+            RajshahiProductSeeder::class,
+            MymensingProductSeeder::class,
             SupplierSeeder::class,
             PaymentTypeSeeder::class,
             CustomerSeeder::class,
-            PurchaseSeeder::class,
-            PurchaseItemSeeder::class,
             SaleSeeder::class,
         ]);
     }

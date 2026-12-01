@@ -1,0 +1,1220 @@
+[
+ {
+  "name": "kashar thala 11\" 430gm",
+  "sku": "MY26093808",
+  "cost_price": 2795.0,
+  "price": 2795.0
+ },
+ {
+  "name": "kashar thala 11\" 470 gm",
+  "sku": "MY26096342",
+  "cost_price": 3055.0,
+  "price": 3055.0
+ },
+ {
+  "name": "Royal Long Wallet",
+  "sku": "mym-01",
+  "cost_price": 1550.0,
+  "price": 1550.0
+ },
+ {
+  "name": "Elegant Long Wallet",
+  "sku": "mym-02",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "Prime Long wallet",
+  "sku": "mym-03",
+  "cost_price": 1550.0,
+  "price": 1550.0
+ },
+ {
+  "name": "Navrro Long Wallet",
+  "sku": "mym-04",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "Suprem Long Wallet",
+  "sku": "mym-05",
+  "cost_price": 1500.0,
+  "price": 1500.0
+ },
+ {
+  "name": "Aura Short Wallet",
+  "sku": "mym-06",
+  "cost_price": 950.0,
+  "price": 950.0
+ },
+ {
+  "name": "Tactiq Short Wallet",
+  "sku": "mym-07",
+  "cost_price": 520.0,
+  "price": 520.0
+ },
+ {
+  "name": "Holdet Card Holder",
+  "sku": "mym-08",
+  "cost_price": 450.0,
+  "price": 450.0
+ },
+ {
+  "name": "Corco Belt",
+  "sku": "mym-09",
+  "cost_price": 1100.0,
+  "price": 1100.0
+ },
+ {
+  "name": "Black Belt",
+  "sku": "mym-10",
+  "cost_price": 990.0,
+  "price": 990.0
+ },
+ {
+  "name": "কাড়ি পাতিল(m)",
+  "sku": "mym-100",
+  "cost_price": 310.0,
+  "price": 310.0
+ },
+ {
+  "name": "কাড়ি পাতিল(s)",
+  "sku": "mym-101",
+  "cost_price": 275.0,
+  "price": 275.0
+ },
+ {
+  "name": "স্টার কাড়ি পাতিল(b)",
+  "sku": "mym-102",
+  "cost_price": 260.0,
+  "price": 260.0
+ },
+ {
+  "name": "স্টার কাড়ি পাতিল(m)",
+  "sku": "mym-103",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "স্টার কাড়ি পাতিল(s)",
+  "sku": "mym-104",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "ডাকনা বাটি(b)",
+  "sku": "mym-105",
+  "cost_price": 780.0,
+  "price": 780.0
+ },
+ {
+  "name": "লতা,আড়ং রাইচ বোল",
+  "sku": "mym-106",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "স্টার রাইচ বোল",
+  "sku": "mym-107",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "স্টার সোজা মগ",
+  "sku": "mym-108",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "স্টার সোজা মাজা চিকন মগ",
+  "sku": "mym-109",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "Mesh Belt",
+  "sku": "mym-11",
+  "cost_price": 1150.0,
+  "price": 1150.0
+ },
+ {
+  "name": "দাগ মগ সোজা",
+  "sku": "mym-110",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "দাগ মগ মাজা চিকন",
+  "sku": "mym-111",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "লতা মগ গোল",
+  "sku": "mym-112",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "আড়ং মগ",
+  "sku": "mym-113",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "নতুন মগ মাজা চিকন",
+  "sku": "mym-114",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "গোল মগ নিচে গোল",
+  "sku": "mym-115",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "রিং মগ",
+  "sku": "mym-116",
+  "cost_price": 125.0,
+  "price": 125.0
+ },
+ {
+  "name": "কনা কাড়ি পাতিল",
+  "sku": "mym-117",
+  "cost_price": 720.0,
+  "price": 720.0
+ },
+ {
+  "name": "খড়খড়ি নাস্তার প্লেট",
+  "sku": "mym-118",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "দাগ সানকি(s)",
+  "sku": "mym-119",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "Reverse Belt",
+  "sku": "mym-12",
+  "cost_price": 950.0,
+  "price": 950.0
+ },
+ {
+  "name": "স্টার বাটি(s)",
+  "sku": "mym-120",
+  "cost_price": 70.0,
+  "price": 70.0
+ },
+ {
+  "name": "নতুন বাটি(s)",
+  "sku": "mym-121",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার ৩পিস বাটি সেট",
+  "sku": "mym-122",
+  "cost_price": 635.0,
+  "price": 635.0
+ },
+ {
+  "name": "৫ পিস বাটি সেট(৫পদ)",
+  "sku": "mym-123",
+  "cost_price": 635.0,
+  "price": 635.0
+ },
+ {
+  "name": "আল্লাহু বিসমিল্লাহ",
+  "sku": "mym-124",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "স্কয়ার আল্লাহু",
+  "sku": "mym-125",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "চাঁদ আল্লাহু(b)",
+  "sku": "mym-126",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "লতা পাতা আল্লাহু",
+  "sku": "mym-127",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "বৌদ্ধ বড়",
+  "sku": "mym-128",
+  "cost_price": 265.0,
+  "price": 265.0
+ },
+ {
+  "name": "আয়না (৩পদ)",
+  "sku": "mym-129",
+  "cost_price": 480.0,
+  "price": 480.0
+ },
+ {
+  "name": "Small Combo",
+  "sku": "mym-13",
+  "cost_price": 2225.0,
+  "price": 2225.0
+ },
+ {
+  "name": "টেপ ফুলদানি",
+  "sku": "mym-130",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "ছোট ফুলদানী",
+  "sku": "mym-131",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "করবি ফুলদানী",
+  "sku": "mym-132",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "এমবুস ফুলদানী(b)",
+  "sku": "mym-133",
+  "cost_price": 420.0,
+  "price": 420.0
+ },
+ {
+  "name": "এমবুস ফুলদানী(s)",
+  "sku": "mym-134",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "বটগাছ,চালটাপাতা, ইটঘড়,গোলাপ(৪পদ)",
+  "sku": "mym-135",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "নতুন কয়েল বক্স",
+  "sku": "mym-136",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "ওয়াস কয়েল বক্স",
+  "sku": "mym-137",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "কাটিং মাজা চিকন ঝুলনা(b)",
+  "sku": "mym-138",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "কাটিং মাজা চিকন ঝুলনা(m)",
+  "sku": "mym-139",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "Big Combo",
+  "sku": "mym-14",
+  "cost_price": 3300.0,
+  "price": 3300.0
+ },
+ {
+  "name": "পাতিল কাটিং ঝুলনা(b)",
+  "sku": "mym-140",
+  "cost_price": 145.0,
+  "price": 145.0
+ },
+ {
+  "name": "পাতিল কাটিং ঝুলনা(m)",
+  "sku": "mym-141",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "কলমদানি ইট,নৌকা",
+  "sku": "mym-142",
+  "cost_price": 155.0,
+  "price": 155.0
+ },
+ {
+  "name": "ইট সুরাই ফুলদানি",
+  "sku": "mym-143",
+  "cost_price": 215.0,
+  "price": 215.0
+ },
+ {
+  "name": "আল্লাহু৩পিস ঝুলনা",
+  "sku": "mym-144",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "সিগারেট স্ট্র (বিসিক)",
+  "sku": "mym-145",
+  "cost_price": 70.0,
+  "price": 70.0
+ },
+ {
+  "name": "কচুপাতা ওয়াল টব",
+  "sku": "mym-146",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "পাতা ওয়ালটব",
+  "sku": "mym-147",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "সিনারি ওয়াল টব",
+  "sku": "mym-148",
+  "cost_price": 240.0,
+  "price": 240.0
+ },
+ {
+  "name": "নরমাল কলমদানি",
+  "sku": "mym-149",
+  "cost_price": 60.0,
+  "price": 60.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-15",
+  "cost_price": 1620.0,
+  "price": 1620.0
+ },
+ {
+  "name": "এম্বুস কলমদানি",
+  "sku": "mym-150",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "মদন কলমদানি",
+  "sku": "mym-151",
+  "cost_price": 70.0,
+  "price": 70.0
+ },
+ {
+  "name": "পা-ঘসা",
+  "sku": "mym-152",
+  "cost_price": 25.0,
+  "price": 25.0
+ },
+ {
+  "name": "বিউটি কাপ ওভাল",
+  "sku": "mym-153",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ট্রে",
+  "sku": "mym-154",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "ফুলদানি",
+  "sku": "mym-155",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "জুয়েলারি বক্স",
+  "sku": "mym-156",
+  "cost_price": 100.0,
+  "price": 100.0
+ },
+ {
+  "name": "শংখ",
+  "sku": "mym-157",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "পদ্ম",
+  "sku": "mym-158",
+  "cost_price": 100.0,
+  "price": 100.0
+ },
+ {
+  "name": "পুতুল",
+  "sku": "mym-159",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "2Pic",
+  "sku": "mym-16",
+  "cost_price": 1620.0,
+  "price": 1620.0
+ },
+ {
+  "name": "কাপ- পিরিচ",
+  "sku": "mym-160",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "স্টার ট্রে",
+  "sku": "mym-161",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "নৌকা",
+  "sku": "mym-162",
+  "cost_price": 100.0,
+  "price": 100.0
+ },
+ {
+  "name": "কোস্টার",
+  "sku": "mym-163",
+  "cost_price": 65.0,
+  "price": 65.0
+ },
+ {
+  "name": "কাসা থালা ১০'' ৭৩৪গ্রাম",
+  "sku": "mym-164",
+  "cost_price": 4585.0,
+  "price": 4585.0
+ },
+ {
+  "name": "কাসাথালা ৯''৪৬০গ্রাম",
+  "sku": "mym-165",
+  "cost_price": 2875.0,
+  "price": 2875.0
+ },
+ {
+  "name": "কাসা গ্লাস ৩৬৩গ্রাম",
+  "sku": "mym-166",
+  "cost_price": 2265.0,
+  "price": 2265.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস ৩৫০গ্রাম",
+  "sku": "mym-167",
+  "cost_price": 2185.0,
+  "price": 2185.0
+ },
+ {
+  "name": "পিতলের বড় মগ৪৫৩গ্রাম",
+  "sku": "mym-168",
+  "cost_price": 1630.0,
+  "price": 1630.0
+ },
+ {
+  "name": "পিতলের ছোট মগ২৫৪ গ্রাম",
+  "sku": "mym-169",
+  "cost_price": 910.0,
+  "price": 910.0
+ },
+ {
+  "name": "Bed Cover",
+  "sku": "mym-17",
+  "cost_price": 1850.0,
+  "price": 1850.0
+ },
+ {
+  "name": "কাসার বাটি ৪৪০ গ্রাম",
+  "sku": "mym-170",
+  "cost_price": 2750.0,
+  "price": 2750.0
+ },
+ {
+  "name": "পিতলের থালা ৫৭০ গ্রাম",
+  "sku": "mym-171",
+  "cost_price": 2050.0,
+  "price": 2050.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৪২৭ গ্রাম",
+  "sku": "mym-172",
+  "cost_price": 1545.0,
+  "price": 1545.0
+ },
+ {
+  "name": "পিতলের বাটি ২৫৮ গ্রাম",
+  "sku": "mym-173",
+  "cost_price": 930.0,
+  "price": 930.0
+ },
+ {
+  "name": "নকশী কাঁথা",
+  "sku": "mym-174",
+  "cost_price": 8400.0,
+  "price": 8400.0
+ },
+ {
+  "name": "ওয়ান পিচ",
+  "sku": "mym-175",
+  "cost_price": 1080.0,
+  "price": 1080.0
+ },
+ {
+  "name": "টু পিচ",
+  "sku": "mym-176",
+  "cost_price": 2160.0,
+  "price": 2160.0
+ },
+ {
+  "name": "কাসা থালা১০'' ৬০২গ্রাম",
+  "sku": "mym-177",
+  "cost_price": 3760.0,
+  "price": 3760.0
+ },
+ {
+  "name": "কাসা থালা গ্রাম৯'' ৪৪০গ্রাম",
+  "sku": "mym-178",
+  "cost_price": 2750.0,
+  "price": 2750.0
+ },
+ {
+  "name": "কাসা গ্লাস ৩১৬গ্রাম",
+  "sku": "mym-179",
+  "cost_price": 1975.0,
+  "price": 1975.0
+ },
+ {
+  "name": "3Pic Gujrati",
+  "sku": "mym-18",
+  "cost_price": 1890.0,
+  "price": 1890.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস ৩৫০গ্রাম",
+  "sku": "mym-180",
+  "cost_price": 2185.0,
+  "price": 2185.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস ৩০৩গ্রাম",
+  "sku": "mym-181",
+  "cost_price": 1890.0,
+  "price": 1890.0
+ },
+ {
+  "name": "কাসার টোয়াল গ্লাস২৮৭গ্রাম",
+  "sku": "mym-182",
+  "cost_price": 1785.0,
+  "price": 1785.0
+ },
+ {
+  "name": "পিতলের বড় মগ৩৮৩ গ্রাম",
+  "sku": "mym-183",
+  "cost_price": 1375.0,
+  "price": 1375.0
+ },
+ {
+  "name": "পিতলের বড় মগ ৩৩৮গ্রাম",
+  "sku": "mym-184",
+  "cost_price": 1215.0,
+  "price": 1215.0
+ },
+ {
+  "name": "পিতলের বড় মগ৪৭০ গ্রাম",
+  "sku": "mym-185",
+  "cost_price": 1690.0,
+  "price": 1690.0
+ },
+ {
+  "name": "পিতলের ছোটমগ ২২৭ গ্রাম",
+  "sku": "mym-186",
+  "cost_price": 815.0,
+  "price": 815.0
+ },
+ {
+  "name": "কাসার বাটি ৩৫২ গ্রাম",
+  "sku": "mym-187",
+  "cost_price": 2200.0,
+  "price": 2200.0
+ },
+ {
+  "name": "কাসার বাটি ৩৮২ গ্রাম",
+  "sku": "mym-188",
+  "cost_price": 2385.0,
+  "price": 2385.0
+ },
+ {
+  "name": "পিতলের থালা৫৯৫ গ্রাম",
+  "sku": "mym-189",
+  "cost_price": 2140.0,
+  "price": 2140.0
+ },
+ {
+  "name": "Aplic 2Pic",
+  "sku": "mym-19",
+  "cost_price": 1890.0,
+  "price": 1890.0
+ },
+ {
+  "name": "পিতলের থালা ৫৪৫ গ্রাম",
+  "sku": "mym-190",
+  "cost_price": 1965.0,
+  "price": 1965.0
+ },
+ {
+  "name": "পিতলের থালা ৪১৫ গ্রাম",
+  "sku": "mym-191",
+  "cost_price": 1490.0,
+  "price": 1490.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৪৮৮ গ্রাম",
+  "sku": "mym-192",
+  "cost_price": 1750.0,
+  "price": 1750.0
+ },
+ {
+  "name": "পিতলের গ্লাস ৪২৮ গ্রাম",
+  "sku": "mym-193",
+  "cost_price": 1540.0,
+  "price": 1540.0
+ },
+ {
+  "name": "পিতলের বাটি ২৩৭ গ্রাম",
+  "sku": "mym-194",
+  "cost_price": 850.0,
+  "price": 850.0
+ },
+ {
+  "name": "পিতলের বাটি ২৭০ গ্রাম",
+  "sku": "mym-195",
+  "cost_price": 970.0,
+  "price": 970.0
+ },
+ {
+  "name": "পিতলের বাটি ২৬২ গ্রাম",
+  "sku": "mym-196",
+  "cost_price": 940.0,
+  "price": 940.0
+ },
+ {
+  "name": "পিতলের বাটি ২৮৮ গ্রাম",
+  "sku": "mym-197",
+  "cost_price": 1040.0,
+  "price": 1040.0
+ },
+ {
+  "name": "পিতলের বাটি ২৭০ গ্রাম",
+  "sku": "mym-198",
+  "cost_price": 970.0,
+  "price": 970.0
+ },
+ {
+  "name": "মনিপুরি গামছা",
+  "sku": "mym-199",
+  "cost_price": 270.0,
+  "price": 270.0
+ },
+ {
+  "name": "Noksi Katha",
+  "sku": "mym-20",
+  "cost_price": 3240.0,
+  "price": 3240.0
+ },
+ {
+  "name": "kashar thala 10.5''",
+  "sku": "mym-200",
+  "cost_price": 3055.0,
+  "price": 3055.0
+ },
+ {
+  "name": "kashar thala 10.5''",
+  "sku": "mym-201",
+  "cost_price": 3120.0,
+  "price": 3120.0
+ },
+ {
+  "name": "Satoronji 4''6''Big",
+  "sku": "mym-21",
+  "cost_price": 3640.0,
+  "price": 3640.0
+ },
+ {
+  "name": "Satoronji 3''5''",
+  "sku": "mym-22",
+  "cost_price": 2150.0,
+  "price": 2150.0
+ },
+ {
+  "name": "Table Mat Print",
+  "sku": "mym-23",
+  "cost_price": 1010.0,
+  "price": 1010.0
+ },
+ {
+  "name": "Table Mat Jamdani",
+  "sku": "mym-24",
+  "cost_price": 1320.0,
+  "price": 1320.0
+ },
+ {
+  "name": "Raund Mat 36''",
+  "sku": "mym-25",
+  "cost_price": 1280.0,
+  "price": 1280.0
+ },
+ {
+  "name": "Raund  Mat 11''",
+  "sku": "mym-26",
+  "cost_price": 135.0,
+  "price": 135.0
+ },
+ {
+  "name": "Satoronji Papos 18''24''",
+  "sku": "mym-27",
+  "cost_price": 445.0,
+  "price": 445.0
+ },
+ {
+  "name": "Papos 18''28''",
+  "sku": "mym-28",
+  "cost_price": 510.0,
+  "price": 510.0
+ },
+ {
+  "name": "Table Mat Banner Print",
+  "sku": "mym-29",
+  "cost_price": 870.0,
+  "price": 870.0
+ },
+ {
+  "name": "Muri 500g",
+  "sku": "mym-30",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "Cal vaja 500g",
+  "sku": "mym-31",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "Noksi Katha baro",
+  "sku": "mym-32",
+  "cost_price": 4550.0,
+  "price": 4550.0
+ },
+ {
+  "name": "Bed sed",
+  "sku": "mym-33",
+  "cost_price": 3900.0,
+  "price": 3900.0
+ },
+ {
+  "name": "Breski 2pic",
+  "sku": "mym-34",
+  "cost_price": 3120.0,
+  "price": 3120.0
+ },
+ {
+  "name": "Semi bolaka",
+  "sku": "mym-35",
+  "cost_price": 3120.0,
+  "price": 3120.0
+ },
+ {
+  "name": "Khadi 2Pic",
+  "sku": "mym-36",
+  "cost_price": 2870.0,
+  "price": 2870.0
+ },
+ {
+  "name": "Supari patar plet",
+  "sku": "mym-37",
+  "cost_price": 150.0,
+  "price": 150.0
+ },
+ {
+  "name": "Oyal mat",
+  "sku": "mym-38",
+  "cost_price": 1980.0,
+  "price": 1980.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-39",
+  "cost_price": 2350.0,
+  "price": 2350.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-40",
+  "cost_price": 1950.0,
+  "price": 1950.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-41",
+  "cost_price": 3000.0,
+  "price": 3000.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-42",
+  "cost_price": 1050.0,
+  "price": 1050.0
+ },
+ {
+  "name": "1pic",
+  "sku": "mym-43",
+  "cost_price": 875.0,
+  "price": 875.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-44",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "1pic",
+  "sku": "mym-45",
+  "cost_price": 560.0,
+  "price": 560.0
+ },
+ {
+  "name": "2pic",
+  "sku": "mym-46",
+  "cost_price": 560.0,
+  "price": 560.0
+ },
+ {
+  "name": "Bed Cover",
+  "sku": "mym-47",
+  "cost_price": 1500.0,
+  "price": 1500.0
+ },
+ {
+  "name": "3pic",
+  "sku": "mym-48",
+  "cost_price": 2500.0,
+  "price": 2500.0
+ },
+ {
+  "name": "1pic",
+  "sku": "mym-49",
+  "cost_price": 1950.0,
+  "price": 1950.0
+ },
+ {
+  "name": "2pic",
+  "sku": "mym-50",
+  "cost_price": 3000.0,
+  "price": 3000.0
+ },
+ {
+  "name": "2pic",
+  "sku": "mym-51",
+  "cost_price": 1050.0,
+  "price": 1050.0
+ },
+ {
+  "name": "2pic",
+  "sku": "mym-52",
+  "cost_price": 875.0,
+  "price": 875.0
+ },
+ {
+  "name": "1pic",
+  "sku": "mym-53",
+  "cost_price": 1300.0,
+  "price": 1300.0
+ },
+ {
+  "name": "ওভাল নাস্তার প্লেট",
+  "sku": "mym-54",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "পাতা নাস্তার প্লেট",
+  "sku": "mym-55",
+  "cost_price": 110.0,
+  "price": 110.0
+ },
+ {
+  "name": "স্যুপ বাটি স্কয়ার",
+  "sku": "mym-56",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "আটকোনা নাস্তারপ্লেট(B)",
+  "sku": "mym-57",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "কোনা নাস্তার প্লেট (M)",
+  "sku": "mym-58",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "স্যুপ বাটি",
+  "sku": "mym-59",
+  "cost_price": 95.0,
+  "price": 95.0
+ },
+ {
+  "name": "স্যুপ চামুচ",
+  "sku": "mym-60",
+  "cost_price": 60.0,
+  "price": 60.0
+ },
+ {
+  "name": "স্টার প্লেট(b)",
+  "sku": "mym-61",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "স্টার প্লেট(m)",
+  "sku": "mym-62",
+  "cost_price": 145.0,
+  "price": 145.0
+ },
+ {
+  "name": "আড়ং প্লেট(b)",
+  "sku": "mym-63",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "আড়ং প্লেট(m)",
+  "sku": "mym-64",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "লতা প্লেট(b)",
+  "sku": "mym-65",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "লতা প্লেট(m)",
+  "sku": "mym-66",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "লতা চায়না প্লেট",
+  "sku": "mym-67",
+  "cost_price": 210.0,
+  "price": 210.0
+ },
+ {
+  "name": "দাগ প্লেট(b)",
+  "sku": "mym-68",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "লতা পাতা প্লেট",
+  "sku": "mym-69",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "রিং প্লেট",
+  "sku": "mym-70",
+  "cost_price": 190.0,
+  "price": 190.0
+ },
+ {
+  "name": "B.S প্লেট",
+  "sku": "mym-71",
+  "cost_price": 180.0,
+  "price": 180.0
+ },
+ {
+  "name": "S প্লেট",
+  "sku": "mym-72",
+  "cost_price": 130.0,
+  "price": 130.0
+ },
+ {
+  "name": "স্টার সানকি",
+  "sku": "mym-73",
+  "cost_price": 165.0,
+  "price": 165.0
+ },
+ {
+  "name": "আড়ং সানকি",
+  "sku": "mym-74",
+  "cost_price": 170.0,
+  "price": 170.0
+ },
+ {
+  "name": "frut প্লেট (২পদ)",
+  "sku": "mym-75",
+  "cost_price": 200.0,
+  "price": 200.0
+ },
+ {
+  "name": "লতা কাপ প্রিচ সোজা",
+  "sku": "mym-76",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লতা কাপ প্রিচ ওভাল",
+  "sku": "mym-77",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "দাগ কাপ প্রিচ সোজা",
+  "sku": "mym-78",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "দাগ কাপ প্রিচ মাজা চিকন",
+  "sku": "mym-79",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "টান কাপ প্রিচ মাজা সোজা",
+  "sku": "mym-80",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "আড়ং কাপ প্রিজ সোজা",
+  "sku": "mym-81",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "আড়ং কাপ প্রিচ ওভাল",
+  "sku": "mym-82",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "গোল কাপ",
+  "sku": "mym-83",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "বিউটি কাপ",
+  "sku": "mym-84",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার কাপ প্রিচ সোজা",
+  "sku": "mym-85",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার কাপ প্রিচ ওভাল",
+  "sku": "mym-86",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি আড়ং",
+  "sku": "mym-87",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি লতা",
+  "sku": "mym-88",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "লবন বাটি স্টার",
+  "sku": "mym-89",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "তরকারির চামুচ",
+  "sku": "mym-90",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ভাতের চামুচ",
+  "sku": "mym-91",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "ডালের চামুচ",
+  "sku": "mym-92",
+  "cost_price": 120.0,
+  "price": 120.0
+ },
+ {
+  "name": "স্টার গ্লাস",
+  "sku": "mym-93",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "আড়ং গ্লাস",
+  "sku": "mym-94",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "লতা গ্লাস",
+  "sku": "mym-95",
+  "cost_price": 85.0,
+  "price": 85.0
+ },
+ {
+  "name": "স্টার জগ (s)",
+  "sku": "mym-96",
+  "cost_price": 325.0,
+  "price": 325.0
+ },
+ {
+  "name": "লতা জগ",
+  "sku": "mym-97",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "রেখা জগ",
+  "sku": "mym-98",
+  "cost_price": 385.0,
+  "price": 385.0
+ },
+ {
+  "name": "কাড়ি পাতিল(b)",
+  "sku": "mym-99",
+  "cost_price": 335.0,
+  "price": 335.0
+ }
+]
