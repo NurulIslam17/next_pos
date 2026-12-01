@@ -27,12 +27,17 @@ import Modal from "../components/Modal";
 
 const round2 = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
 const money = (v) => Number(v ?? 0).toFixed(2);
+const taka = (v) => `${money(v)} Tk`;
 const today = () => new Date().toISOString().slice(0, 10);
 const makeKey = () =>
     globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
 const calculate = (item) => {
     const base = round2(Number(item.quantity) * Number(item.unit_price));
-    const discount = Math.min(round2(Number(item.discount) || 0), base);
+    const discountPercent = Math.min(
+        Math.max(Number(item.discount) || 0, 0),
+        100,
+    );
+    const discount = round2((base * discountPercent) / 100);
     const net = round2(base - discount);
     const rate = Number(item.vat_rate) || 0;
     const vat = round2(net - net / (1 + rate / 100));
@@ -56,17 +61,24 @@ const escapeHtml = (value) =>
             })[c],
     );
 
-function writeReceipt(printWindow, sale, printedBy = "") {
+function writeReceipt(
+    printWindow,
+    sale,
+    printedBy = "",
+    paidValue = null,
+    changeAmount = 0,
+) {
     const itemRows = (sale.items ?? [])
         .map((item) => {
             const discount = Number(item.discount ?? 0);
             const vatRate = Number(item.vat_rate ?? 0);
             const vatType = item.vat_type ?? "included";
-            return `<tr><td colspan="4"><div>${escapeHtml(item.product_name)}${item.product_sku ? ` (${escapeHtml(item.product_sku)})` : ""}</div><div class="muted" style="font-size:9px;display:flex;justify-content:space-between;gap:4px;"><span>${item.quantity} x ${money(item.unit_price)} ${vatRate > 0 ? `${vatRate}%(${escapeHtml(vatType)})` : ""} ${discount > 0 ? `Disc: ${money(discount)}` : ""}</span><span>${money(item.line_total)}</span></div></td></tr>`;
+            const extra = vatRate > 0 ? `VAT ${vatRate}% (${escapeHtml(vatType)})` : "";
+            return `<tr><td class="nm">${escapeHtml(item.product_name)}</td><td class="r">${item.quantity} X ${money(item.unit_price)}</td><td class="r">${Math.round((discount / (Number(item.quantity) * Number(item.unit_price) || 1)) * 10000) / 100}%</td><td class="r">${taka(item.line_total)}</td></tr>${extra ? `<tr><td colspan="4" class="ex">${extra}</td></tr>` : ""}`;
         })
         .join("");
     printWindow.document.write(
-        `<!doctype html><html><head><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>@page{size:80mm auto;margin:2mm}*{box-sizing:border-box}body{width:76mm;margin:0 auto;font-family:Arial,sans-serif;font-size:11px;color:#111}h1{font-size:14px;margin:0;text-align:center}p{margin:1px 0}.muted{color:#555}.center{text-align:center}.right{text-align:right}.line{border-top:1px dashed #333;margin:4px 0}table{width:100%;border-collapse:collapse}th,td{padding:2px 0;vertical-align:top}th{text-align:left;font-size:10px;border-bottom:1px dashed #333}.totals div{display:flex;justify-content:space-between}.grand{font-weight:bold;border-top:1px dashed #333;margin-top:2px;padding-top:2px}.footer{margin-top:6px;text-align:center;font-size:10px}@media print{body{width:auto;margin:0}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th>Item / Details</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${money(sale.subtotal)}</span></div><div><span>Discount</span><span>-${money(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${money(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${money(sale.total)}</span></div><div><span>Paid</span><span>${money(sale.paid_amount)}</span></div><div><span>Due</span><span>${money(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">Thank you for your purchase.</p></body></html>`,
+        `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>@page{size:76mm auto;margin:0}*{box-sizing:border-box}body{width:auto;margin:0;padding:0 7mm 0 1mm;font-family:Arial,Helvetica,sans-serif;font-size:6px;font-weight:600;line-height:1.1;letter-spacing:0;word-break:break-word;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:7.5px;font-weight:800;margin:0;text-align:center}p{margin:0}.muted{color:#000}.center{text-align:center}.right{text-align:right}.line{border-top:1px solid #000;margin:2px 0}table{width:100%;border-collapse:collapse;table-layout:fixed}.q{width:28%}tr>:nth-child(2){padding-right:4px}.d{width:12%}.t{width:25%}.nm{width:35%;text-align:left;word-break:break-word}.r{text-align:right;white-space:nowrap;padding-left:1px;overflow:visible}.ex{font-size:5px;font-weight:800;padding-bottom:2px}th,td{padding:0;line-height:1.1;vertical-align:top}th{font-weight:700;text-align:left;font-size:6px;border-bottom:1px solid #000}.totals div{margin:0;display:flex;justify-content:space-between;gap:4px}.grand{font-size:7px;font-weight:800;border-top:1px solid #000;margin-top:1px;padding-top:1px}.footer{margin-top:4px;text-align:center;font-size:6px}@media print{body{width:auto;margin:0;padding:0 7mm 0 1mm}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">Disc</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div><div><span>Discount</span><span>-${taka(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${taka(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${taka(sale.total)}</span></div><div><span>Paid</span><span>${taka(paidValue ?? sale.paid_amount)}</span></div><div><span>Change</span><span>${taka(changeAmount)}</span></div><div><span>Due</span><span>${taka(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">Thank you for your purchase.</p></body></html>`,
     );
     printWindow.document.close();
     printWindow.focus();
@@ -149,6 +161,16 @@ export default function POS() {
         reference_no: "",
         note: "",
     });
+    const [paidAmount, setPaidAmount] = useState("");
+    const cashPaymentTypeId = useMemo(() => {
+        const cash = paymentTypes.find(
+            (t) =>
+                String(t.name ?? "")
+                    .trim()
+                    .toLowerCase() === "cash",
+        );
+        return cash ? String(cash.id) : "";
+    }, [paymentTypes]);
     const setField = (k, v) => setForm((c) => ({ ...c, [k]: v }));
 
     useEffect(() => {
@@ -171,6 +193,14 @@ export default function POS() {
             })
             .catch(() => {});
     }, [isManager]);
+    useEffect(() => {
+        if (!cashPaymentTypeId) return;
+        setForm((cur) =>
+            cur.payment_type_id
+                ? cur
+                : { ...cur, payment_type_id: cashPaymentTypeId },
+        );
+    }, [cashPaymentTypeId]);
     useEffect(() => {
         api("/sales/next-number", {
             params: { shop_id: form.shop_id || undefined },
@@ -220,8 +250,11 @@ export default function POS() {
         const discount = round2(rows.reduce((s, r) => s + r.discount, 0));
         const vat = round2(rows.reduce((s, r) => s + r.vat, 0));
         const total = round2(subtotal - discount);
-        return { subtotal, discount, vat, total, paid: total, due: 0 };
+        return { subtotal, discount, vat, total };
     }, [items]);
+    const paidValue =
+        paidAmount === "" ? totals.total : round2(Number(paidAmount) || 0);
+    const changeAmount = round2(Math.max(paidValue - totals.total, 0));
     const addProduct = (product) => {
         if (!product || Number(product.stock) <= 0) return;
         if (!isManager && !form.shop_id && product.created_by_shop_id)
@@ -313,10 +346,11 @@ export default function POS() {
         setForm((c) => ({
             ...c,
             customer_id: "",
-            payment_type_id: "",
+            payment_type_id: cashPaymentTypeId,
             reference_no: "",
             note: "",
         }));
+        setPaidAmount("");
         barcodeRef.current?.focus();
     };
     const saveSale = async (shouldPrint) => {
@@ -332,13 +366,13 @@ export default function POS() {
                     customer_id: form.customer_id || null,
                     shop_id: form.shop_id || null,
                     payment_type_id: form.payment_type_id || null,
-                    paid_amount: totals.total,
+                    paid_amount: Math.min(paidValue, totals.total),
                     items: items.map(({ key: _k, stock: _s, ...item }) => ({
                         ...item,
                         quantity: Number(item.quantity),
                         unit_price: Number(item.unit_price),
                         vat_rate: Number(item.vat_rate),
-                        discount: Number(item.discount),
+                        discount: calculate(item).discount,
                     })),
                 },
             });
@@ -347,7 +381,13 @@ export default function POS() {
             throw err;
         }
         if (receiptWindow)
-            writeReceipt(receiptWindow, response.data, user?.name ?? "");
+            writeReceipt(
+                receiptWindow,
+                response.data,
+                user?.name ?? "",
+                paidValue,
+                changeAmount,
+            );
         else if (shouldPrint)
             window.alert(
                 "Sale saved, but the invoice window was blocked. Allow pop-ups to print invoices.",
@@ -490,10 +530,8 @@ export default function POS() {
                                         className={inputClass}
                                     />
                                 </Field>
-                              
                             </div>
-                            <div className="mb-4 grid gap-3 sm:grid-cols-3">
-              
+                            <div className="mb-4 grid gap-3 sm:grid-cols-2">
                                 <Field label="Customer">
                                     <CreatableSelect
                                         value={form.customer_id}
@@ -549,9 +587,25 @@ export default function POS() {
                                     <input
                                         value={form.reference_no}
                                         onChange={(e) =>
-                                            setField("reference_no", e.target.value)
+                                            setField(
+                                                "reference_no",
+                                                e.target.value,
+                                            )
                                         }
                                         maxLength={100}
+                                        className={inputClass}
+                                    />
+                                </Field>
+                                <Field label="Paid Amount">
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        value={paidAmount}
+                                        placeholder={String(totals.total)}
+                                        onChange={(e) =>
+                                            setPaidAmount(e.target.value)
+                                        }
                                         className={inputClass}
                                     />
                                 </Field>
@@ -571,7 +625,7 @@ export default function POS() {
                                                     Price
                                                 </th>
                                                 <th className="px-3 py-2 w-24">
-                                                    Disc
+                                                    Disc %
                                                 </th>
                                                 <th className="px-3 py-2 w-24 text-right">
                                                     Total
@@ -694,6 +748,7 @@ export default function POS() {
                                                             <input
                                                                 type="number"
                                                                 min="0"
+                                                                max="100"
                                                                 step="0.01"
                                                                 value={
                                                                     item.discount
@@ -780,7 +835,11 @@ export default function POS() {
                                     </div>
                                     <div className="flex justify-between text-emerald-700">
                                         <span>Paid</span>
-                                        <span>{money(totals.paid)}</span>
+                                        <span>{money(paidValue)}</span>
+                                    </div>
+                                    <div className="flex justify-between text-amber-700">
+                                        <span>Change</span>
+                                        <span>{money(changeAmount)}</span>
                                     </div>
                                 </div>
                             </div>
