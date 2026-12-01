@@ -36,35 +36,36 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
     <style>
         @page { size: 76mm auto; margin: 0; }
         * { box-sizing: border-box; }
-        body { width: 66mm; margin: 0; padding: 0 0 0 1mm; background: #fff; color: #000; font-weight: 600; font-family: Arial, Helvetica, sans-serif; font-size: 8px; line-height: 1.1; word-break: break-word; }
+        body { width: auto; margin: 0; padding: 0 7mm 0 1mm; background: #fff; color: #000; font-weight: 600; font-family: Arial, Helvetica, sans-serif; font-size: 6px; line-height: 1.1; word-break: break-word; }
         .toolbar { display: flex; gap: 8px; justify-content: center; padding: 8px; margin: -2mm 0 4mm; background: #f3f4f6; }
         button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 4px; background: #fff; padding: 5px 10px; font: inherit; font-weight: bold; }
         button.primary { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
         .center { text-align: center; }
         .right { text-align: right; }
-        .title { margin: 0; font-size: 10px; text-align: center; letter-spacing: 1px; }
+        .title { margin: 0; font-size: 7.5px; text-align: center; letter-spacing: 1px; }
         .shop { margin: 0 0 3px; font-weight: bold; text-align: center; }
-        .rule { margin: 2px 0; border-top: 1px dashed #111; }
+        .rule { margin: 2px 0; border-top: 1px solid #111; }
         .row { display: flex; justify-content: space-between; gap: 8px; }
         table.items { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        .q { width: 27%; }
-        .d { width: 13%; }
-        .t { width: 24%; }
+        .q { width: 28%; }
+        table.items tr > :nth-child(2) { padding-right: 4px; }
+        .d { width: 12%; }
+        .t { width: 25%; }
         table.items th, table.items td { padding: 0; line-height: 1.1; vertical-align: top; }
-        table.items th { font-weight: 800; text-align: left; border-bottom: 1px dashed #111; }
-        .nm { width: 36%; text-align: left; }
+        table.items th { font-weight: 800; text-align: left; border-bottom: 1px solid #111; }
+        .nm { width: 35%; text-align: left; }
         .r { text-align: right; white-space: nowrap; padding-left: 2px; }
         .item { margin: 2px 0; }
         .item-name { font-weight: bold; }
-        .item-detail { color: #000; font-size: 7px; font-weight: 800; }
+        .item-detail { color: #000; font-size: 5px; font-weight: 800; }
         .totals { margin-top: 2px; }
         .total { font-weight: bold; }
-        .grand { margin-top: 2px; padding-top: 2px; border-top: 1px dashed #111; font-size: 9px; font-weight: 800; }
+        .grand { margin-top: 2px; padding-top: 2px; border-top: 1px solid #111; font-size: 7px; font-weight: 800; }
         .footer { margin-top: 4px; text-align: center; }
         .status { font-weight: bold; }
         @media print {
             .toolbar { display: none !important; }
-            body { width: 66mm; margin: 0; padding: 0 0 0 1mm; }
+            body { width: auto; margin: 0; padding: 0 7mm 0 1mm; }
         }
     </style>
 </head>
