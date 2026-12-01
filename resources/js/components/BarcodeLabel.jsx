@@ -11,9 +11,11 @@ export default function BarcodeLabel({ product, showName, showPrice }) {
         try {
             JsBarcode(svgRef.current, product.sku, {
                 format: BARCODE_FORMAT,
-                width: 1.6,
-                height: 44,
-                fontSize: 12,
+                width: 2,
+                height: 50,
+                fontSize: 14,
+                fontOptions: 'bold',
+                textMargin: 2,
                 margin: 0,
                 displayValue: true,
             });
@@ -23,10 +25,10 @@ export default function BarcodeLabel({ product, showName, showPrice }) {
     }, [product.sku]);
 
     return (
-        <div className="barcode-label flex flex-col items-center justify-center overflow-hidden border border-dashed border-slate-300 bg-white px-2 py-2 text-center">
-            {showName && <div className="w-full truncate text-[11px] font-semibold leading-tight text-slate-900">{product.name}</div>}
+        <div className="barcode-label flex flex-col items-center justify-center overflow-hidden border border-dashed border-slate-400 bg-white px-2 py-2 text-center text-black">
+            {showName && <div className="mb-1 line-clamp-2 w-full break-words text-[13px] font-bold leading-tight text-black">{product.name}</div>}
             <svg ref={svgRef} className="max-w-full" />
-            {showPrice && <div className="text-[11px] font-bold leading-tight text-slate-900">{Number(product.price ?? 0).toFixed(2)}</div>}
+            {showPrice && <div className="mt-1 text-[15px] font-extrabold leading-tight text-black">{Number(product.price ?? 0).toFixed(2)} Tk</div>}
         </div>
     );
 }

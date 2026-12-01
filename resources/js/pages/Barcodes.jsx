@@ -7,6 +7,8 @@ import BarcodeLabel, { BARCODE_FORMAT } from '../components/BarcodeLabel';
 import { inputClass, primaryButton, rowDeleteButton, secondaryButton } from '../components/ui';
 
 const PAPER_SIZES = {
+    thermal80: { label: 'Thermal 76mm roll (RONGTA)', width: 76, height: null, columns: 1, margin: 2 },
+    thermal58: { label: 'Thermal 58mm roll (RONGTA 58)', width: 58, height: null, columns: 1, margin: 2 },
     a4: { label: 'A4 portrait (210 × 297 mm)', width: 210, height: 297, columns: 4, margin: 8 },
     a4Landscape: { label: 'A4 landscape (297 × 210 mm)', width: 297, height: 210, columns: 5, margin: 8 },
     a5: { label: 'A5 (148 × 210 mm)', width: 148, height: 210, columns: 3, margin: 6 },
@@ -85,7 +87,7 @@ export default function Barcodes() {
     const [selected, setSelected] = useState([]); // [{ product, copies }]
     const [showName, setShowName] = useState(true);
     const [showPrice, setShowPrice] = useState(true);
-    const [paperSize, setPaperSize] = useState('a4');
+    const [paperSize, setPaperSize] = useState('thermal80');
     const [customPaper, setCustomPaper] = useState({ width: 210, height: 297, columns: 4, margin: 8 });
     const [generated, setGenerated] = useState([]);
     const [error, setError] = useState('');
@@ -152,7 +154,7 @@ export default function Barcodes() {
 
     return (
         <div className="space-y-6">
-            <style>{`@page { size: ${paper.width}mm ${paper.height}mm; margin: ${paper.margin}mm; }`}</style>
+            <style>{`@page { size: ${paper.width}mm ${paper.height ? `${paper.height}mm` : 'auto'}; margin: ${paper.margin}mm; }`}</style>
             <div className="no-print">
                 <h1 className="text-xl font-semibold">Barcodes</h1>
                 <p className="text-sm text-slate-500">Pick products, choose how many labels you need, then print or download them. Barcodes are generated from the product code.</p>
@@ -276,7 +278,7 @@ export default function Barcodes() {
                         )}
 
                         <p className="text-xs text-slate-400">
-                            {paper.width} × {paper.height} mm · {paper.columns} per row
+                            {paper.width} × {paper.height ?? 'auto'} mm · {paper.columns} per row
                         </p>
                     </div>
 

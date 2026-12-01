@@ -7,6 +7,7 @@ import SaleForm from '../components/SaleForm';
 import { Badge, ErrorBanner, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
 
 const money = (value) => Number(value ?? 0).toFixed(2);
+const taka = (value) => `${money(value)} Tk`;
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -23,15 +24,8 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
         const vatType = item.vat_type ?? 'included';
         const qty = Number(item.quantity ?? 0);
         const price = Number(item.unit_price ?? 0);
-        return `
-        <div class="item">
-            <div class="item-name">${escapeHtml(item.product_name ?? '-')}${item.product_sku ? ` (${escapeHtml(item.product_sku)})` : ''}</div>
-            <div class="row item-detail">
-                <span>${qty} x ${money(price)}  ${vatRate > 0 ? `${vatRate}%(${escapeHtml(vatType)})` : ''} ${discount > 0 ? `Disc: ${money(discount)}` : ''}</span>
-                <span>${money(item.line_total)}</span>
-            </div>
-        </div>
-    `;
+        const extra = vatRate > 0 ? `VAT ${vatRate}% (${escapeHtml(vatType)})` : '';
+        return `<tr><td class="nm">${escapeHtml(item.product_name ?? '-')}</td><td class="r">${qty} X ${money(price)}</td><td class="r">${Math.round((discount / (qty * price || 1)) * 10000) / 100}%</td><td class="r">${taka(item.line_total)}</td></tr>${extra ? `<tr><td colspan="4" class="item-detail">${extra}</td></tr>` : ''}`;
     }).join('');
 
     printWindow.document.write(`<!doctype html>
@@ -40,29 +34,37 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
     <meta charset="utf-8">
     <title>Invoice ${escapeHtml(sale.sale_no)}</title>
     <style>
-        @page { size: 80mm auto; margin: 0; }
+        @page { size: 76mm auto; margin: 0; }
         * { box-sizing: border-box; }
-        body { width: 80mm; margin: 0 auto; padding: 4mm; background: #fff; color: #111; font-family: "Courier New", monospace; font-size: 10px; line-height: 1.35; }
-        .toolbar { display: flex; gap: 8px; justify-content: center; padding: 8px; margin: -4mm -4mm 4mm; background: #f3f4f6; }
+        body { width: 66mm; margin: 0; padding: 0 0 0 1mm; background: #fff; color: #000; font-weight: 600; font-family: Arial, Helvetica, sans-serif; font-size: 8px; line-height: 1.1; word-break: break-word; }
+        .toolbar { display: flex; gap: 8px; justify-content: center; padding: 8px; margin: -2mm 0 4mm; background: #f3f4f6; }
         button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 4px; background: #fff; padding: 5px 10px; font: inherit; font-weight: bold; }
         button.primary { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
         .center { text-align: center; }
         .right { text-align: right; }
-        .title { margin: 0; font-size: 13px; text-align: center; letter-spacing: 1px; }
-        .shop { margin: 2px 0 8px; font-weight: bold; text-align: center; }
-        .rule { margin: 6px 0; border-top: 1px dashed #111; }
+        .title { margin: 0; font-size: 10px; text-align: center; letter-spacing: 1px; }
+        .shop { margin: 0 0 3px; font-weight: bold; text-align: center; }
+        .rule { margin: 2px 0; border-top: 1px dashed #111; }
         .row { display: flex; justify-content: space-between; gap: 8px; }
-        .item { margin: 6px 0; }
+        table.items { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .q { width: 27%; }
+        .d { width: 13%; }
+        .t { width: 24%; }
+        table.items th, table.items td { padding: 0; line-height: 1.1; vertical-align: top; }
+        table.items th { font-weight: 800; text-align: left; border-bottom: 1px dashed #111; }
+        .nm { width: 36%; text-align: left; }
+        .r { text-align: right; white-space: nowrap; padding-left: 2px; }
+        .item { margin: 2px 0; }
         .item-name { font-weight: bold; }
-        .item-detail { color: #374151; font-size: 9px; }
-        .totals { margin-top: 6px; }
+        .item-detail { color: #000; font-size: 7px; font-weight: 800; }
+        .totals { margin-top: 2px; }
         .total { font-weight: bold; }
-        .grand { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #111; font-size: 11px; font-weight: bold; }
-        .footer { margin-top: 10px; text-align: center; }
+        .grand { margin-top: 2px; padding-top: 2px; border-top: 1px dashed #111; font-size: 9px; font-weight: 800; }
+        .footer { margin-top: 4px; text-align: center; }
         .status { font-weight: bold; }
         @media print {
             .toolbar { display: none !important; }
-            body { width: 80mm; padding: 3mm; }
+            body { width: 66mm; margin: 0; padding: 0 0 0 1mm; }
         }
     </style>
 </head>
@@ -82,20 +84,20 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
         <div class="row"><span>Payment</span><span>${escapeHtml(sale.payment_type_name ?? '-')}</span></div>
         ${sale.reference_no ? `<div class="row"><span>Reference</span><span>${escapeHtml(sale.reference_no)}</span></div>` : ''}
         <div class="rule"></div>
-        ${itemRows || '<div class="center">No items recorded.</div>'}
+        ${itemRows ? `<table class="items"><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">Disc</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table>` : '<div class="center">No items recorded.</div>'}
         <div class="rule"></div>
         <div class="totals">
-            <div class="row"><span>Subtotal</span><span>${money(sale.subtotal)}</span></div>
-            <div class="row"><span>Discount</span><span>-${money(sale.discount)}</span></div>
-            <div class="row"><span>VAT</span><span>${money(sale.vat)}</span></div>
-            <div class="row grand"><span>Total</span><span>${money(sale.total)}</span></div>
-            <div class="row"><span>Paid</span><span>${money(sale.paid_amount)}</span></div>
-            <div class="row total"><span>Due</span><span>${money(sale.due_amount)}</span></div>
+            <div class="row"><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div>
+            <div class="row"><span>Discount</span><span>-${taka(sale.discount)}</span></div>
+            <div class="row"><span>VAT</span><span>${taka(sale.vat)}</span></div>
+            <div class="row grand"><span>Total</span><span>${taka(sale.total)}</span></div>
+            <div class="row"><span>Paid</span><span>${taka(sale.paid_amount)}</span></div>
+            <div class="row total"><span>Due</span><span>${taka(sale.due_amount)}</span></div>
         </div>
         ${sale.status === 'returned' ? `
             <div class="rule"></div>
             <div class="row status"><span>Status</span><span>RETURNED</span></div>
-            <div class="row"><span>Refund</span><span>${money(sale.refund_amount)}</span></div>
+            <div class="row"><span>Refund</span><span>${taka(sale.refund_amount)}</span></div>
         ` : ''}
         ${sale.note ? `<div class="rule"></div><div>Note: ${escapeHtml(sale.note)}</div>` : ''}
         <div class="rule"></div>
