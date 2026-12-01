@@ -210,7 +210,6 @@ export default function Products() {
                             <th className="px-4 py-3">Code</th>
                             <th className="px-4 py-3 whitespace-nowrap">Name</th>
                             <th className="px-4 py-3">Category</th>
-                            <th className="px-4 py-3">Brand</th>
                             <th className="px-4 py-3 text-right">Cost</th>
                             <th className="px-4 py-3 text-right">Price</th>
                             <th className="px-4 py-3 text-right ">Stock</th>
@@ -223,12 +222,12 @@ export default function Products() {
                     <tbody className="divide-y divide-slate-100">
                         {isLoading && (
                             <tr>
-                                <td colSpan={12} className="px-4 py-10 text-center text-slate-400">Loading…</td>
+                                <td colSpan={11} className="px-4 py-10 text-center text-slate-400">Loading…</td>
                             </tr>
                         )}
                         {!isLoading && products.length === 0 && (
                             <tr>
-                                <td colSpan={12} className="px-4 py-10 text-center text-slate-400">No products found.</td>
+                                <td colSpan={11} className="px-4 py-10 text-center text-slate-400">No products found.</td>
                             </tr>
                         )}
                         {!isLoading &&
@@ -246,7 +245,6 @@ export default function Products() {
                                     </td>
                                     <td className="px-4 py-3 font-medium whitespace-nowrap">{product.name}</td>
                                     <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.category ?? '—'}</td>
-                                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{product.brand ?? '—'}</td>
                                     <td className="px-4 py-3 text-right tabular-nums">{money(product.cost_price)}</td>
                                     <td className="px-4 py-3 text-right tabular-nums">{money(product.price)}</td>
                                     <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">{product.stock}</td>

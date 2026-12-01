@@ -47,7 +47,7 @@ class RangpurProductSeeder extends Seeder
             Product::withoutGlobalScopes()->upsert(
                 $chunk,
                 ['sku'],
-                ['created_by_shop_id', 'category_id', 'brand_id', 'name', 'cost_price', 'price', 'updated_at'],
+                ['created_by_shop_id', 'category_id', 'brand_id', 'name', 'cost_price', 'price', 'created_at', 'updated_at'],
             );
         }
     }
