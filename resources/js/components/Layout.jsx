@@ -19,7 +19,15 @@ const navigation = [
     { to: '/shop-monitor', label: 'Shop Monitor', icon: FiActivity, permission: 'shop_monitor.view' },
     { to: '/products', label: 'Products', icon: FiPackage, permission: 'products.view' },
     { to: '/purchases', label: 'Purchasing', icon: FiShoppingCart, permission: 'purchases.view' },
-    { to: '/sales', label: 'Sales', icon: FiTrendingUp, permission: 'sales.view' },
+    {
+        label: 'Sales',
+        icon: FiTrendingUp,
+        top: true,
+        children: [
+            { to: '/sales', label: 'Sales', icon: FiTrendingUp, permission: 'sales.view', end: true },
+            { to: '/sales/returns', label: 'Sales Return', icon: FiRotateCcw, permission: 'sales.view' },
+        ],
+    },
     { to: '/categories', label: 'Categories', icon: FiTag, permission: 'categories.view' },
     { to: '/brands', label: 'Brands', icon: FiAward, permission: 'brands.view' },
     { to: '/barcodes', label: 'Barcode', icon: BsUpcScan, permission: 'barcodes.view' },
@@ -76,7 +84,7 @@ function NavGroup({ group, items }) {
             {expanded && (
                 <div className="ml-4 mt-1 space-y-1 border-l border-slate-700 pl-3">
                     {items.map((item) => (
-                        <NavLink key={item.to} to={item.to} className={linkClass}>
+                        <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
                             <item.icon className="h-4 w-4 shrink-0" />
                             {item.label}
                         </NavLink>
@@ -115,24 +123,35 @@ export default function Layout() {
                 </div>
                 <nav className="flex-1 space-y-1 px-3">
                     {navigation
-                        .filter((entry) => !entry.children && can(entry.permission))
-                        .map((entry) => entry.external ? (
-                            <a key={entry.to} href={entry.to} target="_blank" rel="noopener noreferrer" className={linkClass({ isActive: false })}>
-                                <entry.icon className="h-4 w-4 shrink-0" />
-                                {entry.label}
-                            </a>
-                        ) : (
-                            <NavLink key={entry.to} to={entry.to} className={linkClass}>
-                                <entry.icon className="h-4 w-4 shrink-0" />
-                                {entry.label}
-                            </NavLink>
-                        ))}
+                        .filter((entry) => entry.top || !entry.children)
+                        .map((entry) => {
+                            if (entry.children) {
+                                const visible = entry.children.filter((child) => can(child.permission));
+                                return visible.length ? <NavGroup key={entry.label} group={entry} items={visible} /> : null;
+                            }
+
+                            if (!can(entry.permission)) {
+                                return null;
+                            }
+
+                            return entry.external ? (
+                                <a key={entry.to} href={entry.to} target="_blank" rel="noopener noreferrer" className={linkClass({ isActive: false })}>
+                                    <entry.icon className="h-4 w-4 shrink-0" />
+                                    {entry.label}
+                                </a>
+                            ) : (
+                                <NavLink key={entry.to} to={entry.to} className={linkClass}>
+                                    <entry.icon className="h-4 w-4 shrink-0" />
+                                    {entry.label}
+                                </NavLink>
+                            );
+                        })}
                 </nav>
 
                 {/* Groups such as Configuration are pinned to the bottom of the sidebar. */}
                 <div className="space-y-1 border-t border-slate-800 px-3 py-3">
                     {navigation
-                        .filter((entry) => entry.children)
+                        .filter((entry) => entry.children && !entry.top)
                         .map((entry) => {
                             const visible = entry.children.filter((child) => can(child.permission));
                             return visible.length ? <NavGroup key={entry.label} group={entry} items={visible} /> : null;

@@ -13,7 +13,7 @@ class SaleRepository extends BaseRepository implements SaleRepositoryInterface
         parent::__construct($model);
     }
 
-    public function paginateSales(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null): LengthAwarePaginator
+    public function paginateSales(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null): LengthAwarePaginator
     {
         return $this->model
             ->with(['customer', 'shop', 'paymentType', 'creator', 'items.product'])
@@ -23,6 +23,7 @@ class SaleRepository extends BaseRepository implements SaleRepositoryInterface
                 ->orWhereHas('customer', fn ($query) => $query->whereLike('name', "%{$search}%"))))
             ->when($dateFrom, fn ($query) => $query->whereDate('sales.sale_date', '>=', $dateFrom))
             ->when($dateTo, fn ($query) => $query->whereDate('sales.sale_date', '<=', $dateTo))
+            ->when($status, fn ($query) => $query->where('sales.status', $status))
             ->latest()
             ->paginate($perPage);
     }

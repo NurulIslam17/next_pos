@@ -11,5 +11,5 @@ interface ProductRepositoryInterface extends BaseRepositoryInterface
 
     public function allForShop(?int $shopId = null, ?int $limit = null, bool $random = false): Collection;
 
-    public function search(?string $term, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null): LengthAwarePaginator;
+    public function search(?string $term, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null, ?string $fromDate = null, ?string $toDate = null): LengthAwarePaginator;
 }

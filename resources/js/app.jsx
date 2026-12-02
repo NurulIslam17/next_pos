@@ -37,6 +37,7 @@ const pages = [
     { path: '/products', permission: 'products.view', element: <Products /> },
     { path: '/purchases', permission: 'purchases.view', element: <Purchases /> },
     { path: '/sales', permission: 'sales.view', element: <Sales /> },
+    { path: '/sales/returns', permission: 'sales.view', element: <Sales returnedOnly /> },
     { path: '/categories', permission: 'categories.view', element: <Categories /> },
     { path: '/brands', permission: 'brands.view', element: <Brands /> },
     { path: '/barcodes', permission: 'barcodes.view', element: <Barcodes /> },

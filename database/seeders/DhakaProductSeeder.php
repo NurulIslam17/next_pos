@@ -48,7 +48,7 @@ class DhakaProductSeeder extends Seeder
             Product::withoutGlobalScopes()->upsert(
                 $chunk,
                 ['sku'],
-                ['created_by_shop_id', 'category_id', 'brand_id', 'name', 'cost_price', 'price', 'is_new', 'updated_at'],
+                ['created_by_shop_id', 'category_id', 'brand_id', 'name', 'cost_price', 'price', 'is_new', 'created_at', 'updated_at'],
             );
         }
     }

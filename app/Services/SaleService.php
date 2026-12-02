@@ -13,9 +13,9 @@ class SaleService
 {
     public function __construct(protected SaleRepositoryInterface $sales) {}
 
-    public function list(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null): LengthAwarePaginator
+    public function list(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null): LengthAwarePaginator
     {
-        return $this->sales->paginateSales($perPage, $search, $dateFrom, $dateTo);
+        return $this->sales->paginateSales($perPage, $search, $dateFrom, $dateTo, $status);
     }
 
     public function get(int $id): Sale

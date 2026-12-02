@@ -20,7 +20,19 @@ class ProductController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $items = $this->products->list($request->query('search'), (int) $request->query('per_page', 10), $request->integer('category_id') ?: null, $request->integer('shop_id') ?: null);
+        $dates = $request->validate([
+            'from_date' => ['nullable', 'date'],
+            'to_date' => ['nullable', 'date', 'after_or_equal:from_date'],
+        ]);
+
+        $items = $this->products->list(
+            $request->query('search'),
+            $request->query('per_page') === 'all' ? 0 : (int) $request->query('per_page', 10),
+            $request->integer('category_id') ?: null,
+            $request->integer('shop_id') ?: null,
+            $dates['from_date'] ?? null,
+            $dates['to_date'] ?? null,
+        );
 
         return $this->paginated(ProductResource::collection($items));
     }

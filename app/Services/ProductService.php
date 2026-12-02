@@ -23,9 +23,9 @@ class ProductService
         return $this->products->allForShop($shopId, $limit, $random);
     }
 
-    public function list(?string $search = null, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null): LengthAwarePaginator
+    public function list(?string $search = null, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null, ?string $fromDate = null, ?string $toDate = null): LengthAwarePaginator
     {
-        return $this->products->search($search, $perPage, $categoryId, $shopId);
+        return $this->products->search($search, $perPage, $categoryId, $shopId, $fromDate, $toDate);
     }
 
     public function get(int $id): Product

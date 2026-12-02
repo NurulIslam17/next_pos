@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiArrowLeft, FiCheck, FiChevronLeft, FiChevronRight, FiDownload, FiEye, FiPlus, FiSearch, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiCheck, FiChevronLeft, FiChevronRight, FiDownload, FiEdit2, FiEye, FiPlus, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
@@ -16,7 +16,9 @@ export default function Purchases() {
     const { can, user } = useAuth();
     const isManager = user?.role === 'manager';
     const canApprove = can('purchases.approve');
+    const canEdit = can('purchases.create');
     const [isCreating, setIsCreating] = useState(false);
+    const [editing, setEditing] = useState(null);
     const [details, setDetails] = useState(null);
     const [isDownloading, setIsDownloading] = useState(false);
     const [search, setSearch] = useState('');
@@ -60,6 +62,16 @@ export default function Purchases() {
         }
     };
 
+    const openEdit = async (id) => {
+        try {
+            const response = await api(`/purchases/${id}`);
+            setDetails(null);
+            setEditing(response.data);
+        } catch (e) {
+            setError(e.message);
+        }
+    };
+
     const approve = async (id) => {
         try {
             await api(`/purchases/${id}/approve`, { method: 'POST' });
@@ -93,6 +105,17 @@ export default function Purchases() {
             setIsDownloading(false);
         }
     };
+
+    if (editing) {
+        return (
+            <div className="space-y-4">
+                <PageHeader title={`Edit Purchase ${editing.purchase_no}`} subtitle="Update this pending purchase order">
+                    <button onClick={() => setEditing(null)} className={secondaryButton}><FiArrowLeft className="h-4 w-4" /> Back</button>
+                </PageHeader>
+                <PurchaseForm purchase={editing} onSaved={() => { setEditing(null); reload(); }} onCancel={() => setEditing(null)} />
+            </div>
+        );
+    }
 
     if (isCreating) {
         return (
@@ -210,6 +233,11 @@ export default function Purchases() {
                                 <button onClick={() => openDetails(purchase.id)} className="inline-flex h-8 items-center gap-1 rounded-md border border-indigo-200 bg-white px-2.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50">
                                     <FiEye className="h-3.5 w-3.5" /> View
                                 </button>
+                                {canEdit && purchase.status === 'pending' && (
+                                    <button onClick={() => openEdit(purchase.id)} className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                                        <FiEdit2 className="h-3.5 w-3.5" /> Edit
+                                    </button>
+                                )}
                                 {canApprove && purchase.status === 'pending' && (
                                     <button onClick={() => approve(purchase.id)} className="inline-flex h-8 items-center gap-1 rounded-md border border-emerald-200 bg-white px-2.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50">
                                         <FiCheck className="h-3.5 w-3.5" /> Approve
@@ -292,11 +320,18 @@ export default function Purchases() {
                         <div className="w-64 flex justify-between text-emerald-700"><span>Paid</span><span>{money(details.paid_amount)}</span></div>
                         <div className="w-64 flex justify-between text-amber-700"><span>Due</span><span>{money(details.due_amount)}</span></div>
                     </div>
-                    {canApprove && details.status === 'pending' && (
-                        <div className="mt-5 flex justify-end">
-                            <button onClick={() => approve(details.id)} className={primaryButton}>
-                                <FiCheck className="h-4 w-4" /> Approve & Update Stock
-                            </button>
+                    {(canEdit || canApprove) && details.status === 'pending' && (
+                        <div className="mt-5 flex justify-end gap-2">
+                            {canEdit && (
+                                <button onClick={() => openEdit(details.id)} className={secondaryButton}>
+                                    <FiEdit2 className="h-4 w-4" /> Edit
+                                </button>
+                            )}
+                            {canApprove && (
+                                <button onClick={() => approve(details.id)} className={primaryButton}>
+                                    <FiCheck className="h-4 w-4" /> Approve & Update Stock
+                                </button>
+                            )}
                         </div>
                     )}
                 </Modal>

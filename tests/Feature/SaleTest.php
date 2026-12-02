@@ -224,6 +224,37 @@ class SaleTest extends TestCase
         $this->assertSame(5, $product->fresh()->stock);
     }
 
+    public function test_lists_sales_filtered_by_status(): void
+    {
+        $shop = $this->shop('DHA');
+        $user = $this->userWithRole('manager', $shop->id, ['sales.view']);
+
+        foreach (['completed' => 'SAL-OK-001', 'returned' => 'SAL-RET-001'] as $status => $saleNo) {
+            Sale::create([
+                'sale_no' => $saleNo,
+                'sale_date' => '2026-11-21',
+                'shop_id' => $shop->id,
+                'subtotal' => 10,
+                'total' => 10,
+                'paid_amount' => 10,
+                'status' => $status,
+                'created_by' => $user->id,
+            ]);
+        }
+
+        $this->actingAs($user)->getJson('/api/v1/sales?status=returned')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.sale_no', 'SAL-RET-001');
+
+        $this->actingAs($user)->getJson('/api/v1/sales?status=completed')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.sale_no', 'SAL-OK-001');
+
+        $this->actingAs($user)->getJson('/api/v1/sales?status=bogus')->assertUnprocessable();
+    }
+
     public function test_super_admin_can_return_sale_without_explicit_permissions(): void
     {
         $shop = $this->shop('DHA');
