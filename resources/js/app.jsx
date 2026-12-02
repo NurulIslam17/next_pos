@@ -10,6 +10,7 @@ import Customers from './pages/config/Customers';
 import Dashboard from './pages/Dashboard';
 import Expenses from './pages/Expenses';
 import LandingPage from './pages/config/LandingPage';
+import PosSetting from './pages/config/PosSetting';
 import POS from './pages/POS';
 import PaymentTypes from './pages/config/PaymentTypes';
 import Permissions from './pages/config/Permissions';
@@ -49,6 +50,7 @@ const pages = [
     { path: '/reports/registrar', permission: 'reports.view', element: <RegistrarReport /> },
     { path: '/reports/daily-registrar', permission: 'reports.view', element: <DailyRegistrarReport /> },
     { path: '/configuration/landing-page', permission: 'landing_page.view', element: <LandingPage /> },
+    { path: '/configuration/pos-setting', permission: 'pos_settings.view', element: <PosSetting /> },
     { path: '/configuration/users', permission: 'users.view', element: <Users /> },
     { path: '/configuration/shops', permission: 'shops.view', element: <Shops /> },
     { path: '/configuration/suppliers', permission: 'suppliers.view', element: <Suppliers /> },

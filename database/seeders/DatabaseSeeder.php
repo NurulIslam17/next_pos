@@ -32,6 +32,9 @@ class DatabaseSeeder extends Seeder
             DhakaProductSeeder::class,
             SupplierSeeder::class,
             PaymentTypeSeeder::class,
+            PurchaseSeeder::class,
+            CustomPurchaseSeeder::class,
+            CustomPurchaseItemsSeeder::class,
             CustomerSeeder::class,
             SaleSeeder::class,
         ]);

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\ExpenseController;
 use App\Http\Controllers\Api\V1\LandingPageController;
 use App\Http\Controllers\Api\V1\PaymentTypeController;
 use App\Http\Controllers\Api\V1\PermissionController;
+use App\Http\Controllers\Api\V1\PosSettingController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\PurchaseController;
@@ -38,6 +39,10 @@ Route::prefix('v1')->group(function () {
 
         Route::get('landing-page/settings', [LandingPageController::class, 'settings'])->middleware('permission:landing_page.view');
         Route::match(['put', 'patch'], 'landing-page', [LandingPageController::class, 'update'])->middleware('permission:landing_page.update');
+
+        // Every signed-in user needs the print layout, so reading it is not permission-gated.
+        Route::get('pos-settings', [PosSettingController::class, 'show']);
+        Route::match(['put', 'patch'], 'pos-settings', [PosSettingController::class, 'update'])->middleware('permission:pos_settings.update');
 
         // Every route below is guarded by a "{module}.{action}" permission.
         Route::get('dashboard', [DashboardController::class, 'index'])->middleware('permission:dashboard.view');

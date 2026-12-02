@@ -3,15 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\PaymentType;
+use App\Models\Product;
 use App\Models\Purchase;
-use App\Models\Shop;
+use App\Models\PurchaseItem;
 use App\Models\Supplier;
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class PurchaseSeeder extends Seeder
 {
+    private const CREATED_BY_USER_ID = 1;
+
+    private const SHOP_ID = 1;
+
     /**
      * Run the database seeds.
      */
@@ -26,8 +31,8 @@ class PurchaseSeeder extends Seeder
             'Bkash' => 'MOBILE',
             'Card' => 'CARD',
         ];
-        $shopId = Shop::query()->value('id');
-        $userId = User::query()->where('email', 'superadmin@pos.test')->value('id') ?? User::query()->value('id');
+        $shopId = self::SHOP_ID;
+        $userId = self::CREATED_BY_USER_ID;
 
         $rows = array_map(function (array $purchase) use ($paymentTypeCodes, $paymentTypeIds, $shopId, $supplierIds, $userId): array {
             $paymentMethod = $purchase['payment_method'];
@@ -47,7 +52,7 @@ class PurchaseSeeder extends Seeder
                 'total' => $purchase['total'],
                 'paid_amount' => $purchase['paid_amount'],
                 'due_amount' => $purchase['due_amount'],
-                'status' => $purchase['status'],
+                'status' => 'approved',
                 'created_by' => $userId,
                 'approved_by' => $userId,
                 'approved_at' => $purchaseDate,
@@ -76,5 +81,52 @@ class PurchaseSeeder extends Seeder
                 'updated_at',
             ]);
         }
+
+        $this->seedItems($rows);
+    }
+
+    /**
+     * Rebuild the line items of the seeded purchases from data/purchase_items.json,
+     * matching each item to its purchase by reference number and to its product by SKU.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     */
+    private function seedItems(array $rows): void
+    {
+        $items = json_decode(file_get_contents(database_path('seeders/data/purchase_items.json')), true);
+        $purchaseIds = Purchase::query()
+            ->whereIn('purchase_no', array_column($rows, 'purchase_no'))
+            ->pluck('id', 'reference_no');
+        $productIds = Product::withoutGlobalScopes()->pluck('id', 'sku');
+
+        $itemRows = [];
+
+        foreach ($items as $item) {
+            $purchaseId = $purchaseIds[$item['reference_no']] ?? null;
+
+            if ($purchaseId === null) {
+                continue;
+            }
+
+            $itemRows[] = [
+                'purchase_id' => $purchaseId,
+                'product_id' => $productIds[$item['product_sku']] ?? null,
+                'product_name' => $item['product_name'],
+                'product_sku' => $item['product_sku'],
+                'quantity' => $item['quantity'],
+                'unit_cost' => $item['unit_cost'],
+                'line_total' => $item['line_total'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
+        DB::transaction(function () use ($purchaseIds, $itemRows): void {
+            PurchaseItem::query()->whereIn('purchase_id', $purchaseIds->values())->delete();
+
+            foreach (array_chunk($itemRows, 500) as $chunk) {
+                PurchaseItem::insert($chunk);
+            }
+        });
     }
 }

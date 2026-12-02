@@ -14,14 +14,14 @@ class UserSeeder extends Seeder
     {
 
         $cities = [
-            ['code' => 'DHK', 'name' => 'ঢাকা'],
-            ['code' => 'CTG', 'name' => 'চট্টগ্রাম'],
-            ['code' => 'KHL', 'name' => 'খুলনা'],
-            ['code' => 'RAJ', 'name' => 'রাজশাহী'],
-            ['code' => 'SYL', 'name' => 'সিলেট'],
-            ['code' => 'BAR', 'name' => 'বরিশাল'],
-            ['code' => 'RNG', 'name' => 'রংপুর'],
-            ['code' => 'MYM', 'name' => 'ময়মনসিংহ'],
+            ['code' => 'DHK', 'name' => 'ঢাকা', 'name_en' => 'dhaka'],
+            ['code' => 'CTG', 'name' => 'চট্টগ্রাম', 'name_en' => 'chittagong'],
+            ['code' => 'KHL', 'name' => 'খুলনা', 'name_en' => 'khulna'],
+            ['code' => 'RAJ', 'name' => 'রাজশাহী', 'name_en' => 'rajshahi'],
+            ['code' => 'SYL', 'name' => 'সিলেট', 'name_en' => 'sylhet'],
+            ['code' => 'BAR', 'name' => 'বরিশাল', 'name_en' => 'barisal'],
+            ['code' => 'RNG', 'name' => 'রংপুর', 'name_en' => 'rangpur'],
+            ['code' => 'MYM', 'name' => 'ময়মনসিংহ', 'name_en' => 'mymensingh'],
         ];
         // Super admin: full access across every shop.
         User::updateOrCreate(
@@ -38,7 +38,7 @@ class UserSeeder extends Seeder
         // One manager per shop.
         foreach (Shop::orderBy('id')->get() as $i => $shop) {
             User::updateOrCreate(
-                ['email' => 'manager'.($i + 1).'@prantikdss.govt.bd'],
+                ['email' => $cities[$i]['name_en'].'@prantikdss.govt.bd'],
                 $this->profile("পরিচালক - {$cities[$i]['name']}", $i + 1, $shop->id, 35000),
             )->syncRoles('manager');
         }

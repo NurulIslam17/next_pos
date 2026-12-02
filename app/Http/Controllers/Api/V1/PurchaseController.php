@@ -27,6 +27,7 @@ class PurchaseController extends Controller
             'date_from' => ['nullable', 'date_format:Y-m-d'],
             'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
             'status' => ['nullable', 'string', 'in:pending,approved'],
+            'shop_id' => ['nullable', 'integer', 'exists:shops,id'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
@@ -37,6 +38,7 @@ class PurchaseController extends Controller
             $filters['date_from'] ?? null,
             $filters['date_to'] ?? null,
             $filters['status'] ?? null,
+            isset($filters['shop_id']) ? (int) $filters['shop_id'] : null,
         );
 
         return $this->paginated(PurchaseResource::collection($purchases));
