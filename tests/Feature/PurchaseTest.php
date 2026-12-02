@@ -138,6 +138,87 @@ class PurchaseTest extends TestCase
         $this->assertSame(7, $product->fresh()->stock);
     }
 
+    public function test_manager_can_update_pending_purchase_order_and_totals_are_recalculated(): void
+    {
+        $shop = $this->shop('SHA');
+        $first = $this->product($shop, 'SKU-A', 'Product A', 5);
+        $second = $this->product($shop, 'SKU-B', 'Product B', 3);
+        $paymentType = PaymentType::create(['name' => 'Cash', 'code' => 'cash']);
+        $manager = $this->userWithRole('manager', $shop->id, ['purchases.view', 'purchases.create']);
+        $purchase = $this->purchase($shop, 'PUR-1', $first, $manager);
+
+        $this->actingAs($manager)->putJson("/api/v1/purchases/{$purchase->id}", [
+            'purchase_date' => '2026-11-25',
+            'payment_type_id' => $paymentType->id,
+            'reference_no' => 'REF-9',
+            'paid_amount' => 10,
+            'items' => [
+                ['product_id' => $second->id, 'quantity' => 3, 'unit_cost' => 10, 'discount' => 5],
+            ],
+        ])->assertOk()
+            ->assertJsonPath('data.purchase_no', 'PUR-1')
+            ->assertJsonPath('data.purchase_date', '2026-11-25')
+            ->assertJsonPath('data.reference_no', 'REF-9')
+            ->assertJsonPath('data.subtotal', '30.00')
+            ->assertJsonPath('data.total', '25.00')
+            ->assertJsonPath('data.due_amount', '15.00')
+            ->assertJsonPath('data.status', 'pending')
+            ->assertJsonCount(1, 'data.items');
+
+        $this->assertDatabaseCount('purchase_items', 1);
+        $this->assertDatabaseHas('purchase_items', ['purchase_id' => $purchase->id, 'product_id' => $second->id, 'quantity' => 3]);
+        $this->assertSame(5, $first->fresh()->stock);
+        $this->assertSame(3, $second->fresh()->stock);
+    }
+
+    public function test_approved_purchase_order_cannot_be_updated(): void
+    {
+        $shop = $this->shop('SHA');
+        $product = $this->product($shop, 'SKU-A', 'Product A', 5);
+        $paymentType = PaymentType::create(['name' => 'Cash', 'code' => 'cash']);
+        $manager = $this->userWithRole('manager', $shop->id, ['purchases.view', 'purchases.create']);
+        $admin = $this->userWithRole('super_admin', null, ['purchases.approve']);
+        $purchase = $this->purchase($shop, 'PUR-1', $product, $manager);
+        $this->actingAs($admin)->postJson("/api/v1/purchases/{$purchase->id}/approve")->assertOk();
+
+        $this->actingAs($manager)->putJson("/api/v1/purchases/{$purchase->id}", [
+            'purchase_date' => '2026-11-25',
+            'payment_type_id' => $paymentType->id,
+            'paid_amount' => 0,
+            'items' => [['product_id' => $product->id, 'quantity' => 9, 'unit_cost' => 1]],
+        ])->assertUnprocessable()->assertJsonValidationErrors('status');
+
+        $this->assertDatabaseHas('purchase_items', ['purchase_id' => $purchase->id, 'quantity' => 2]);
+    }
+
+    public function test_manager_cannot_update_purchase_order_with_product_from_another_shop(): void
+    {
+        $shop = $this->shop('SHA');
+        $otherShop = $this->shop('SHB');
+        $product = $this->product($shop, 'SKU-A', 'Product A', 5);
+        $foreign = $this->product($otherShop, 'SKU-B', 'Product B', 5);
+        $paymentType = PaymentType::create(['name' => 'Cash', 'code' => 'cash']);
+        $manager = $this->userWithRole('manager', $shop->id, ['purchases.view', 'purchases.create']);
+        $purchase = $this->purchase($shop, 'PUR-1', $product, $manager);
+
+        $this->actingAs($manager)->putJson("/api/v1/purchases/{$purchase->id}", [
+            'purchase_date' => '2026-11-25',
+            'payment_type_id' => $paymentType->id,
+            'paid_amount' => 0,
+            'items' => [['product_id' => $foreign->id, 'quantity' => 1, 'unit_cost' => 1]],
+        ])->assertUnprocessable()->assertJsonValidationErrors('items');
+    }
+
+    public function test_viewer_cannot_update_purchase_order(): void
+    {
+        $shop = $this->shop('SHA');
+        $product = $this->product($shop, 'SKU-A', 'Product A', 5);
+        $viewer = $this->userWithRole('viewer', $shop->id, ['purchases.view']);
+        $purchase = $this->purchase($shop, 'PUR-1', $product, $viewer);
+
+        $this->actingAs($viewer)->putJson("/api/v1/purchases/{$purchase->id}", [])->assertForbidden();
+    }
+
     public function test_products_all_returns_shop_specific_code_name_stock_and_price(): void
     {
         $shopA = $this->shop('SHA');

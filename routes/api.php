@@ -82,6 +82,7 @@ Route::prefix('v1')->group(function () {
             Route::post('{purchase}/approve', 'approve')->middleware('permission:purchases.approve');
             Route::get('{purchase}', 'show')->middleware('permission:purchases.view');
             Route::post('/', 'store')->middleware('permission:purchases.create');
+            Route::put('{purchase}', 'update')->middleware('permission:purchases.create');
         });
 
         Route::controller(SaleController::class)->prefix('sales')->group(function () {

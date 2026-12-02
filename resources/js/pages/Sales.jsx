@@ -117,7 +117,7 @@ const StatusBadge = ({ status }) => (
     </Badge>
 );
 
-export default function Sales() {
+export default function Sales({ returnedOnly = false }) {
     const { can, isSuperAdmin, user } = useAuth();
     const [isCreating, setIsCreating] = useState(false);
     const [details, setDetails] = useState(null);
@@ -133,6 +133,7 @@ export default function Sales() {
         search: query || undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
+        status: returnedOnly ? 'returned' : 'completed',
         page,
         per_page: 10,
     });
@@ -236,8 +237,11 @@ export default function Sales() {
 
     return (
         <div className="space-y-4">
-            <PageHeader title="Sales" subtitle={meta ? `${meta.total} sales` : 'Sales and returns'}>
-                {can('sales.create') && !isSuperAdmin && (
+            <PageHeader
+                title={returnedOnly ? 'Sales Return' : 'Sales'}
+                subtitle={meta ? `${meta.total} ${returnedOnly ? 'returned sales' : 'sales'}` : (returnedOnly ? 'Returned sales' : 'Completed sales')}
+            >
+                {!returnedOnly && can('sales.create') && !isSuperAdmin && (
                     <button onClick={() => setIsCreating(true)} className={primaryButton}>
                         <FiPlus className="h-4 w-4" /> Add Sale
                     </button>
@@ -305,7 +309,7 @@ export default function Sales() {
                 ]}
                 isLoading={isLoading}
                 isEmpty={items.length === 0}
-                emptyText="No sales yet."
+                emptyText={returnedOnly ? 'No returned sales yet.' : 'No sales yet.'}
             >
                 {items.map((sale, index) => (
                     <tr key={sale.id} className="text-center">

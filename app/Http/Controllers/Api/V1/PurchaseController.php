@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Purchase\StorePurchaseRequest;
+use App\Http\Requests\Purchase\UpdatePurchaseRequest;
 use App\Http\Resources\PurchaseResource;
 use App\Models\Shop;
 use App\Services\PurchasePdfService;
@@ -76,6 +77,14 @@ class PurchaseController extends Controller
             'shop_code' => $this->shopCode($shopId),
             'created_by' => $request->user()->id,
         ])), 'Purchase order created');
+    }
+
+    public function update(UpdatePurchaseRequest $request, int $purchase): JsonResponse
+    {
+        return $this->success(
+            new PurchaseResource($this->purchases->update($purchase, $request->validated())),
+            'Purchase order updated'
+        );
     }
 
     public function approve(Request $request, int $purchase): JsonResponse

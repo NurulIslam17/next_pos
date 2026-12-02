@@ -89,21 +89,48 @@ function validatePurchase(form, items) {
     return errors;
 }
 
-export default function PurchaseForm({ onSaved, onCancel }) {
+export default function PurchaseForm({ purchase = null, onSaved, onCancel }) {
+    const isEditing = Boolean(purchase);
     const { user, can } = useAuth();
     const isManager = user?.role === "manager";
     const today = new Date().toISOString().slice(0, 10);
-    const [form, setForm] = useState({
-        purchase_no: "",
-        purchase_date: today,
-        supplier_id: "",
-        shop_id: isManager ? String(user.shop_id ?? "") : "",
-        payment_type_id: "",
-        reference_no: "",
-        note: "",
-        paid_amount: "",
-    });
-    const [items, setItems] = useState([]);
+    const [form, setForm] = useState(
+        purchase
+            ? {
+                  purchase_no: purchase.purchase_no,
+                  purchase_date: purchase.purchase_date,
+                  supplier_id: purchase.supplier_id ? String(purchase.supplier_id) : "",
+                  shop_id: purchase.shop_id ? String(purchase.shop_id) : "",
+                  payment_type_id: purchase.payment_type_id ? String(purchase.payment_type_id) : "",
+                  reference_no: purchase.reference_no ?? "",
+                  note: purchase.note ?? "",
+                  paid_amount: String(purchase.paid_amount ?? ""),
+              }
+            : {
+                  purchase_no: "",
+                  purchase_date: today,
+                  supplier_id: "",
+                  shop_id: isManager ? String(user.shop_id ?? "") : "",
+                  payment_type_id: "",
+                  reference_no: "",
+                  note: "",
+                  paid_amount: "",
+              },
+    );
+    const [items, setItems] = useState(() =>
+        (purchase?.items ?? []).map((item) => ({
+            key: makeKey(),
+            product_id: item.product_id,
+            product_name: item.product_name,
+            product_sku: item.product_sku,
+            stock: 0,
+            cost_price: item.unit_cost,
+            selling_price: 0,
+            quantity: item.quantity,
+            unit_cost: item.unit_cost,
+            discount: item.discount,
+        })),
+    );
     const [availableProducts, setAvailableProducts] = useState([]);
     const [productSearch, setProductSearch] = useState("");
     const [suppliers, setSuppliers] = useState([]);
@@ -156,6 +183,9 @@ export default function PurchaseForm({ onSaved, onCancel }) {
     }, []);
 
     useEffect(() => {
+        if (isEditing) {
+            return;
+        }
         api("/purchases/next-number", {
             params: { shop_id: form.shop_id || undefined },
         })
@@ -274,8 +304,8 @@ export default function PurchaseForm({ onSaved, onCancel }) {
         }
 
         submit(async () => {
-            await api("/purchases", {
-                method: "POST",
+            await api(isEditing ? `/purchases/${purchase.id}` : "/purchases", {
+                method: isEditing ? "PUT" : "POST",
                 body: {
                     ...form,
                     supplier_id: form.supplier_id || null,
@@ -363,7 +393,7 @@ export default function PurchaseForm({ onSaved, onCancel }) {
                         <CreatableSelect
                             value={form.shop_id}
                             required
-                            disabled={isManager}
+                            disabled={isManager || isEditing}
                             invalid={Boolean(fieldError("shop_id"))}
                             options={availableShops}
                             endpoint="/shops"
@@ -757,7 +787,7 @@ export default function PurchaseForm({ onSaved, onCancel }) {
                     disabled={isSaving}
                     className={primaryButton}
                 >
-                    {isSaving ? "Saving…" : "Create Purchase Order"}
+                    {isSaving ? "Saving…" : isEditing ? "Update Purchase Order" : "Create Purchase Order"}
                 </button>
             </div>
         </form>
