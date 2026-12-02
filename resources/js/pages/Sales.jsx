@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiEye, FiPlus, FiPrinter, FiRotateCcw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../api';
 import { useAuth } from '../auth';
+import { defaultPosSettings, receiptTypography, usePosSettings } from '../posSettings';
 import Modal from '../components/Modal';
 import SaleForm from '../components/SaleForm';
 import { Badge, ErrorBanner, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
@@ -17,7 +18,8 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => 
     "'": '&#39;',
 })[char]);
 
-function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
+function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '', settings = defaultPosSettings) {
+    const t = receiptTypography(settings);
     const itemRows = (sale.items ?? []).map((item) => {
         const discount = Number(item.discount ?? 0);
         const vatRate = Number(item.vat_rate ?? 0);
@@ -34,15 +36,15 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
     <meta charset="utf-8">
     <title>Invoice ${escapeHtml(sale.sale_no)}</title>
     <style>
-        @page { size: 76mm auto; margin: 0; }
+        ${t.page}
         * { box-sizing: border-box; }
-        body { width: auto; margin: 0; padding: 0 7mm 0 1mm; background: #fff; color: #000; font-weight: 600; font-family: Arial, Helvetica, sans-serif; font-size: 6px; line-height: 1.1; word-break: break-word; }
+        body { width: auto; margin: 0; ${t.body}; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; word-break: break-word; }
         .toolbar { display: flex; gap: 8px; justify-content: center; padding: 8px; margin: -2mm 0 4mm; background: #f3f4f6; }
         button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 4px; background: #fff; padding: 5px 10px; font: inherit; font-weight: bold; }
         button.primary { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
         .center { text-align: center; }
         .right { text-align: right; }
-        .title { margin: 0; font-size: 7.5px; text-align: center; letter-spacing: 1px; }
+        .title { margin: 0; font-size: ${t.title}; text-align: center; letter-spacing: 1px; }
         .shop { margin: 0 0 3px; font-weight: bold; text-align: center; }
         .rule { margin: 2px 0; border-top: 1px solid #111; }
         .row { display: flex; justify-content: space-between; gap: 8px; }
@@ -57,15 +59,15 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
         .r { text-align: right; white-space: nowrap; padding-left: 2px; }
         .item { margin: 2px 0; }
         .item-name { font-weight: bold; }
-        .item-detail { color: #000; font-size: 5px; font-weight: 800; }
+        .item-detail { color: #000; font-size: ${t.small}; font-weight: 800; }
         .totals { margin-top: 2px; }
         .total { font-weight: bold; }
-        .grand { margin-top: 2px; padding-top: 2px; border-top: 1px solid #111; font-size: 7px; font-weight: 800; }
+        .grand { margin-top: 2px; padding-top: 2px; border-top: 1px solid #111; font-size: ${t.grand}; font-weight: 800; }
         .footer { margin-top: 4px; text-align: center; }
         .status { font-weight: bold; }
         @media print {
             .toolbar { display: none !important; }
-            body { width: auto; margin: 0; padding: 0 7mm 0 1mm; }
+            body { width: auto; margin: 0; ${t.printBody}; }
         }
     </style>
 </head>
@@ -103,7 +105,7 @@ function writePosInvoice(printWindow, sale, downloadCallback, printedBy = '') {
         ${sale.note ? `<div class="rule"></div><div>Note: ${escapeHtml(sale.note)}</div>` : ''}
         <div class="rule"></div>
         ${printedBy ? `<div class="row"><span>Printed By</span><span>${escapeHtml(printedBy)}</span></div>` : ''}
-        <div class="footer">Thank you for your purchase.</div>
+        <div class="footer">${escapeHtml(settings.footer_text ?? '')}</div>
     </div>
 </body>
 </html>`);
@@ -119,6 +121,7 @@ const StatusBadge = ({ status }) => (
 
 export default function Sales({ returnedOnly = false }) {
     const { can, isSuperAdmin, user } = useAuth();
+    const posSettings = usePosSettings();
     const [isCreating, setIsCreating] = useState(false);
     const [details, setDetails] = useState(null);
     const [returnReason, setReturnReason] = useState('');
@@ -216,7 +219,7 @@ export default function Sales({ returnedOnly = false }) {
         printWindow.onbeforeunload = () => {
             delete window[callbackName];
         };
-        writePosInvoice(printWindow, sale, callbackName, user?.name ?? '');
+        writePosInvoice(printWindow, sale, callbackName, user?.name ?? '', posSettings);
     };
 
     if (isCreating) {

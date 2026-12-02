@@ -13,6 +13,7 @@ import {
 import { BsUpcScan } from "react-icons/bs";
 import { api } from "../api";
 import { useAuth } from "../auth";
+import { defaultPosSettings, receiptTypography, usePosSettings } from "../posSettings";
 import CreatableSelect, { optionCode } from "../components/CreatableSelect";
 import {
     ErrorBanner,
@@ -67,7 +68,9 @@ function writeReceipt(
     printedBy = "",
     paidValue = null,
     changeAmount = 0,
+    settings = defaultPosSettings,
 ) {
+    const t = receiptTypography(settings);
     const itemRows = (sale.items ?? [])
         .map((item) => {
             const discount = Number(item.discount ?? 0);
@@ -78,7 +81,7 @@ function writeReceipt(
         })
         .join("");
     printWindow.document.write(
-        `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>@page{size:76mm auto;margin:0}*{box-sizing:border-box}body{width:auto;margin:0;padding:0 7mm 0 1mm;font-family:Arial,Helvetica,sans-serif;font-size:5.5px;font-weight:700;line-height:1.15;letter-spacing:.25px;word-break:break-word;color:#000;text-rendering:geometricPrecision;-webkit-font-smoothing:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:7px;font-weight:800;margin:0;text-align:center}p{margin:0}.muted{color:#000}.center{text-align:center}.right{text-align:right}.line{border-top:1px solid #000;margin:2px 0}table{width:100%;border-collapse:collapse;table-layout:fixed}.q{width:28%}tr>:nth-child(2){padding-right:4px}.d{width:12%}.t{width:25%}.nm{width:35%;text-align:left;word-break:break-word}.r{text-align:right;white-space:nowrap;padding-left:1px;overflow:visible}.ex{font-size:4.5px;font-weight:800;padding-bottom:2px}th,td{padding:0;line-height:1.1;vertical-align:top}th{font-weight:800;text-align:left;font-size:5.5px;border-bottom:1px solid #000}.totals div{margin:0;display:flex;justify-content:space-between;gap:4px}.grand{font-size:6.5px;font-weight:800;border-top:1px solid #000;margin-top:1px;padding-top:1px}.footer{margin-top:4px;text-align:center;font-size:5.5px}@media print{body{width:auto;margin:0;padding:0 7mm 0 1mm}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">Disc</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div><div><span>Discount</span><span>-${taka(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${taka(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${taka(sale.total)}</span></div><div><span>Paid</span><span>${taka(paidValue ?? sale.paid_amount)}</span></div><div><span>Change</span><span>${taka(changeAmount)}</span></div><div><span>Due</span><span>${taka(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">Thank you for your purchase.</p></body></html>`,
+        `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>${t.page}*{box-sizing:border-box}body{width:auto;margin:0;${t.body};font-family:Arial,Helvetica,sans-serif;word-break:break-word;color:#000;text-rendering:geometricPrecision;-webkit-font-smoothing:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:${t.title};font-weight:800;margin:0;text-align:center}p{margin:0}.muted{color:#000}.center{text-align:center}.right{text-align:right}.line{border-top:1px solid #000;margin:2px 0}table{width:100%;border-collapse:collapse;table-layout:fixed}.q{width:28%}tr>:nth-child(2){padding-right:4px}.d{width:12%}.t{width:25%}.nm{width:35%;text-align:left;word-break:break-word}.r{text-align:right;white-space:nowrap;padding-left:1px;overflow:visible}.ex{font-size:${t.small};font-weight:800;padding-bottom:2px}th,td{padding:0;line-height:1.1;vertical-align:top}th{font-weight:800;text-align:left;font-size:${t.base};border-bottom:1px solid #000}.totals div{margin:0;display:flex;justify-content:space-between;gap:4px}.grand{font-size:${t.grand};font-weight:800;border-top:1px solid #000;margin-top:1px;padding-top:1px}.footer{margin-top:4px;text-align:center;font-size:${t.base}}@media print{body{width:auto;margin:0;${t.printBody}}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">Disc</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div><div><span>Discount</span><span>-${taka(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${taka(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${taka(sale.total)}</span></div><div><span>Paid</span><span>${taka(paidValue ?? sale.paid_amount)}</span></div><div><span>Change</span><span>${taka(changeAmount)}</span></div><div><span>Due</span><span>${taka(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">${escapeHtml(settings.footer_text ?? "")}</p></body></html>`,
     );
     printWindow.document.close();
     printWindow.focus();
@@ -139,6 +142,7 @@ function ProductCard({ product, onAdd }) {
 
 export default function POS() {
     const { user, can } = useAuth();
+    const posSettings = usePosSettings();
     const isManager = user?.role === "manager";
     const barcodeRef = useRef(null);
     const [shops, setShops] = useState([]);
@@ -387,6 +391,7 @@ export default function POS() {
                 user?.name ?? "",
                 paidValue,
                 changeAmount,
+                posSettings,
             );
         else if (shouldPrint)
             window.alert(

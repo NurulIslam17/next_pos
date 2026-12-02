@@ -14,9 +14,9 @@ class PurchaseService
 {
     public function __construct(protected PurchaseRepositoryInterface $purchases) {}
 
-    public function list(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null): LengthAwarePaginator
+    public function list(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null, ?int $shopId = null): LengthAwarePaginator
     {
-        return $this->purchases->paginatePurchases($perPage, $search, $dateFrom, $dateTo, $status);
+        return $this->purchases->paginatePurchases($perPage, $search, $dateFrom, $dateTo, $status, $shopId);
     }
 
     public function get(int $id): Purchase

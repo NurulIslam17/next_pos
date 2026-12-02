@@ -335,6 +335,23 @@ class PurchaseTest extends TestCase
             ->assertJsonMissing(['purchase_no' => 'PUR-NEW']);
     }
 
+    public function test_list_filters_purchases_by_shop(): void
+    {
+        $shopA = $this->shop('SHA');
+        $shopB = $this->shop('SHB');
+        $admin = $this->userWithRole('super_admin', null, ['purchases.view']);
+
+        Purchase::factory()->create(['purchase_no' => 'PUR-A', 'shop_id' => $shopA->id]);
+        Purchase::factory()->create(['purchase_no' => 'PUR-B', 'shop_id' => $shopB->id]);
+
+        $this->actingAs($admin)->getJson("/api/v1/purchases?shop_id={$shopB->id}")
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.purchase_no', 'PUR-B');
+
+        $this->actingAs($admin)->getJson('/api/v1/purchases?shop_id=999999')->assertUnprocessable();
+    }
+
     /** @return array<string, array{string, string}> */
     public static function purchaseStatuses(): array
     {

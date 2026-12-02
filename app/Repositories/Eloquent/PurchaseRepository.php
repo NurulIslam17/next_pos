@@ -13,7 +13,7 @@ class PurchaseRepository extends BaseRepository implements PurchaseRepositoryInt
         parent::__construct($model);
     }
 
-    public function paginatePurchases(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null): LengthAwarePaginator
+    public function paginatePurchases(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null, ?int $shopId = null): LengthAwarePaginator
     {
         return $this->model
             ->with(['supplier', 'shop', 'paymentType', 'creator', 'approver', 'items.product'])
@@ -24,6 +24,7 @@ class PurchaseRepository extends BaseRepository implements PurchaseRepositoryInt
             ->when($dateFrom, fn ($query) => $query->whereDate('purchases.purchase_date', '>=', $dateFrom))
             ->when($dateTo, fn ($query) => $query->whereDate('purchases.purchase_date', '<=', $dateTo))
             ->when($status, fn ($query) => $query->where('purchases.status', $status))
+            ->when($shopId, fn ($query) => $query->where('purchases.shop_id', $shopId))
             ->latest()
             ->paginate($perPage);
     }

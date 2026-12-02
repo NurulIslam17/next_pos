@@ -22,6 +22,7 @@ class PermissionSeeder extends Seeder
         'barcodes' => ['view'],
         'reports' => ['view'],
         'landing_page' => ['view', 'update'],
+        'pos_settings' => ['view', 'update'],
         'shops' => ['view', 'create', 'update', 'delete'],
         'suppliers' => ['view', 'create', 'update', 'delete'],
         'customers' => ['view', 'create', 'update', 'delete'],

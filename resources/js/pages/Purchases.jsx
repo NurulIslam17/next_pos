@@ -26,12 +26,15 @@ export default function Purchases() {
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
     const [status, setStatus] = useState('');
+    const [shopId, setShopId] = useState('');
+    const [shops, setShops] = useState([]);
     const [page, setPage] = useState(1);
     const { items, meta, isLoading, error, reload, setError } = useList('/purchases', {
         search: query || undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
         status: status || undefined,
+        shop_id: shopId || undefined,
         page,
         per_page: 10,
     });
@@ -41,12 +44,18 @@ export default function Purchases() {
         return () => clearTimeout(timer);
     }, [search]);
 
+    useEffect(() => {
+        if (isManager) return;
+        api('/shops').then((response) => setShops(response.data ?? [])).catch(() => {});
+    }, [isManager]);
+
     const clearFilters = () => {
         setSearch('');
         setQuery('');
         setDateFrom('');
         setDateTo('');
         setStatus('');
+        setShopId('');
         setPage(1);
     };
 
@@ -172,6 +181,21 @@ export default function Purchases() {
                         className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                     />
                 </label>
+                {!isManager && (
+                    <label className="w-48">
+                        <span className="mb-1 block text-xs font-medium text-slate-500">Shop</span>
+                        <select
+                            value={shopId}
+                            onChange={(e) => { setShopId(e.target.value); setPage(1); }}
+                            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        >
+                            <option value="">All shops</option>
+                            {shops.map((shop) => (
+                                <option key={shop.id} value={shop.id}>{shop.name}</option>
+                            ))}
+                        </select>
+                    </label>
+                )}
                 <label className="w-44">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Status</span>
                     <select
@@ -184,7 +208,7 @@ export default function Purchases() {
                         <option value="approved">Approved</option>
                     </select>
                 </label>
-                {search || query || dateFrom || dateTo || status ? (
+                {search || query || dateFrom || dateTo || status || shopId ? (
                     <button
                         type="button"
                         onClick={clearFilters}

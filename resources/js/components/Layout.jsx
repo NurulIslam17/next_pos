@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BsUpcScan } from 'react-icons/bs';
-import { FiActivity, FiChevronDown, FiChevronRight, FiCreditCard, FiFileText, FiGlobe, FiGrid, FiKey, FiList, FiLogOut, FiPackage, FiPieChart, FiRotateCcw, FiSettings, FiShield, FiShoppingBag, FiShoppingCart, FiTag, FiTruck, FiUser, FiUsers, FiAward, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
+import { FiActivity, FiChevronDown, FiChevronRight, FiCreditCard, FiFileText, FiGlobe, FiGrid, FiKey, FiList, FiLogOut, FiPackage, FiPieChart, FiPrinter, FiRotateCcw, FiSettings, FiShield, FiShoppingBag, FiShoppingCart, FiTag, FiTruck, FiUser, FiUsers, FiAward, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth';
 import logo from '../../assets/bdLogoTraa.png';
@@ -49,6 +49,7 @@ const navigation = [
         icon: FiSettings,
         children: [
             { to: '/configuration/landing-page', label: 'Landing Page', icon: FiGlobe, permission: 'landing_page.view' },
+            { to: '/configuration/pos-setting', label: 'POS Setting', icon: FiPrinter, permission: 'pos_settings.view' },
             { to: '/configuration/users', label: 'Users', icon: FiUsers, permission: 'users.view' },
             { to: '/configuration/shops', label: 'Shops', icon: FiShoppingBag, permission: 'shops.view' },
             { to: '/configuration/suppliers', label: 'Suppliers', icon: FiTruck, permission: 'suppliers.view' },
