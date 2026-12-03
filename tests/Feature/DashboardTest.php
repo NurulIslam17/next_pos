@@ -258,6 +258,36 @@ class DashboardTest extends TestCase
             ->assertJsonMissing(['sale_no' => 'SAL-SHB']);
     }
 
+    public function test_dashboard_sales_exclude_sales_made_on_behalf_of_another_shop(): void
+    {
+        $shopA = Shop::create(['name' => 'Shop A', 'code' => 'SHA']);
+        $shopB = Shop::create(['name' => 'Shop B', 'code' => 'SHB']);
+        $permission = Permission::findOrCreate('dashboard.view', 'web');
+        Role::findOrCreate('manager', 'web');
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        $managerA = User::factory()->create(['shop_id' => $shopA->id]);
+        $managerB = User::factory()->create(['shop_id' => $shopB->id]);
+        foreach ([$managerA, $managerB] as $manager) {
+            $manager->assignRole('manager');
+            $manager->givePermissionTo($permission);
+        }
+
+        Sale::factory()->create(['sale_no' => 'SAL-OWN-A', 'shop_id' => $shopA->id, 'status' => 'completed', 'total' => 100]);
+        // Shop B sold shop A's transferred product: it belongs to shop A and only passed through shop B.
+        Sale::factory()->create(['sale_no' => 'SAL-VIA-B', 'shop_id' => $shopA->id, 'seller_shop_id' => $shopB->id, 'status' => 'completed', 'total' => 400]);
+
+        $this->actingAs($managerA)->getJson('/api/v1/dashboard')
+            ->assertOk()
+            ->assertJsonPath('data.summary.total_sales', 2)
+            ->assertJsonPath('data.summary.total_sales_amount', 500);
+
+        $this->actingAs($managerB)->getJson('/api/v1/dashboard')
+            ->assertOk()
+            ->assertJsonPath('data.summary.total_sales', 0)
+            ->assertJsonPath('data.summary.total_sales_amount', 0);
+    }
+
     public function test_returns_top_customers_and_top_selling_products(): void
     {
         $user = User::factory()->create();

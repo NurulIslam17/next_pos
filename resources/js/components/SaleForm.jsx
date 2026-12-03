@@ -379,7 +379,12 @@ export default function SaleForm({ onSaved, onCancel = null }) {
         api("/products/all", { params: { shop_id: form.shop_id } })
             .then((response) => {
                 if (active) {
-                    setAvailableProducts(response.data);
+                    setAvailableProducts(
+                        response.data.map((product) => ({
+                            ...product,
+                            stock: product.sellable_stock ?? product.stock,
+                        })),
+                    );
                 }
             })
             .catch((error) => {

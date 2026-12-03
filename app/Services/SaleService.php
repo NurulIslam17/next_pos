@@ -3,9 +3,12 @@
 namespace App\Services;
 
 use App\Models\Product;
+use App\Models\ProductAllocation;
 use App\Models\Sale;
+use App\Models\Shop;
 use App\Repositories\Contracts\SaleRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,7 +23,7 @@ class SaleService
 
     public function get(int $id): Sale
     {
-        return $this->sales->findOrFail($id, ['*'], ['customer', 'shop', 'paymentType', 'creator', 'items.product']);
+        return $this->sales->findOrFail($id, ['*'], ['customer', 'shop', 'sellerShop', 'paymentType', 'creator', 'items.product']);
     }
 
     public function generateSaleNo(?string $shopCode = null): string
@@ -39,22 +42,27 @@ class SaleService
     {
         return DB::transaction(function () use ($data): Sale {
             $items = collect($data['items']);
-            $products = Product::query()
+            $saleShopId = ($data['shop_id'] ?? null) ? (int) $data['shop_id'] : null;
+            $products = Product::withoutGlobalScopes()
                 ->whereIn('id', $items->pluck('product_id')->all())
-                ->when($data['shop_id'] ?? null, fn ($query, int $shopId) => $query->where('created_by_shop_id', $shopId))
+                ->when($saleShopId, fn ($query, int $shopId) => $query->sellableByShop($shopId))
                 ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
+            $reserved = $this->reservedUnits($products);
+            $allocations = $saleShopId
+                ? ProductAllocation::query()->where('shop_id', $saleShopId)->whereIn('product_id', $products->keys())->lockForUpdate()->get()->keyBy('product_id')
+                : collect();
 
             if ($products->count() !== $items->pluck('product_id')->unique()->count()) {
                 throw ValidationException::withMessages(['items' => 'One or more products are not available for this shop.']);
             }
 
-            $preparedItems = $items->map(function (array $item) use ($products): array {
+            $preparedItems = $items->map(function (array $item) use ($products, $reserved, $allocations, $saleShopId): array {
                 $product = $products->get($item['product_id']);
                 $quantity = (int) $item['quantity'];
 
-                if ((int) $product->stock < $quantity) {
+                if ($this->sellableStock($product, $saleShopId, $reserved, $allocations) < $quantity) {
                     throw ValidationException::withMessages(['items' => "Insufficient stock for {$product->name}."]);
                 }
 
@@ -83,6 +91,23 @@ class SaleService
             $total = round($subtotal - $discount, 2);
             $paidAmount = round((float) ($data['paid_amount'] ?? 0), 2);
 
+            // Products transferred in are sold on behalf of their owner, so the sale counts for the owning shop
+            // and the shop that only helped sell them is kept as the seller.
+            $ownerShopIds = $products->pluck('created_by_shop_id')->unique();
+
+            if ($saleShopId !== null && $ownerShopIds->count() > 1) {
+                throw ValidationException::withMessages(['items' => 'A sale can include products from one shop only.']);
+            }
+
+            $ownerShopId = $ownerShopIds->first();
+            $sellerShopId = $saleShopId !== null && (int) $ownerShopId !== $saleShopId ? $saleShopId : null;
+
+            if ($sellerShopId !== null) {
+                $data['shop_id'] = (int) $ownerShopId;
+                $data['shop_code'] = Shop::query()->whereKey($ownerShopId)->value('code');
+                unset($data['sale_no']);
+            }
+
             if (empty($data['sale_no']) || $this->sales->numberExists($data['sale_no'])) {
                 $data['sale_no'] = $this->generateSaleNo($data['shop_code'] ?? null);
             }
@@ -91,6 +116,7 @@ class SaleService
 
             $sale = $this->sales->create([
                 ...$data,
+                'seller_shop_id' => $sellerShopId,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
                 'vat' => $vat,
@@ -109,7 +135,7 @@ class SaleService
 
                 $sale->items()->create($itemData);
 
-                $decremented = Product::query()
+                $decremented = Product::withoutGlobalScopes()
                     ->whereKey($item['product_id'])
                     ->where('stock', '>=', $item['quantity'])
                     ->decrement('stock', $item['quantity']);
@@ -117,9 +143,15 @@ class SaleService
                 if ($decremented === 0) {
                     throw ValidationException::withMessages(['items' => 'Stock changed while saving this sale. Please try again.']);
                 }
+
+                $product = $products->get($item['product_id']);
+
+                if ($saleShopId && (int) $product->created_by_shop_id !== $saleShopId) {
+                    $allocations->get($product->id)?->increment('sold_quantity', $item['quantity']);
+                }
             }
 
-            return $sale->load(['customer', 'shop', 'paymentType', 'creator', 'items.product']);
+            return $sale->load(['customer', 'shop', 'sellerShop', 'paymentType', 'creator', 'items.product']);
         });
     }
 
@@ -134,8 +166,20 @@ class SaleService
             }
 
             foreach ($sale->items as $item) {
-                if ($item->product_id) {
-                    Product::query()->whereKey($item->product_id)->increment('stock', $item->quantity);
+                if (! $item->product_id) {
+                    continue;
+                }
+
+                Product::withoutGlobalScopes()->whereKey($item->product_id)->increment('stock', $item->quantity);
+
+                if ($sale->seller_shop_id) {
+                    $allocation = ProductAllocation::query()
+                        ->where('shop_id', $sale->seller_shop_id)
+                        ->where('product_id', $item->product_id)
+                        ->lockForUpdate()
+                        ->first();
+
+                    $allocation?->decrement('sold_quantity', min($item->quantity, $allocation->sold_quantity));
                 }
             }
 
@@ -146,7 +190,43 @@ class SaleService
                 'refund_amount' => $sale->total,
             ]);
 
-            return $sale->load(['customer', 'shop', 'paymentType', 'creator', 'items.product']);
+            return $sale->load(['customer', 'shop', 'sellerShop', 'paymentType', 'creator', 'items.product']);
         });
+    }
+
+    /**
+     * Units of each product currently handed to other shops and not yet sold by them.
+     *
+     * @param  Collection<int, Product>  $products
+     * @return Collection<int, int>
+     */
+    private function reservedUnits(Collection $products): Collection
+    {
+        return ProductAllocation::query()
+            ->whereIn('product_id', $products->keys())
+            ->selectRaw('product_id, SUM(quantity - sold_quantity) as reserved')
+            ->groupBy('product_id')
+            ->pluck('reserved', 'product_id')
+            ->map(fn ($units): int => (int) $units);
+    }
+
+    /**
+     * How many units the selling shop may sell: its own stock less what it handed to other shops, or the units
+     * still allocated to it for a product transferred in.
+     *
+     * @param  Collection<int, int>  $reserved
+     * @param  Collection<int, ProductAllocation>  $allocations
+     */
+    private function sellableStock(Product $product, ?int $shopId, Collection $reserved, Collection $allocations): int
+    {
+        if ($shopId === null) {
+            return (int) $product->stock;
+        }
+
+        if ((int) $product->created_by_shop_id === $shopId) {
+            return max((int) $product->stock - (int) ($reserved[$product->id] ?? 0), 0);
+        }
+
+        return min((int) $product->stock, $allocations->get($product->id)?->remaining() ?? 0);
     }
 }

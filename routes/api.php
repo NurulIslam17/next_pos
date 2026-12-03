@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\V1\SaleController;
 use App\Http\Controllers\Api\V1\ShopController;
 use App\Http\Controllers\Api\V1\ShopMonitorController;
 use App\Http\Controllers\Api\V1\SupplierController;
+use App\Http\Controllers\Api\V1\TransferController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -97,6 +98,12 @@ Route::prefix('v1')->group(function () {
             Route::post('{sale}/return', 'returnSale')->middleware('permission:sales.return');
             Route::get('{sale}', 'show')->middleware('permission:sales.view');
             Route::post('/', 'store')->middleware('permission:sales.create');
+        });
+
+        Route::controller(TransferController::class)->prefix('transfers')->group(function () {
+            Route::get('/', 'index')->middleware('permission:transfers.view');
+            Route::get('{transfer}', 'show')->middleware('permission:transfers.view');
+            Route::post('/', 'store')->middleware('permission:transfers.create');
         });
 
         Route::controller(CategoryController::class)->prefix('categories')->group(function () {

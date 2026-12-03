@@ -266,6 +266,7 @@ class ReportService
     private function salesQuery(array $filters): Builder
     {
         $query = Sale::query()
+            ->ownedByCurrentShop()
             ->with(['customer:id,name', 'shop:id,name', 'paymentType:id,name']);
 
         $search = $this->searchTerm($filters);
@@ -291,6 +292,7 @@ class ReportService
     private function salesReturnsQuery(array $filters): Builder
     {
         $query = Sale::query()
+            ->ownedByCurrentShop()
             ->with(['customer:id,name', 'shop:id,name', 'paymentType:id,name'])
             ->where('sales.status', 'returned');
 

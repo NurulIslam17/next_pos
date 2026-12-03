@@ -39,8 +39,8 @@ class ProductController extends Controller
 
     public function all(Request $request): JsonResponse
     {
-        $shopId = $request->integer('shop_id') ?: null;
         $isAdmin = ! $request->user()->hasRole('manager');
+        $shopId = $isAdmin ? ($request->integer('shop_id') ?: null) : ($request->user()->shop_id ?? -1);
         $limit = $isAdmin && ! $shopId ? 100 : null;
 
         return $this->success(ProductResource::collection($this->products->all($shopId, $limit, (bool) $limit)));

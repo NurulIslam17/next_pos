@@ -50,9 +50,9 @@ class StoreSaleRequest extends FormRequest
 
             $shopId = $this->integer('shop_id') ?: null;
 
-            $availableIds = Product::query()
+            $availableIds = Product::withoutGlobalScopes()
                 ->whereIn('id', $productIds)
-                ->when($shopId, fn ($query) => $query->where('created_by_shop_id', $shopId))
+                ->when($shopId, fn ($query) => $query->sellableByShop($shopId))
                 ->pluck('id')
                 ->all();
 
