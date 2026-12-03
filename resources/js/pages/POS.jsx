@@ -13,6 +13,7 @@ import {
 import { BsUpcScan } from "react-icons/bs";
 import { api } from "../api";
 import { useAuth } from "../auth";
+import logo from "../../assets/bdLogoTraa.png";
 import { defaultPosSettings, receiptTypography, usePosSettings } from "../posSettings";
 import CreatableSelect, { optionCode } from "../components/CreatableSelect";
 import {
@@ -428,9 +429,9 @@ export default function POS() {
             <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
                 <div className="flex items-center gap-3">
                     <img
-                        src="/shopflow-mark.svg"
-                        alt="ShopFlow"
-                        className="h-9 w-9 rounded-xl"
+                        src={logo}
+                        alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম"
+                        className="h-9 w-9 object-contain"
                     />
                     <div>
                         <div className="text-lg font-bold leading-tight text-slate-900">
