@@ -13,7 +13,11 @@ class ManagerSaleShopScope implements Scope
         $user = auth()->user();
 
         if ($user instanceof User && $user->hasRole('manager')) {
-            $builder->where($model->qualifyColumn('shop_id'), $user->shop_id ?? -1);
+            $shopId = $user->shop_id ?? -1;
+
+            $builder->where(fn (Builder $query) => $query
+                ->where($model->qualifyColumn('shop_id'), $shopId)
+                ->orWhere($model->qualifyColumn('seller_shop_id'), $shopId));
         }
     }
 }

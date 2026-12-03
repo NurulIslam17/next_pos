@@ -18,6 +18,8 @@ class SaleResource extends JsonResource
             'customer_name' => $this->whenLoaded('customer', fn () => $this->customer?->name),
             'shop_id' => $this->shop_id,
             'shop_name' => $this->whenLoaded('shop', fn () => $this->shop?->name),
+            'seller_shop_id' => $this->seller_shop_id,
+            'seller_shop_name' => $this->whenLoaded('sellerShop', fn () => $this->sellerShop?->name),
             'payment_type_id' => $this->payment_type_id,
             'payment_type_name' => $this->whenLoaded('paymentType', fn () => $this->paymentType?->name),
             'reference_no' => $this->reference_no,

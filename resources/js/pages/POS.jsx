@@ -129,6 +129,11 @@ function ProductCard({ product, onAdd }) {
                         {out ? "Out" : `Stock ${product.stock}`}
                     </span>
                 </div>
+                {product.on_behalf_of && (
+                    <div className="mt-1 inline-flex max-w-full truncate rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700">
+                        From : {product.on_behalf_of}
+                    </div>
+                )}
                 {low && (
                     <div className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
                         <FiAlertTriangle className="h-3 w-3" />
@@ -218,7 +223,14 @@ export default function POS() {
         setProductError("");
         api("/products/all", { params: { shop_id: form.shop_id || undefined } })
             .then((r) => {
-                if (active) setProducts(r.data ?? []);
+                // Sellable stock excludes units reserved for other shops, and covers products transferred in.
+                if (active)
+                    setProducts(
+                        (r.data ?? []).map((p) => ({
+                            ...p,
+                            stock: p.sellable_stock ?? p.stock,
+                        })),
+                    );
             })
             .catch((e) => {
                 if (active) {
@@ -263,16 +275,18 @@ export default function POS() {
         if (!product || Number(product.stock) <= 0) return;
         if (!isManager && !form.shop_id && product.created_by_shop_id)
             setField("shop_id", String(product.created_by_shop_id));
+        // A sale belongs to the shop that owns the stock, so one sale cannot mix products from different owners.
         if (
-            !isManager &&
-            form.shop_id &&
-            String(product.created_by_shop_id ?? "") !== String(form.shop_id)
+            items.length > 0 &&
+            String(items[0].shop_id ?? "") !==
+                String(product.created_by_shop_id ?? "")
         ) {
             setProductError(
-                "Selected cart shop differs from this product shop. Clear cart or choose matching shop.",
+                "A sale can include products from one shop only. Finish this sale or clear the cart first.",
             );
             return;
         }
+        setProductError("");
         setItems((current) => {
             const existing = current.find((i) => i.product_id === product.id);
             if (existing)
@@ -295,6 +309,7 @@ export default function POS() {
                     product_name: product.name,
                     product_sku: product.sku,
                     shop_id: product.created_by_shop_id,
+                    on_behalf_of: product.on_behalf_of ?? null,
                     stock: Number(product.stock ?? 0),
                     stock_alert: Number(product.stock_alert ?? 0),
                     quantity: 1,
@@ -313,11 +328,8 @@ export default function POS() {
     const hasStockError = items.some(
         (i) => Number(i.quantity) > Number(i.stock) || Number(i.quantity) < 1,
     );
-    const selectedShopId = form.shop_id ? String(form.shop_id) : "";
     const cartShopMismatch =
-        !isManager &&
-        selectedShopId &&
-        items.some((i) => String(i.shop_id ?? "") !== selectedShopId);
+        new Set(items.map((i) => String(i.shop_id ?? ""))).size > 1;
     const cannotSave =
         isSaving ||
         items.length === 0 ||
@@ -422,7 +434,7 @@ export default function POS() {
                     />
                     <div>
                         <div className="text-lg font-bold leading-tight text-slate-900">
-                            ShopFlow POS
+                            প্রান্তিক
                         </div>
                         <div className="text-xs text-slate-500">
                             Point of Sale
@@ -910,8 +922,15 @@ export default function POS() {
                         )}
                         {cartShopMismatch && (
                             <div className="mb-3 shrink-0 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
-                                Cart contains items from another shop. Select
-                                matching shop or clear cart before selling.
+                                Cart contains products from different shops. A
+                                sale can include one shop&apos;s products only.
+                            </div>
+                        )}
+                        {!cartShopMismatch && items.find((i) => i.on_behalf_of) && (
+                            <div className="mb-3 shrink-0 rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-700">
+                                Transferred products: this sale will be recorded
+                                for {items.find((i) => i.on_behalf_of).on_behalf_of}, and
+                                its stock is reduced there.
                             </div>
                         )}
                         {isLoadingProducts ? (
@@ -919,7 +938,7 @@ export default function POS() {
                                 Loading products…
                             </div>
                         ) : (
-                            <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-3 overflow-auto pr-1 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+                            <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-auto pr-1 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
                                 {filteredProducts.map((product) => (
                                     <ProductCard
                                         key={product.id}

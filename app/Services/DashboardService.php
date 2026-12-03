@@ -70,7 +70,7 @@ class DashboardService
             ])
             ->all();
 
-        $sales = Sale::query();
+        $sales = Sale::query()->ownedByCurrentShop();
         if ($shopId !== null) {
             $sales->where('sales.shop_id', $shopId);
         }

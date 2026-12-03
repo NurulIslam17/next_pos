@@ -27,6 +27,7 @@ import DailyRegistrarReport from './pages/reports/DailyRegistrarReport';
 import PurchasesReport from './pages/reports/PurchasesReport';
 import RegistrarReport from './pages/reports/RegistrarReport';
 import Sales from './pages/Sales';
+import Transfers from './pages/Transfers';
 import SalesReport from './pages/reports/SalesReport';
 import SalesReturnReport from './pages/reports/SalesReturnReport';
 import StocksReport from './pages/reports/StocksReport';
@@ -39,6 +40,7 @@ const pages = [
     { path: '/purchases', permission: 'purchases.view', element: <Purchases /> },
     { path: '/sales', permission: 'sales.view', element: <Sales /> },
     { path: '/sales/returns', permission: 'sales.view', element: <Sales returnedOnly /> },
+    { path: '/transfers', permission: 'transfers.view', element: <Transfers /> },
     { path: '/categories', permission: 'categories.view', element: <Categories /> },
     { path: '/brands', permission: 'brands.view', element: <Brands /> },
     { path: '/barcodes', permission: 'barcodes.view', element: <Barcodes /> },

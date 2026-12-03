@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,6 +32,26 @@ class Product extends Model
     public function createdByShop(): BelongsTo
     {
         return $this->belongsTo(Shop::class, 'created_by_shop_id');
+    }
+
+    public function allocations(): HasMany
+    {
+        return $this->hasMany(ProductAllocation::class);
+    }
+
+    /**
+     * Products a shop can sell: its own, plus those another shop has transferred to it with units left.
+     *
+     * @param  Builder<Product>  $query
+     */
+    public function scopeSellableByShop(Builder $query, int $shopId): void
+    {
+        $query->where(fn (Builder $query) => $query
+            ->where('products.created_by_shop_id', $shopId)
+            ->orWhereIn('products.id', ProductAllocation::query()
+                ->where('shop_id', $shopId)
+                ->whereColumn('quantity', '>', 'sold_quantity')
+                ->select('product_id')));
     }
 
     public function category(): BelongsTo

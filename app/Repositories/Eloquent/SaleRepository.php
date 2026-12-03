@@ -16,7 +16,7 @@ class SaleRepository extends BaseRepository implements SaleRepositoryInterface
     public function paginateSales(int $perPage, ?string $search = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $status = null): LengthAwarePaginator
     {
         return $this->model
-            ->with(['customer', 'shop', 'paymentType', 'creator', 'items.product'])
+            ->with(['customer', 'shop', 'sellerShop', 'paymentType', 'creator', 'items.product'])
             ->when($search, fn ($query) => $query->where(fn ($query) => $query
                 ->whereLike('sales.sale_no', "%{$search}%")
                 ->orWhereLike('sales.reference_no', "%{$search}%")

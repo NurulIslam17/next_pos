@@ -324,7 +324,10 @@ export default function Sales({ returnedOnly = false }) {
                         </td>
                         <td className="whitespace-nowrap px-4 py-3">{sale.sale_date}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{sale.customer_name ?? 'Walk-in Customer'}</td>
-                        <td className="px-4 py-3 whitespace-nowrap">{sale.shop_name ?? '-'}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">
+                            {sale.shop_name ?? '-'}
+                            {sale.seller_shop_name && <div className="text-xs text-slate-500">sold via {sale.seller_shop_name}</div>}
+                        </td>
                         <td className="px-4 py-3">{sale.items?.length ?? 0}</td>
                         <td className="whitespace-nowrap px-4 py-3">{money(sale.total)}</td>
                         <td className="px-4 py-3">
@@ -379,7 +382,7 @@ export default function Sales({ returnedOnly = false }) {
                     <div className="mb-4 grid gap-3 text-sm sm:grid-cols-3">
                         <div><span className="text-slate-500">Date</span><div className="font-medium">{details.sale_date}</div></div>
                         <div><span className="text-slate-500">Customer</span><div className="font-medium">{details.customer_name ?? 'Walk-in Customer'}</div></div>
-                        <div><span className="text-slate-500">Shop</span><div className="font-medium">{details.shop_name ?? '-'}</div></div>
+                        <div><span className="text-slate-500">Shop</span><div className="font-medium">{details.shop_name ?? '-'}{details.seller_shop_name ? ` (sold via ${details.seller_shop_name})` : ''}</div></div>
                         <div><span className="text-slate-500">Sold By</span><div className="font-medium">{details.created_by_name ?? '-'}</div></div>
                         <div><span className="text-slate-500">Payment</span><div className="font-medium">{details.payment_type_name ?? '-'}</div></div>
                         <div><span className="text-slate-500">Reference</span><div className="font-medium">{details.reference_no ?? '-'}</div></div>
