@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FiChevronLeft, FiChevronRight, FiEdit2, FiEye, FiPlus, FiTrash2 } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiEdit2, FiEye, FiPlus, FiSearch, FiTrash2, FiX } from 'react-icons/fi';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -80,8 +80,11 @@ function ProductDetails({ product }) {
     );
 }
 
+const filterInput = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
+
 export default function Products() {
-    const { can, isSuperAdmin } = useAuth();
+    const { can, isSuperAdmin, user } = useAuth();
+    const isManager = user?.role === 'manager';
     const canCreate = can('products.create') && !isSuperAdmin;
     const canEdit = can('products.update');
     const canDelete = can('products.delete');
@@ -97,6 +100,7 @@ export default function Products() {
     const [perPage, setPerPage] = useState('10');
     const [fromDate, setFromDate] = useState('');
     const [toDate, setToDate] = useState('');
+    const [shopId, setShopId] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [searchParams, setSearchParams] = useSearchParams();
@@ -109,7 +113,7 @@ export default function Products() {
         setIsLoading(true);
         setError('');
         try {
-            const response = await api('/products', { params: { search: query, category_id: categoryId, from_date: fromDate, to_date: toDate, page, per_page: perPage } });
+            const response = await api('/products', { params: { search: query, category_id: categoryId, shop_id: shopId, from_date: fromDate, to_date: toDate, page, per_page: perPage } });
             setProducts(response.data);
             setMeta(response.meta);
         } catch (e) {
@@ -117,7 +121,7 @@ export default function Products() {
         } finally {
             setIsLoading(false);
         }
-    }, [query, categoryId, fromDate, toDate, perPage, page]);
+    }, [query, categoryId, shopId, fromDate, toDate, perPage, page]);
 
     useEffect(() => {
         load();
@@ -166,6 +170,18 @@ export default function Products() {
         setters[type]?.((current) => [...current, option]);
     };
 
+    const hasFilters = Boolean(search || categoryId || shopId || fromDate || toDate);
+
+    const clearFilters = () => {
+        setPage(1);
+        setSearch('');
+        setQuery('');
+        setShopId('');
+        setFromDate('');
+        setToDate('');
+        setSearchParams({});
+    };
+
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -173,78 +189,108 @@ export default function Products() {
                     <h1 className="text-xl font-semibold">Products</h1>
                     {meta && <p className="text-sm text-slate-500">{meta.total.toLocaleString()} items</p>}
                 </div>
-                <div className="flex flex-wrap gap-2">
-                    <select
-                        value={categoryId}
-                        onChange={(e) => {
-                            setPage(1);
-                            setSearchParams(e.target.value ? { category_id: e.target.value } : {});
-                        }}
-                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    >
-                        <option value="">All categories</option>
-                        {categories.map((category) => (
-                            <option key={category.id} value={category.id}>{category.name}</option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label="Rows per page"
-                        value={perPage}
-                        onChange={(e) => {
-                            setPage(1);
-                            setPerPage(e.target.value);
-                        }}
-                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    >
-                        {['10', '20', '50', '100', '250', '500', 'all'].map((size) => (
-                            <option key={size} value={size}>{size === 'all' ? 'All' : `${size} per page`}</option>
-                        ))}
-                    </select>
-                    <input
-                        type="date"
-                        aria-label="From date"
-                        value={fromDate}
-                        max={toDate || undefined}
-                        onChange={(e) => {
-                            setPage(1);
-                            setFromDate(e.target.value);
-                        }}
-                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    />
-                    <input
-                        type="date"
-                        aria-label="To date"
-                        value={toDate}
-                        min={fromDate || undefined}
-                        onChange={(e) => {
-                            setPage(1);
-                            setToDate(e.target.value);
-                        }}
-                        className="rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    />
-                    {(fromDate || toDate) && (
-                        <button
-                            type="button"
-                            onClick={() => {
+                {canCreate && (
+                    <button onClick={() => setEditing({})} className={primaryButton}>
+                        <FiPlus className="h-4 w-4" /> Add product
+                    </button>
+                )}
+            </div>
+
+            <div className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+                    <label className="sm:col-span-2">
+                        <span className="mb-1 block text-xs font-medium text-slate-500">Search</span>
+                        <div className="relative">
+                            <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <input
+                                type="search"
+                                placeholder="Name or code…"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                className={`${filterInput} pl-9`}
+                            />
+                        </div>
+                    </label>
+                    <label>
+                        <span className="mb-1 block text-xs font-medium text-slate-500">Category</span>
+                        <select
+                            value={categoryId}
+                            onChange={(e) => {
                                 setPage(1);
-                                setFromDate('');
-                                setToDate('');
+                                setSearchParams(e.target.value ? { category_id: e.target.value } : {});
                             }}
-                            className={secondaryButton}
+                            className={filterInput}
                         >
-                            Clear dates
-                        </button>
+                            <option value="">All categories</option>
+                            {categories.map((category) => (
+                                <option key={category.id} value={category.id}>{category.name}</option>
+                            ))}
+                        </select>
+                    </label>
+                    {!isManager && (
+                        <label>
+                            <span className="mb-1 block text-xs font-medium text-slate-500">Shop</span>
+                            <select
+                                value={shopId}
+                                onChange={(e) => {
+                                    setPage(1);
+                                    setShopId(e.target.value);
+                                }}
+                                className={filterInput}
+                            >
+                                <option value="">All shops</option>
+                                {shops.map((shop) => (
+                                    <option key={shop.id} value={shop.id}>{shop.name}</option>
+                                ))}
+                            </select>
+                        </label>
                     )}
-                    <input
-                        type="search"
-                        placeholder="Search name or code…"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-64 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    />
-                    {canCreate && (
-                        <button onClick={() => setEditing({})} className={primaryButton}>
-                            <FiPlus className="h-4 w-4" /> Add product
+                    <label>
+                        <span className="mb-1 block text-xs font-medium text-slate-500">Created from</span>
+                        <input
+                            type="date"
+                            value={fromDate}
+                            max={toDate || undefined}
+                            onChange={(e) => {
+                                setPage(1);
+                                setFromDate(e.target.value);
+                            }}
+                            className={filterInput}
+                        />
+                    </label>
+                    <label>
+                        <span className="mb-1 block text-xs font-medium text-slate-500">Created to</span>
+                        <input
+                            type="date"
+                            value={toDate}
+                            min={fromDate || undefined}
+                            onChange={(e) => {
+                                setPage(1);
+                                setToDate(e.target.value);
+                            }}
+                            className={filterInput}
+                        />
+                    </label>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                    <label className="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        Rows per page
+                        <select
+                            value={perPage}
+                            onChange={(e) => {
+                                setPage(1);
+                                setPerPage(e.target.value);
+                            }}
+                            className="rounded-md border border-slate-300 px-2 py-1.5 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        >
+                            {['10', '20', '50', '100', '250', '500', 'all'].map((size) => (
+                                <option key={size} value={size}>{size === 'all' ? 'All' : size}</option>
+                            ))}
+                        </select>
+                    </label>
+                    {hasFilters && (
+                        <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
+                            <FiX className="h-4 w-4" /> Clear filters
                         </button>
                     )}
                 </div>
