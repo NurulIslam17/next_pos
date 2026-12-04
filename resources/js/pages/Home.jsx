@@ -3,9 +3,10 @@ import { FiArrowRight, FiCheckCircle, FiHome, FiLayers, FiMail, FiMapPin, FiPack
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
+import logo from '../../assets/bdLogoTraa.png';
 
 const fallbackContent = {
-    brand_name: 'ShopFlow',
+    brand_name: 'Prantik',
     eyebrow: 'One workspace for every branch',
     hero_title: 'Run every shop from one place.',
     hero_description: 'Track sales, purchases, products and stock across all your branches from one fast, simple workspace.',
@@ -33,7 +34,7 @@ const featureIcons = [FiZap, FiPackage, FiShoppingCart, FiTrendingUp, FiCheckCir
 function BrandMark({ name, inverse = false }) {
     return (
         <div className="flex items-center gap-3">
-            <img src="/shopflow-mark.svg" alt="" className="h-10 w-10 rounded-xl" />
+            <img src={logo} alt="" className="h-10 w-10 object-contain" />
             <span className={`text-lg font-semibold tracking-tight ${inverse ? 'text-white' : 'text-slate-900'}`}>{name}</span>
         </div>
     );
@@ -156,7 +157,7 @@ export default function Home() {
                                     {content.eyebrow}
                                 </span>
                             )}
-                            <h1 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                            <h1 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-4xl">
                                 {content.hero_title}
                             </h1>
                             <p className="mt-6 max-w-xl text-base leading-7 text-emerald-100 sm:text-lg">

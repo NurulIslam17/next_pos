@@ -340,6 +340,35 @@ export default function POS() {
         !form.payment_type_id ||
         cartShopMismatch;
 
+    // Scanners type the whole code in a burst, so add the product once typing pauses on an exact match.
+    // A code that is only the start of a longer SKU waits for Enter so manual typing is not cut short.
+    const addProductRef = useRef(addProduct);
+    addProductRef.current = addProduct;
+    useEffect(() => {
+        const code = barcode.trim().toLowerCase();
+        if (!code || isLoadingProducts) return undefined;
+
+        const timer = setTimeout(() => {
+            const codes = (p) =>
+                [p.sku, p.barcode].map((v) => String(v ?? "").toLowerCase());
+            const exact = products.filter((p) => codes(p).includes(code));
+            const isPrefixOfAnother = products.some((p) =>
+                codes(p).some((v) => v !== code && v.startsWith(code)),
+            );
+            if (exact.length !== 1 || isPrefixOfAnother) return;
+
+            if (Number(exact[0].stock) <= 0) {
+                setProductError(`${exact[0].name} is out of stock.`);
+            } else {
+                addProductRef.current(exact[0]);
+                setProductError("");
+            }
+            setBarcode("");
+        }, 150);
+
+        return () => clearTimeout(timer);
+    }, [barcode, products, isLoadingProducts]);
+
     const addByBarcode = (e) => {
         e.preventDefault();
         const code = barcode.trim().toLowerCase();
