@@ -3,7 +3,7 @@ import { FiArrowLeft, FiArrowRight, FiChevronLeft, FiChevronRight, FiEye, FiPlus
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
-import { Badge, ErrorBanner, Field, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
+import { Badge, DateInput, ErrorBanner, Field, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
 
 const money = (value) => Number(value ?? 0).toFixed(2);
 const filterInput = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
@@ -174,7 +174,7 @@ function TransferForm({ onSaved, onCancel }) {
                     </select>
                 </Field>
                 <Field label="Date">
-                    <input type="date" value={transferDate} onChange={(e) => setTransferDate(e.target.value)} className={inputClass} />
+                    <DateInput value={transferDate} onChange={(e) => setTransferDate(e.target.value)} className={inputClass} />
                 </Field>
                 <Field label="Note (optional)">
                     <input value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} placeholder="Reason or reference" />
@@ -385,11 +385,11 @@ export default function Transfers() {
                 )}
                 <label className="w-44">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Date from</span>
-                    <input type="date" value={dateFrom} max={dateTo || undefined} onChange={(e) => { setDateFrom(e.target.value); setPage(1); }} className={filterInput} />
+                    <DateInput value={dateFrom} max={dateTo || undefined} onChange={(e) => { setDateFrom(e.target.value); setPage(1); }} className={filterInput} />
                 </label>
                 <label className="w-44">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Date to</span>
-                    <input type="date" value={dateTo} min={dateFrom || undefined} onChange={(e) => { setDateTo(e.target.value); setPage(1); }} className={filterInput} />
+                    <DateInput value={dateTo} min={dateFrom || undefined} onChange={(e) => { setDateTo(e.target.value); setPage(1); }} className={filterInput} />
                 </label>
                 {hasFilters && (
                     <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">

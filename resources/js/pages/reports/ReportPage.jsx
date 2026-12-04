@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FiChevronLeft, FiChevronRight, FiDownload, FiRefreshCw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../../api';
 import { useAuth } from '../../auth';
-import { ErrorBanner, inputClass, PageHeader, secondaryButton, Table, useList } from '../../components/ui';
+import { DateInput, ErrorBanner, inputClass, PageHeader, secondaryButton, Table, useList } from '../../components/ui';
 
 export const money = (value) => Number(value ?? 0).toFixed(2);
 export const number = (value) => Number(value ?? 0).toLocaleString();
@@ -173,6 +173,8 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
                                     <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                     <input type="search" placeholder={filter.placeholder} {...common} />
                                 </div>
+                            ) : filter.type === 'date' ? (
+                                <DateInput {...common} />
                             ) : (
                                 <input type={filter.type} {...common} />
                             )}

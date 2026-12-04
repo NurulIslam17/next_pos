@@ -3,7 +3,7 @@ import { FiEdit2, FiPlus, FiTrash2 } from 'react-icons/fi';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
-import { Badge, ErrorBanner, Field, inputClass, PageHeader, Table, primaryButton, rowDeleteButton, rowEditButton, secondaryButton, useList, useSubmit } from '../components/ui';
+import { Badge, DateInput, ErrorBanner, Field, inputClass, PageHeader, Table, primaryButton, rowDeleteButton, rowEditButton, secondaryButton, useList, useSubmit } from '../components/ui';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const money = (value) => Number(value ?? 0).toFixed(2);
@@ -28,7 +28,7 @@ function ExpenseForm({ expense = null, shops = [], isManager = false, onSaved, o
         <form onSubmit={(e) => { e.preventDefault(); save(); }} className="space-y-4">
             <ErrorBanner message={error} />
             <div className="grid grid-cols-2 gap-4">
-                <Field label="Date" error={first('expense_date')}><input type="date" value={form.expense_date} onChange={set('expense_date')} className={inputClass} required /></Field>
+                <Field label="Date" error={first('expense_date')}><DateInput value={form.expense_date} onChange={set('expense_date')} className={inputClass} required /></Field>
                 <Field label="Shop" error={first('shop_id')}>
                     <select value={form.shop_id} onChange={set('shop_id')} className={inputClass} disabled={isManager}>
                         <option value="">Select shop</option>

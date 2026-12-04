@@ -69,7 +69,6 @@ export default function PaymentTypes() {
         { label: 'Description' },
         { label: 'Created By' },
         { label: 'Status' },
-        { label: 'Created At' },
         ...(showActions ? [{ label: 'Actions' }] : []),
     ];
 
@@ -88,7 +87,6 @@ export default function PaymentTypes() {
                         <td className="px-4 py-3 text-center text-slate-600">{paymentType.description ?? '—'}</td>
                         <td className="px-4 py-3 text-center text-slate-600">{paymentType.created_by_name ?? '—'}</td>
                         <td className="px-4 py-3 text-center"><Badge tone={paymentType.status ? 'green' : 'slate'}>{paymentType.status ? 'Active' : 'Inactive'}</Badge></td>
-                        <td className="px-4 py-3 text-center text-slate-600">{paymentType.created_at}</td>
                         {showActions && (
                             <RowActions
                                 onEdit={can('payment_types.update') ? () => setEditing(paymentType) : null}
