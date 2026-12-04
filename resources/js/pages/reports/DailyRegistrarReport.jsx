@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FiDownload, FiRefreshCw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../../api';
 import { useAuth } from '../../auth';
-import { Badge, ErrorBanner, inputClass, PageHeader, secondaryButton, Table } from '../../components/ui';
+import { Badge, DateInput, ErrorBanner, inputClass, PageHeader, secondaryButton, Table } from '../../components/ui';
 import { money, number } from './ReportPage';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -104,7 +104,7 @@ export default function DailyRegistrarReport() {
             <div className="flex flex-wrap items-end gap-3 rounded-xl bg-white p-4 ring-1 ring-slate-200">
                 <label className="w-44">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Date</span>
-                    <input type="date" value={filters.date} onChange={(e) => update('date', e.target.value)} className={inputClass} />
+                    <DateInput value={filters.date} onChange={(e) => update('date', e.target.value)} className={inputClass} />
                 </label>
                 <label className="w-52 min-w-[400px]">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Shop</span>

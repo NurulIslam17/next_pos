@@ -10,6 +10,7 @@ import {
 import { api } from "../api";
 import { useAuth } from "../auth";
 import {
+    DateInput,
     ErrorBanner,
     Field,
     inputClass,
@@ -554,13 +555,11 @@ export default function SaleForm({ onSaved, onCancel = null }) {
                         />
                     </Field>
                     <Field label="Sale Date" error={first("sale_date")}>
-                        <input
-                            type="date"
+                        <DateInput
                             value={form.sale_date}
                             onChange={(event) =>
                                 setField("sale_date", event.target.value)
                             }
-                            className={inputClass}
                         />
                     </Field>
                     <Field label="Customer">

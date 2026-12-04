@@ -1,9 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FiEdit2, FiSave, FiTrash2, FiX } from 'react-icons/fi';
+import { FiCalendar, FiEdit2, FiSave, FiTrash2, FiX } from 'react-icons/fi';
 import { api, ApiError } from '../api';
 
 export const inputClass =
     'mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
+
+/**
+ * Date field that always displays dd/mm/yyyy regardless of browser locale.
+ * The value stays in yyyy-mm-dd; a transparent native date input overlays the
+ * field so clicking still opens the browser's calendar picker.
+ */
+export function DateInput({ value, onChange, className = inputClass, ...rest }) {
+    const [year, month, day] = (value || '').split('-');
+    const display = year && month && day ? `${day}/${month}/${year}` : 'dd/mm/yyyy';
+
+    return (
+        <div className={`${className} relative flex items-center justify-between ${value ? '' : 'text-slate-400'}`}>
+            <span>{display}</span>
+            <FiCalendar className="text-slate-400" />
+            <input
+                type="date"
+                value={value}
+                onChange={onChange}
+                onClick={(event) => event.currentTarget.showPicker?.()}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                {...rest}
+            />
+        </div>
+    );
+}
 
 // Every button shares one base so heights, borders and radius line up everywhere.
 const buttonBase =

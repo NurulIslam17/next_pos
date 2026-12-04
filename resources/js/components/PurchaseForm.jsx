@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useAuth } from "../auth";
 import CreatableSelect, { optionCode } from "./CreatableSelect";
 import {
+    DateInput,
     ErrorBanner,
     Field,
     inputClass,
@@ -356,8 +357,7 @@ export default function PurchaseForm({ purchase = null, onSaved, onCancel }) {
                         label={<RequiredLabel>Purchase Date</RequiredLabel>}
                         error={fieldError("purchase_date")}
                     >
-                        <input
-                            type="date"
+                        <DateInput
                             required
                             value={form.purchase_date}
                             onChange={(event) =>

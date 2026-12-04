@@ -17,6 +17,7 @@ class PaymentTypeSeeder extends Seeder
             ['name' => 'Card', 'code' => 'CARD', 'description' => 'Debit or credit card payment.'],
             ['name' => 'Bank Transfer', 'code' => 'BANK', 'description' => 'Direct bank transfer.'],
             ['name' => 'Mobile Banking', 'code' => 'MOBILE', 'description' => 'Mobile banking or wallet payment.'],
+            ['name' => 'Check', 'code' => 'CHECK', 'description' => 'Payment by check.'],
         ] as $paymentType) {
             PaymentType::firstOrCreate(
                 ['code' => $paymentType['code']],
