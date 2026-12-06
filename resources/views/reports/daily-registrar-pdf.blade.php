@@ -85,6 +85,25 @@
     </div>
 
     <div class="section">
+        <div class="section-title">Sales Returns</div>
+        @if(count($returns))
+        <table class="items">
+            <thead><tr><th>#</th><th>Returned On</th><th>Invoice No</th><th>Customer</th><th>Shop</th><th class="right">Items</th><th class="right">Total</th><th>Reason</th></tr></thead>
+            <tbody>
+            @foreach($returns as $i => $row)
+                <tr>
+                    <td>{{ $i + 1 }}</td><td>{{ $row['date'] }}</td><td>{{ $row['reference_no'] }}</td><td>{{ $row['party_name'] }}</td><td>{{ $row['shop_name'] }}</td><td class="right">{{ $row['item_count'] }}</td><td class="right">{{ $row['total'] }}</td><td>{{ $row['return_reason'] }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="6">Total Sales Returns</td><td class="right">{{ $summary['return_total'] }}</td><td></td></tr></tfoot>
+        </table>
+        @else
+            <div class="empty">No sales returns for selected date.</div>
+        @endif
+    </div>
+
+    <div class="section">
         <div class="section-title">Sales</div>
         @if(count($sales))
         <table class="items">
@@ -106,8 +125,9 @@
     <table class="summary">
         <tr><td>Total Purchases</td><td class="right">{{ $summary['purchase_total'] }}</td></tr>
         <tr><td>Total Expenses</td><td class="right">{{ $summary['expense_total'] }}</td></tr>
+        <tr><td>Total Sales Returns</td><td class="right">{{ $summary['return_total'] }}</td></tr>
         <tr><td>Total Sales</td><td class="right">{{ $summary['sales_total'] }}</td></tr>
-        <tr class="total"><td>Net (Sales - Purchases - Expenses)</td><td class="right">{{ $summary['net_amount'] }}</td></tr>
+        <tr class="total"><td>Net (Sales - Purchases - Expenses - Returns)</td><td class="right">{{ $summary['net_amount'] }}</td></tr>
     </table>
 </body>
 </html>

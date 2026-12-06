@@ -15,6 +15,7 @@ class UpdatePosSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'shop_id' => ['nullable', 'integer', 'exists:shops,id'],
             'invoice_width_mm' => ['required', 'numeric', 'between:30,120'],
             'font_size' => ['required', 'numeric', 'between:3,20'],
             'line_height' => ['required', 'numeric', 'between:0.8,3'],

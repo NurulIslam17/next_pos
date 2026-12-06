@@ -8,6 +8,7 @@ class PosSetting extends Model
 {
     /** @var list<string> */
     protected $fillable = [
+        'shop_id',
         'invoice_width_mm',
         'font_size',
         'line_height',
@@ -33,10 +34,29 @@ class PosSetting extends Model
     }
 
     /**
-     * The shop-wide settings row, created from the column defaults on first use.
+     * The settings for one shop, falling back to the default row (shop_id null)
+     * for a shop that has not saved its own layout yet.
      */
-    public static function current(): self
+    public static function forShop(?int $shopId): self
     {
-        return static::query()->firstOrCreate([])->refresh();
+        if ($shopId !== null) {
+            $own = static::query()->where('shop_id', $shopId)->first();
+
+            if ($own !== null) {
+                return $own;
+            }
+        }
+
+        return static::query()->firstOrCreate(['shop_id' => null])->refresh();
+    }
+
+    /**
+     * Saves a shop's own layout, creating its row on first save (null edits the default row).
+     *
+     * @param  array<string, mixed>  $values
+     */
+    public static function saveForShop(?int $shopId, array $values): self
+    {
+        return static::query()->updateOrCreate(['shop_id' => $shopId], $values)->refresh();
     }
 }

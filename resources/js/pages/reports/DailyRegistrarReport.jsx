@@ -90,13 +90,14 @@ export default function DailyRegistrarReport() {
     const summaryCards = summary ? [
         { label: 'Approved Purchases', value: money(summary.purchase_total), isPositive: false },
         { label: 'Expenses', value: money(summary.expense_total), isPositive: false },
+        { label: 'Sales Returns', value: money(summary.return_total), isPositive: false },
         { label: 'Sales', value: money(summary.sales_total), isPositive: true },
         { label: 'Net', value: money(summary.net_amount), isPositive: Number(summary.net_amount) > 0 },
     ] : [];
 
     return (
         <div className="space-y-4">
-            <PageHeader title="Daily Report" subtitle={report ? `Daily Purchase, Expenses, and Sales · ${report.date}` : 'Daily Purchase, Expenses, and Sales'}>
+            <PageHeader title="Daily Report" subtitle={report ? `Daily Purchase, Expenses, Returns, and Sales · ${report.date}` : 'Daily Purchase, Expenses, and Sales'}>
                 <button type="button" onClick={load} disabled={isLoading} className={secondaryButton}><FiRefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} /> Refresh</button>
                 <button type="button" onClick={downloadPdf} disabled={isDownloading} className={secondaryButton}><FiDownload className="h-4 w-4" /> {isDownloading ? 'Preparing…' : 'Download PDF'}</button>
             </PageHeader>
@@ -128,7 +129,7 @@ export default function DailyRegistrarReport() {
             <ErrorBanner message={error} />
 
             {summaryCards.length > 0 && (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                     {summaryCards.map(({ label, value, isPositive }) => (
                         <div key={label} className={`rounded-xl p-4 ring-1 ${isPositive ? 'bg-emerald-50 ring-emerald-200' : 'bg-red-50 ring-red-200'}`}>
                             <div className={`text-xs ${isPositive ? 'text-emerald-600' : 'text-red-600'}`}>{label}</div>
@@ -162,6 +163,20 @@ export default function DailyRegistrarReport() {
                         <td className="px-4 py-3 whitespace-nowrap">{row.shop_name}</td>
                         <td className="px-4 py-3 text-left">{row.note || '-'}</td>
                         <td className="whitespace-nowrap px-4 py-3 font-medium">{money(row.amount)}</td>
+                    </tr>
+                ))}
+            </ReportSection>
+
+            <ReportSection title="Sales Returns" count={summary?.return_count} total={summary?.return_total} columns={[{label:'Returned On'},{label:'Invoice No'},{label:'Customer'},{label:'Shop'},{label:'Items'},{label:'Total'},{label:'Reason'}]} isLoading={isLoading} isEmpty={!report?.returns?.length} emptyText="No sales returns for selected date.">
+                {(report?.returns ?? []).map((row) => (
+                    <tr key={row.id} className="text-center">
+                        <td className="whitespace-nowrap px-4 py-3">{row.date}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-medium">{row.reference_no}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{row.party_name}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{row.shop_name}</td>
+                        <td className="px-4 py-3">{number(row.item_count)}</td>
+                        <td className="whitespace-nowrap px-4 py-3">{money(row.total)}</td>
+                        <td className="px-4 py-3 text-left">{row.return_reason || '-'}</td>
                     </tr>
                 ))}
             </ReportSection>

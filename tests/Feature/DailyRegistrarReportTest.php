@@ -89,6 +89,40 @@ class DailyRegistrarReportTest extends TestCase
             ->assertJsonMissing(['reference_no' => 'SAL-OLD']);
     }
 
+    public function test_daily_registrar_lists_returns_separately_on_the_day_they_were_returned(): void
+    {
+        $user = $this->userWithPermission();
+        $shop = Shop::create(['name' => 'Shop A', 'code' => 'SHA']);
+
+        Sale::factory()->create([
+            'sale_no' => 'SAL-RET',
+            'sale_date' => '2026-11-23',
+            'shop_id' => $shop->id,
+            'total' => 80,
+            'status' => 'returned',
+            'return_reason' => 'Damaged',
+            'returned_at' => '2026-11-24 10:00:00',
+        ]);
+
+        Sale::factory()->create([
+            'sale_no' => 'SAL-001',
+            'sale_date' => '2026-11-24',
+            'shop_id' => $shop->id,
+            'total' => 200,
+            'status' => 'completed',
+        ]);
+
+        $this->actingAs($user)->getJson('/api/v1/reports/daily-registrar?date=2026-11-24')
+            ->assertOk()
+            ->assertJsonCount(1, 'data.returns')
+            ->assertJsonPath('data.returns.0.reference_no', 'SAL-RET')
+            ->assertJsonPath('data.returns.0.return_reason', 'Damaged')
+            ->assertJsonPath('data.summary.return_count', 1)
+            ->assertJsonPath('data.summary.return_total', 80)
+            ->assertJsonPath('data.summary.sales_total', 200)
+            ->assertJsonPath('data.summary.net_amount', 120);
+    }
+
     public function test_daily_registrar_pdf_export_returns_pdf(): void
     {
         $user = $this->userWithPermission();

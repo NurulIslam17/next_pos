@@ -25,6 +25,7 @@ class DailyRegistrarPdfService
             'shopLabel' => $shopLabel,
             'purchases' => $report['purchases'],
             'expenses' => $report['expenses'],
+            'returns' => $report['returns'],
             'sales' => $report['sales'],
             'summary' => $report['summary'],
         ])->render();
