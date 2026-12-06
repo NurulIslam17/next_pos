@@ -147,6 +147,15 @@ class ReportService
             ->values()
             ->all();
 
+        $returns = $this->salesReturnsQuery($dayFilters)
+            ->withCount('items')
+            ->orderByDesc('sales.returned_at')
+            ->orderByDesc('sales.id')
+            ->get()
+            ->map(fn (Sale $sale): array => $this->dailyReturnRow($sale))
+            ->values()
+            ->all();
+
         $sales = $this->salesQuery($dayFilters)
             ->withCount('items')
             ->orderByDesc('sales.sale_date')
@@ -159,11 +168,13 @@ class ReportService
         $purchaseTotal = round(collect($purchases)->sum('total'), 2);
         $expenseTotal = round(collect($expenses)->sum('amount'), 2);
         $salesTotal = round(collect($sales)->sum('total'), 2);
+        $returnTotal = round(collect($returns)->sum('total'), 2);
 
         return [
             'date' => $date,
             'purchases' => $purchases,
             'expenses' => $expenses,
+            'returns' => $returns,
             'sales' => $sales,
             'summary' => [
                 'purchase_count' => count($purchases),
@@ -171,10 +182,12 @@ class ReportService
                 'purchase_paid' => round(collect($purchases)->sum('paid_amount'), 2),
                 'expense_count' => count($expenses),
                 'expense_total' => $expenseTotal,
+                'return_count' => count($returns),
+                'return_total' => $returnTotal,
                 'sales_count' => count($sales),
                 'sales_total' => $salesTotal,
                 'sales_paid' => round(collect($sales)->sum('paid_amount'), 2),
-                'net_amount' => round($salesTotal - $purchaseTotal - $expenseTotal, 2),
+                'net_amount' => round($salesTotal - $purchaseTotal - $expenseTotal - $returnTotal, 2),
             ],
         ];
     }
@@ -455,6 +468,21 @@ class ReportService
             'shop_name' => $expense->shop?->name ?? '-',
             'note' => $expense->note ?? '-',
             'amount' => (float) $expense->amount,
+        ];
+    }
+
+    /**
+     * A returned sale, listed on the day it was returned rather than the day it was sold.
+     *
+     * @return array<string, mixed>
+     */
+    private function dailyReturnRow(Sale $sale): array
+    {
+        return [
+            ...$this->dailySaleRow($sale),
+            'date' => $sale->returned_at?->toDateString() ?? '',
+            'sale_date' => $sale->sale_date?->toDateString() ?? '',
+            'return_reason' => $sale->return_reason ?? '-',
         ];
     }
 
