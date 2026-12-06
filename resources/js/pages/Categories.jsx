@@ -112,7 +112,6 @@ export default function Categories() {
     const columns = [
         { label: "SL" },
         { label: "Name" },
-        { label: "Description" },
         { label: "Created By" },
         { label: "Created At" },
         { label: "Products", className: "" },
@@ -162,9 +161,6 @@ export default function Categories() {
                         </td>
                         <td className="px-4 py-3 text-center font-medium">
                             {category.name}
-                        </td>
-                        <td className="px-4 py-3 text-center text-slate-600">
-                            {category.description ?? "—"}
                         </td>
                         <td className="px-4 py-3 text-center text-slate-600">
                             {category.created_by_name ?? "—"}
