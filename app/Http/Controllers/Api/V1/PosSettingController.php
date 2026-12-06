@@ -7,22 +7,36 @@ use App\Http\Requests\PosSetting\UpdatePosSettingRequest;
 use App\Models\PosSetting;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class PosSettingController extends Controller
 {
     use ApiResponse;
 
-    public function show(): JsonResponse
+    public function show(Request $request): JsonResponse
     {
-        return $this->success($this->payload(PosSetting::current()));
+        return $this->success($this->payload(PosSetting::forShop($this->resolveShopId($request))));
     }
 
     public function update(UpdatePosSettingRequest $request): JsonResponse
     {
-        $setting = PosSetting::current();
-        $setting->update($request->validated());
+        $setting = PosSetting::saveForShop($this->resolveShopId($request), $request->safe()->except('shop_id'));
 
-        return $this->success($this->payload($setting->refresh()), 'POS settings updated');
+        return $this->success($this->payload($setting), 'POS settings updated');
+    }
+
+    /**
+     * A shop user is locked to their own shop; head-office users pick one (none = default settings).
+     */
+    private function resolveShopId(Request $request): ?int
+    {
+        if ($request->user()->hasRole('manager') || $request->user()->shop_id !== null) {
+            return $request->user()->shop_id;
+        }
+
+        $request->validate(['shop_id' => ['nullable', 'integer', 'exists:shops,id']]);
+
+        return $request->integer('shop_id') ?: null;
     }
 
     /** @return array<string, mixed> */

@@ -13,23 +13,31 @@ export const defaultPosSettings = {
 };
 
 /**
- * Loads the shared invoice print layout, falling back to the defaults when the request fails
+ * Fetches one shop's invoice layout, falling back to the defaults when the request fails
  * so a receipt can always be printed.
  */
-export function usePosSettings() {
+export async function fetchPosSettings(shopId) {
+    try {
+        const response = await api('/pos-settings', { params: { shop_id: shopId || undefined } });
+        return { ...defaultPosSettings, ...response.data };
+    } catch {
+        return defaultPosSettings;
+    }
+}
+
+/** Loads the invoice layout for a shop, reloading when the shop changes. */
+export function usePosSettings(shopId) {
     const [settings, setSettings] = useState(defaultPosSettings);
 
     useEffect(() => {
         let active = true;
-        api('/pos-settings')
-            .then((response) => {
-                if (active) setSettings({ ...defaultPosSettings, ...response.data });
-            })
-            .catch(() => {});
+        fetchPosSettings(shopId).then((loaded) => {
+            if (active) setSettings(loaded);
+        });
         return () => {
             active = false;
         };
-    }, []);
+    }, [shopId]);
 
     return settings;
 }

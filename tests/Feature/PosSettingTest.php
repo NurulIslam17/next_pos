@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\PosSetting;
+use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
@@ -46,7 +48,7 @@ class PosSettingTest extends TestCase
             ->assertJsonPath('data.font_size', 6.5);
 
         $this->assertSame(1, PosSetting::count());
-        $this->assertSame(58.0, PosSetting::current()->invoice_width_mm);
+        $this->assertSame(58.0, PosSetting::forShop(null)->invoice_width_mm);
     }
 
     public function test_rejects_out_of_range_values(): void
@@ -55,6 +57,57 @@ class PosSettingTest extends TestCase
             ->putJson('/api/v1/pos-settings', $this->payload(['invoice_width_mm' => 5, 'font_weight' => 550]))
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['invoice_width_mm', 'font_weight']);
+    }
+
+    public function test_each_shop_keeps_its_own_settings(): void
+    {
+        $shopA = Shop::create(['name' => 'Shop A', 'code' => 'SHA']);
+        $shopB = Shop::create(['name' => 'Shop B', 'code' => 'SHB']);
+        $admin = $this->userWithUpdatePermission();
+
+        $this->actingAs($admin)
+            ->putJson('/api/v1/pos-settings', $this->payload(['shop_id' => $shopA->id, 'invoice_width_mm' => 58]))
+            ->assertOk()
+            ->assertJsonPath('data.invoice_width_mm', 58);
+
+        $this->actingAs($admin)->getJson('/api/v1/pos-settings?shop_id='.$shopA->id)
+            ->assertJsonPath('data.invoice_width_mm', 58);
+        $this->actingAs($admin)->getJson('/api/v1/pos-settings?shop_id='.$shopB->id)
+            ->assertJsonPath('data.invoice_width_mm', 76);
+        $this->actingAs($admin)->getJson('/api/v1/pos-settings')
+            ->assertJsonPath('data.invoice_width_mm', 76);
+    }
+
+    public function test_manager_is_locked_to_their_own_shop(): void
+    {
+        $own = Shop::create(['name' => 'Shop A', 'code' => 'SHA']);
+        $other = Shop::create(['name' => 'Shop B', 'code' => 'SHB']);
+        Role::findOrCreate('manager', 'web');
+        $manager = $this->userWithUpdatePermission();
+        $manager->update(['shop_id' => $own->id]);
+        $manager->assignRole('manager');
+
+        $this->actingAs($manager)
+            ->putJson('/api/v1/pos-settings', $this->payload(['shop_id' => $other->id, 'invoice_width_mm' => 50]))
+            ->assertOk();
+
+        $this->assertSame(50.0, PosSetting::forShop($own->id)->invoice_width_mm);
+        $this->assertSame(76.0, PosSetting::forShop($other->id)->invoice_width_mm);
+    }
+
+    public function test_any_user_with_a_shop_is_locked_to_it_without_a_manager_role(): void
+    {
+        $own = Shop::create(['name' => 'Shop A', 'code' => 'SHA']);
+        $other = Shop::create(['name' => 'Shop B', 'code' => 'SHB']);
+        $staff = $this->userWithUpdatePermission();
+        $staff->update(['shop_id' => $own->id]);
+
+        $this->actingAs($staff)
+            ->putJson('/api/v1/pos-settings', $this->payload(['shop_id' => $other->id, 'invoice_width_mm' => 55]))
+            ->assertOk();
+
+        $this->assertSame(55.0, PosSetting::forShop($own->id)->invoice_width_mm);
+        $this->assertSame(76.0, PosSetting::forShop($other->id)->invoice_width_mm);
     }
 
     /**

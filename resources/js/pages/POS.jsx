@@ -148,7 +148,6 @@ function ProductCard({ product, onAdd }) {
 
 export default function POS() {
     const { user, can } = useAuth();
-    const posSettings = usePosSettings();
     const isManager = user?.role === "manager";
     const barcodeRef = useRef(null);
     const [shops, setShops] = useState([]);
@@ -171,6 +170,7 @@ export default function POS() {
         reference_no: "",
         note: "",
     });
+    const posSettings = usePosSettings(form.shop_id);
     const [paidAmount, setPaidAmount] = useState("");
     const cashPaymentTypeId = useMemo(() => {
         const cash = paymentTypes.find(

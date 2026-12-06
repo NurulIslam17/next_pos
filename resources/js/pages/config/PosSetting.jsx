@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../api';
 import { useAuth } from '../../auth';
 import { defaultPosSettings } from '../../posSettings';
-import { ErrorBanner, Field, FormActions, PageHeader, inputClass } from '../../components/ui';
+import { ErrorBanner, Field, FormActions, PageHeader, inputClass, useList } from '../../components/ui';
 
 const weightOptions = [
     { value: 400, label: '400 · Normal' },
@@ -59,8 +59,12 @@ function Preview({ settings }) {
 }
 
 export default function PosSetting() {
-    const { can } = useAuth();
+    const { user, can } = useAuth();
     const canEdit = can('pos_settings.update');
+    const isManager = user?.role === 'manager' || Boolean(user?.shop_id);
+    const shopsState = useList('/shops');
+    const shops = shopsState.items ?? [];
+    const [shopId, setShopId] = useState('');
     const [form, setForm] = useState(defaultPosSettings);
     const [original, setOriginal] = useState(defaultPosSettings);
     const [isLoading, setIsLoading] = useState(true);
@@ -70,7 +74,7 @@ export default function PosSetting() {
 
     const load = useCallback(async () => {
         try {
-            const response = await api('/pos-settings');
+            const response = await api('/pos-settings', { params: { shop_id: shopId || undefined } });
             setForm(response.data);
             setOriginal(response.data);
         } catch (error) {
@@ -78,7 +82,7 @@ export default function PosSetting() {
         } finally {
             setIsLoading(false);
         }
-    }, []);
+    }, [shopId]);
 
     useEffect(() => {
         load();
@@ -96,7 +100,7 @@ export default function PosSetting() {
         setMessage('');
         setIsSaving(true);
         try {
-            const response = await api('/pos-settings', { method: 'PUT', body: form });
+            const response = await api('/pos-settings', { method: 'PUT', body: { ...form, shop_id: shopId || null } });
             setForm(response.data);
             setOriginal(response.data);
             setMessage('POS settings saved.');
@@ -114,9 +118,18 @@ export default function PosSetting() {
 
     return (
         <div className="mx-auto max-w-5xl space-y-5">
-            <PageHeader title="POS Setting" subtitle="Invoice print layout used by POS and Sales for the thermal printer." />
+            <PageHeader title="POS Setting" subtitle="Invoice print layout for each shop, used by POS and Sales for the thermal printer." />
 
             <ErrorBanner message={message} />
+
+            {!isManager && (
+                <Field label="Shop">
+                    <select value={shopId} onChange={(event) => { setShopId(event.target.value); setErrors({}); setMessage(''); }} className={inputClass}>
+                        <option value="">Default (shops without their own layout)</option>
+                        {shops.map((shop) => <option key={shop.id} value={shop.id}>{shop.name} ({shop.code})</option>)}
+                    </select>
+                </Field>
+            )}
 
             <div className="grid gap-5 lg:grid-cols-2">
                 <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-5 ring-1 ring-slate-200">

@@ -62,6 +62,7 @@ class PermissionSeeder extends Seeder
             'categories.view', 'categories.create',
             'brands.view', 'brands.create', 'barcodes.view', 'reports.view', 'shops.view', 'suppliers.view', 'suppliers.create',
             'customers.view', 'customers.create', 'payment_types.view',
+            'pos_settings.view', 'pos_settings.update',
         ]);
 
         // Viewer: read-only across the whole system.

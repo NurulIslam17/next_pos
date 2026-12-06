@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiEye, FiPlus, FiPrinter, FiRotateCcw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { defaultPosSettings, receiptTypography, usePosSettings } from '../posSettings';
+import { defaultPosSettings, fetchPosSettings, receiptTypography } from '../posSettings';
 import Modal from '../components/Modal';
 import SaleForm from '../components/SaleForm';
 import { Badge, ErrorBanner, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
@@ -121,7 +121,6 @@ const StatusBadge = ({ status }) => (
 
 export default function Sales({ returnedOnly = false }) {
     const { can, isSuperAdmin, user } = useAuth();
-    const posSettings = usePosSettings();
     const [isCreating, setIsCreating] = useState(false);
     const [details, setDetails] = useState(null);
     const [returnReason, setReturnReason] = useState('');
@@ -207,7 +206,7 @@ export default function Sales({ returnedOnly = false }) {
         }
     };
 
-    const printInvoice = (sale) => {
+    const printInvoice = async (sale) => {
         const printWindow = window.open('', '_blank', 'width=420,height=760');
         if (!printWindow) {
             setError('Allow pop-ups to open the printable invoice.');
@@ -219,6 +218,7 @@ export default function Sales({ returnedOnly = false }) {
         printWindow.onbeforeunload = () => {
             delete window[callbackName];
         };
+        const posSettings = await fetchPosSettings(sale.shop_id);
         writePosInvoice(printWindow, sale, callbackName, user?.name ?? '', posSettings);
     };
 
