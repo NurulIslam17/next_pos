@@ -55,6 +55,18 @@ class SaleTest extends TestCase
             ->assertJsonPath('meta.total', 2)
             ->assertJsonPath('meta.per_page', 1);
 
+        $this->actingAs($user)->getJson('/api/v1/sales?per_page=all')
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('meta.last_page', 1);
+
+        $this->actingAs($user)->getJson('/api/v1/sales?per_page=200')
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+
+        $this->actingAs($user)->getJson('/api/v1/sales?per_page=501x')
+            ->assertUnprocessable();
+
         $this->actingAs($user)->getJson('/api/v1/sales?search=Searchable')
             ->assertOk()
             ->assertJsonCount(2, 'data');

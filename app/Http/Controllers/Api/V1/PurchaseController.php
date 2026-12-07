@@ -18,6 +18,9 @@ class PurchaseController extends Controller
 {
     use ApiResponse;
 
+    /** Page size used when the list is asked for in full per_page=all. */
+    private const ALL_RECORDS = 1000000;
+
     public function __construct(protected PurchaseService $purchases, protected PurchasePdfService $pdf) {}
 
     public function index(Request $request): JsonResponse
@@ -29,11 +32,13 @@ class PurchaseController extends Controller
             'status' => ['nullable', 'string', 'in:pending,approved'],
             'shop_id' => ['nullable', 'integer', 'exists:shops,id'],
             'page' => ['nullable', 'integer', 'min:1'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'per_page' => ['nullable', 'string', 'regex:/^(all|[1-9]\d{0,2})$/'],
         ]);
 
+        $perPage = ($filters['per_page'] ?? '10') === 'all' ? self::ALL_RECORDS : min((int) ($filters['per_page'] ?? 10), 500);
+
         $purchases = $this->purchases->list(
-            (int) ($filters['per_page'] ?? 10),
+            $perPage,
             isset($filters['search']) ? trim($filters['search']) : null,
             $filters['date_from'] ?? null,
             $filters['date_to'] ?? null,
