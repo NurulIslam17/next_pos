@@ -461,6 +461,31 @@ class PurchaseTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_purchases_can_be_listed_with_a_chosen_page_size_or_all(): void
+    {
+        $shop = $this->shop('SHA');
+        $admin = $this->userWithRole('super_admin', null, ['purchases.view']);
+
+        Purchase::factory()->count(25)->create(['shop_id' => $shop->id]);
+
+        $this->actingAs($admin)->getJson('/api/v1/purchases?per_page=20')
+            ->assertOk()
+            ->assertJsonCount(20, 'data')
+            ->assertJsonPath('meta.last_page', 2);
+
+        $this->actingAs($admin)->getJson('/api/v1/purchases?per_page=500')
+            ->assertOk()
+            ->assertJsonCount(25, 'data');
+
+        $this->actingAs($admin)->getJson('/api/v1/purchases?per_page=all')
+            ->assertOk()
+            ->assertJsonCount(25, 'data')
+            ->assertJsonPath('meta.last_page', 1);
+
+        $this->actingAs($admin)->getJson('/api/v1/purchases?per_page=501x')
+            ->assertUnprocessable();
+    }
+
     private function shop(string $code, ?string $name = null): Shop
     {
         return Shop::create(['name' => $name ?: "{$code} Shop", 'code' => $code]);

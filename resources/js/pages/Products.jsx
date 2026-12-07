@@ -307,8 +307,8 @@ export default function Products() {
                             <th className="px-4 py-3">Code</th>
                             <th className="px-4 py-3 whitespace-nowrap">Name</th>
                             <th className="px-4 py-3">Category</th>
-                            <th className="px-4 py-3 text-right">Cost</th>
-                            <th className="px-4 py-3 text-right">Price</th>
+                            <th className="px-4 py-3 text-right">Cost(Tk)</th>
+                            <th className="px-4 py-3 text-right">Price(Tk)</th>
                             <th className="px-4 py-3 text-right ">Stock</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Stock alert</th>
                             <th className="px-4 py-3">Status</th>

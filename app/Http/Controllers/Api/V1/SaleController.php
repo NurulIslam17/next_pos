@@ -18,6 +18,9 @@ class SaleController extends Controller
 {
     use ApiResponse;
 
+    /** Page size used when the list is asked for in full (per_page=all). */
+    private const ALL_RECORDS = 1000000;
+
     public function __construct(protected SaleService $sales, protected SalePdfService $pdf) {}
 
     public function index(Request $request): JsonResponse
@@ -28,11 +31,13 @@ class SaleController extends Controller
             'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
             'status' => ['nullable', 'string', 'in:completed,returned'],
             'page' => ['nullable', 'integer', 'min:1'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'per_page' => ['nullable', 'string', 'regex:/^(all|[1-9][0-9]{0,2})$/'],
         ]);
 
+        $perPage = ($filters['per_page'] ?? '10') === 'all' ? self::ALL_RECORDS : min((int) ($filters['per_page'] ?? 10), 500);
+
         $sales = $this->sales->list(
-            (int) ($filters['per_page'] ?? 10),
+            $perPage,
             isset($filters['search']) ? trim($filters['search']) : null,
             $filters['date_from'] ?? null,
             $filters['date_to'] ?? null,

@@ -69,7 +69,7 @@ export default function Expenses() {
                 {can('expenses.create') && <button onClick={() => setEditing({})} className={primaryButton}><FiPlus className="h-4 w-4" /> Add Expense</button>}
             </PageHeader>
             <ErrorBanner message={error} />
-            <Table columns={[{ label: 'Date' }, { label: 'Category' }, { label: 'Shop' }, { label: 'Reference' }, { label: 'Amount' }, { label: 'Note' }, { label: 'Action' }]} isLoading={isLoading} isEmpty={items.length === 0} emptyText="No expenses found.">
+            <Table columns={[{ label: 'Date' }, { label: 'Category' }, { label: 'Shop' }, { label: 'Reference' }, { label: 'Amount(Tk)' }, { label: 'Note' }, { label: 'Action' }]} isLoading={isLoading} isEmpty={items.length === 0} emptyText="No expenses found.">
                 {items.map((expense) => (
                     <tr key={expense.id} className="text-center">
                         <td className="whitespace-nowrap px-4 py-3">{expense.expense_date}</td>

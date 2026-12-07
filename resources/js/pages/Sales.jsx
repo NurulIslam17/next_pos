@@ -119,6 +119,8 @@ const StatusBadge = ({ status }) => (
     </Badge>
 );
 
+const PER_PAGE_OPTIONS = ['10', '20', '50', '100', '200', '500', 'all'];
+
 export default function Sales({ returnedOnly = false }) {
     const { can, isSuperAdmin, user } = useAuth();
     const [isCreating, setIsCreating] = useState(false);
@@ -131,13 +133,14 @@ export default function Sales({ returnedOnly = false }) {
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
     const [page, setPage] = useState(1);
+    const [perPageChoice, setPerPageChoice] = useState('10');
     const { items, meta, isLoading, error, reload, setError } = useList('/sales', {
         search: query || undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
         status: returnedOnly ? 'returned' : 'completed',
         page,
-        per_page: 10,
+        per_page: perPageChoice,
     });
 
     useEffect(() => {
@@ -301,12 +304,13 @@ export default function Sales({ returnedOnly = false }) {
                 columns={[
                     { label: 'SL' },
                     { label: 'Invoice No' },
+                    { label: 'Reference' },
                     { label: 'Date' },
                     { label: 'Customer' },
                     { label: 'Shop' },
                     { label: 'Items' },
-                    { label: 'Total' },
-                    { label: 'Due' },
+                    { label: 'Total(Tk)' },
+                    { label: 'Due(Tk)' },
                     { label: 'Status' },
                     { label: 'Action' },
                 ]}
@@ -322,6 +326,7 @@ export default function Sales({ returnedOnly = false }) {
                                 {sale.sale_no}
                             </button>
                         </td>
+                        <td className="whitespace-nowrap px-4 py-3">{sale.reference_no || '-'}</td>
                         <td className="whitespace-nowrap px-4 py-3">{sale.sale_date}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{sale.customer_name ?? 'Walk-in Customer'}</td>
                         <td className="px-4 py-3 whitespace-nowrap">
@@ -351,29 +356,54 @@ export default function Sales({ returnedOnly = false }) {
                         </td>
                     </tr>
                 ))}
+                {items.length > 0 && (
+                    <tr className="bg-slate-50 text-center font-semibold text-slate-800">
+                        <td colSpan={6} className="px-4 py-3 text-right">Total (this page)</td>
+                        <td className="px-4 py-3">{items.reduce((sum, sale) => sum + (sale.items?.length ?? 0), 0)}</td>
+                        <td className="whitespace-nowrap px-4 py-3">{money(items.reduce((sum, sale) => sum + Number(sale.total || 0), 0))}</td>
+                        <td className="whitespace-nowrap px-4 py-3">{money(items.reduce((sum, sale) => sum + Number(sale.due_amount || 0), 0))}</td>
+                        <td colSpan={2} />
+                    </tr>
+                )}
             </Table>
 
-            {meta && meta.last_page > 1 && (
-                <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-500">
-                        Page {meta.current_page} of {meta.last_page} · {meta.total} sales
-                    </span>
-                    <div className="flex gap-2">
-                        <button
-                            disabled={meta.current_page <= 1}
-                            onClick={() => setPage((current) => current - 1)}
-                            className={secondaryButton}
-                        >
-                            <FiChevronLeft className="h-4 w-4" /> Previous
-                        </button>
-                        <button
-                            disabled={meta.current_page >= meta.last_page}
-                            onClick={() => setPage((current) => current + 1)}
-                            className={secondaryButton}
-                        >
-                            Next <FiChevronRight className="h-4 w-4" />
-                        </button>
+            {meta && (
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                    <div className="flex items-center gap-3 text-slate-500">
+                        <label className="flex items-center gap-2">
+                            Per page
+                            <select
+                                value={perPageChoice}
+                                onChange={(event) => { setPerPageChoice(event.target.value); setPage(1); }}
+                                className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                            >
+                                {PER_PAGE_OPTIONS.map((option) => (
+                                    <option key={option} value={option}>{option === 'all' ? 'All' : option}</option>
+                                ))}
+                            </select>
+                        </label>
+                        <span>
+                            Page {meta.current_page} of {meta.last_page} · {meta.total} sales
+                        </span>
                     </div>
+                    {meta.last_page > 1 && (
+                        <div className="flex gap-2">
+                            <button
+                                disabled={meta.current_page <= 1}
+                                onClick={() => setPage((current) => current - 1)}
+                                className={secondaryButton}
+                            >
+                                <FiChevronLeft className="h-4 w-4" /> Previous
+                            </button>
+                            <button
+                                disabled={meta.current_page >= meta.last_page}
+                                onClick={() => setPage((current) => current + 1)}
+                                className={secondaryButton}
+                            >
+                                Next <FiChevronRight className="h-4 w-4" />
+                            </button>
+                        </div>
+                    )}
                 </div>
             )}
 
