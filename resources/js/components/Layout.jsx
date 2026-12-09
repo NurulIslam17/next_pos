@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BsUpcScan } from 'react-icons/bs';
-import { FiActivity, FiChevronDown, FiChevronRight, FiCreditCard, FiFileText, FiGlobe, FiGrid, FiKey, FiList, FiLogOut, FiPackage, FiPieChart, FiPrinter, FiRepeat, FiRotateCcw, FiSettings, FiShield, FiShoppingBag, FiShoppingCart, FiTag, FiTruck, FiUser, FiUsers, FiAward, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
+import { FiActivity, FiChevronDown, FiChevronRight, FiCreditCard, FiFileText, FiGlobe, FiGrid, FiKey, FiList, FiLogOut, FiPackage, FiPieChart, FiPrinter, FiRepeat, FiRotateCcw, FiSettings, FiSliders, FiShield, FiShoppingBag, FiShoppingCart, FiTag, FiTruck, FiUser, FiUsers, FiAward, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth';
 import logo from '../../assets/bdLogoTraa.png';
@@ -29,6 +29,7 @@ const navigation = [
         ],
     },
     { to: '/transfers', label: 'Transfers', icon: FiRepeat, permission: 'transfers.view' },
+    { to: '/adjustments', label: 'Adjustment', icon: FiSliders, permission: 'adjustments.view' },
     { to: '/categories', label: 'Categories', icon: FiTag, permission: 'categories.view' },
     { to: '/brands', label: 'Brands', icon: FiAward, permission: 'brands.view' },
     { to: '/barcodes', label: 'Barcode', icon: BsUpcScan, permission: 'barcodes.view' },
