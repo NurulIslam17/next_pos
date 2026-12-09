@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\Sale;
+use App\Models\SaleItem;
 use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -99,6 +101,30 @@ class ProductVisibilityTest extends TestCase
             'sku' => 'SHARED-SKU',
             'price' => 10,
         ])->assertUnprocessable()->assertJsonValidationErrors('sku');
+    }
+
+    public function test_product_list_reports_total_units_sold_excluding_returned_sales(): void
+    {
+        $shopA = $this->shop('SHA');
+        $shopB = $this->shop('SHB');
+        $product = $this->product($shopA, 'SKUA-1', 'Product A');
+        $this->product($shopA, 'SKUA-2', 'Product B');
+
+        SaleItem::factory()->create(['product_id' => $product->id, 'quantity' => 3, 'sale_id' => Sale::factory()->create(['shop_id' => $shopA->id, 'status' => 'completed'])]);
+        SaleItem::factory()->create(['product_id' => $product->id, 'quantity' => 2, 'sale_id' => Sale::factory()->create(['shop_id' => $shopB->id, 'status' => 'completed'])]);
+        SaleItem::factory()->create(['product_id' => $product->id, 'quantity' => 9, 'sale_id' => Sale::factory()->create(['shop_id' => $shopA->id, 'status' => 'returned'])]);
+
+        $manager = $this->userWithRole('manager', $shopA->id);
+
+        $this->actingAs($this->userWithRole('super_admin'))->getJson('/api/v1/products')
+            ->assertOk()
+            ->assertJsonFragment(['sku' => 'SKUA-1', 'sold_quantity' => 5])
+            ->assertJsonFragment(['sku' => 'SKUA-2', 'sold_quantity' => 0]);
+
+        $this->actingAs($manager)->getJson('/api/v1/products')
+            ->assertOk()
+            ->assertJsonFragment(['sku' => 'SKUA-1', 'sold_quantity' => 5]);
+
     }
 
     private function shop(string $code): Shop

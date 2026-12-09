@@ -29,6 +29,7 @@ class ProductResource extends JsonResource
             'cost_price' => $this->cost_price,
             'price' => $this->price,
             'stock' => $this->stock,
+            'sold_quantity' => $this->when(array_key_exists('sold_quantity', $this->resource->getAttributes()), fn () => (int) $this->sold_quantity),
             'stock_alert' => $this->stock_alert,
             'vat' => $this->vat,
             'vat_type' => $this->vat_type,

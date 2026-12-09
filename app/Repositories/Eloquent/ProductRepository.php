@@ -68,6 +68,7 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
     public function search(?string $term, int $perPage = 15, ?int $categoryId = null, ?int $shopId = null, ?string $fromDate = null, ?string $toDate = null): LengthAwarePaginator
     {
         $query = $this->model
+            ->withSoldQuantity()
             ->with(['category', 'brand', 'supplier', 'createdByShop', 'images'])
             ->when($term, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('sku', 'like', "%{$term}%")))
             ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))

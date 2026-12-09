@@ -54,6 +54,7 @@ function ProductDetails({ product }) {
             <Detail label="Selling price">{money(product.price)}</Detail>
             <Detail label="VAT">{Number(product.vat ?? 0).toFixed(2)}% ({product.vat_type === 'excluded' ? 'Excluded' : 'Included'})</Detail>
             <Detail label="Stock">{product.stock}</Detail>
+            <Detail label="Total sold">{product.sold_quantity ?? 0}</Detail>
             <Detail label="Stock alert">{product.stock_alert}</Detail>
             <Detail label="Status">
                 <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${product.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
