@@ -69,6 +69,22 @@ class Product extends Model
         return $this->belongsTo(Supplier::class);
     }
 
+    public function saleItems(): HasMany
+    {
+        return $this->hasMany(SaleItem::class);
+    }
+
+    /**
+     * Adds `sold_quantity`: units sold across every shop, leaving out returned sales (their stock came back).
+     *
+     * @param  Builder<Product>  $query
+     */
+    public function scopeWithSoldQuantity(Builder $query): void
+    {
+        $query->withSum(['saleItems as sold_quantity' => fn (Builder $items) => $items
+            ->whereHas('sale', fn (Builder $sale) => $sale->withoutGlobalScopes()->where('status', '!=', 'returned'))], 'quantity');
+    }
+
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderBy('sort_order')->orderBy('id');
