@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\SaleController;
 use App\Http\Controllers\Api\V1\ShopController;
 use App\Http\Controllers\Api\V1\ShopMonitorController;
+use App\Http\Controllers\Api\V1\StockAdjustmentController;
 use App\Http\Controllers\Api\V1\SupplierController;
 use App\Http\Controllers\Api\V1\TransferController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -104,6 +105,12 @@ Route::prefix('v1')->group(function () {
             Route::get('/', 'index')->middleware('permission:transfers.view');
             Route::get('{transfer}', 'show')->middleware('permission:transfers.view');
             Route::post('/', 'store')->middleware('permission:transfers.create');
+        });
+
+        Route::controller(StockAdjustmentController::class)->prefix('adjustments')->group(function () {
+            Route::get('/', 'index')->middleware('permission:adjustments.view');
+            Route::get('products', 'products')->middleware('permission:adjustments.create');
+            Route::post('/', 'store')->middleware('permission:adjustments.create');
         });
 
         Route::controller(CategoryController::class)->prefix('categories')->group(function () {
