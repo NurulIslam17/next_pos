@@ -14,7 +14,11 @@ import { BsUpcScan } from "react-icons/bs";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import logo from "../../assets/bdLogoTraa.png";
-import { defaultPosSettings, receiptTypography, usePosSettings } from "../posSettings";
+import {
+    defaultPosSettings,
+    receiptTypography,
+    usePosSettings,
+} from "../posSettings";
 import CreatableSelect, { optionCode } from "../components/CreatableSelect";
 import {
     ErrorBanner,
@@ -77,7 +81,8 @@ function writeReceipt(
             const discount = Number(item.discount ?? 0);
             const vatRate = Number(item.vat_rate ?? 0);
             const vatType = item.vat_type ?? "included";
-            const extra = vatRate > 0 ? `VAT ${vatRate}% (${escapeHtml(vatType)})` : "";
+            const extra =
+                vatRate > 0 ? `VAT ${vatRate}% (${escapeHtml(vatType)})` : "";
             return `<tr><td class="nm">${escapeHtml(item.product_name)}</td><td class="r">${item.quantity} X ${money(item.unit_price)}</td><td class="r">${Math.round((discount / (Number(item.quantity) * Number(item.unit_price) || 1)) * 10000) / 100}%</td><td class="r">${taka(item.line_total)}</td></tr>${extra ? `<tr><td colspan="4" class="ex">${extra}</td></tr>` : ""}`;
         })
         .join("");
@@ -512,31 +517,6 @@ export default function POS() {
                         </div>
                         <ErrorBanner message={message} />
                         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-                            <form
-                                onSubmit={addByBarcode}
-                                className="mb-4 flex gap-2"
-                            >
-                                <div className="relative flex-1">
-                                    <BsUpcScan className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                                    <input
-                                        ref={barcodeRef}
-                                        value={barcode}
-                                        onChange={(e) =>
-                                            setBarcode(e.target.value)
-                                        }
-                                        placeholder="Scan barcode / enter SKU and press Enter"
-                                        className={`${inputClass} pl-9`}
-                                        disabled={isLoadingProducts}
-                                    />
-                                </div>
-                                <button
-                                    type="submit"
-                                    className={secondaryButton}
-                                    disabled={isLoadingProducts}
-                                >
-                                    <FiPlus className="h-4 w-4" /> Add
-                                </button>
-                            </form>
                             <div className="mb-4 grid gap-3 sm:grid-cols-2">
                                 <Field label="Shop" error={first("shop_id")}>
                                     <select
@@ -657,332 +637,359 @@ export default function POS() {
                                     />
                                 </Field>
                             </div>
-                            <div className="overflow-hidden rounded-xl border border-slate-200">
-                                <div className="max-h-[min(36vh,360px)] overflow-auto">
-                                    <table className="min-w-full text-sm">
-                                        <thead className="sticky top-0 bg-slate-50 text-left text-slate-600">
-                                            <tr>
-                                                <th className="px-3 py-2">
-                                                    Product
-                                                </th>
-                                                <th className="px-3 py-2 w-20">
-                                                    Qty
-                                                </th>
-                                                <th className="px-3 py-2 w-24">
-                                                    Price
-                                                </th>
-                                                <th className="px-3 py-2 w-24">
-                                                    Disc %
-                                                </th>
-                                                <th className="px-3 py-2 w-24 text-right">
-                                                    Total
-                                                </th>
-                                                <th className="px-3 py-2 w-10"></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-slate-100">
-                                            {items.length === 0 && (
-                                                <tr>
-                                                    <td
-                                                        colSpan={6}
-                                                        className="px-3 py-10 text-center text-slate-400"
-                                                    >
-                                                        Scan barcode or click a
-                                                        product to add it.
-                                                    </td>
-                                                </tr>
-                                            )}
-                                            {items.map((item) => {
-                                                const row = calculate(item);
-                                                const over =
-                                                    Number(item.quantity) >
-                                                    Number(item.stock);
-                                                const remaining =
-                                                    Number(item.stock) -
-                                                    Number(item.quantity);
-                                                const alert =
-                                                    Number(item.stock_alert) ||
-                                                    0;
-                                                const lowAfterSale =
-                                                    !over &&
-                                                    alert > 0 &&
-                                                    remaining <= alert;
-                                                const lowNow =
-                                                    !lowAfterSale &&
-                                                    isLowStock(item);
-                                                return (
-                                                    <tr
-                                                        key={item.key}
-                                                        className={
-                                                            over
-                                                                ? "bg-rose-50/40"
-                                                                : lowAfterSale ||
-                                                                    lowNow
-                                                                  ? "bg-amber-50/40"
-                                                                  : ""
-                                                        }
-                                                    >
-                                                        <td className="px-3 py-2">
-                                                            <div className="font-medium text-slate-900">
-                                                                {
-                                                                    item.product_name
-                                                                }
-                                                            </div>
-                                                            <div className="text-xs text-slate-500">
-                                                                {
-                                                                    item.product_sku
-                                                                }{" "}
-                                                                · Stock{" "}
-                                                                {item.stock}
-                                                            </div>
-                                                            {(lowAfterSale ||
-                                                                lowNow) && (
-                                                                <div className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
-                                                                    <FiAlertTriangle className="h-3 w-3" />
-                                                                    {lowAfterSale
-                                                                        ? `After sale: ${remaining} left (alert ${alert})`
-                                                                        : `Low stock · Alert ${alert}`}
-                                                                </div>
-                                                            )}
-                                                        </td>
-                                                        <td className="px-3 py-2">
-                                                            <input
-                                                                type="number"
-                                                                min="1"
-                                                                max={item.stock}
-                                                                value={
-                                                                    item.quantity
-                                                                }
-                                                                onChange={(e) =>
-                                                                    updateItem(
-                                                                        item.key,
-                                                                        {
-                                                                            quantity:
-                                                                                e
-                                                                                    .target
-                                                                                    .value,
-                                                                        },
-                                                                    )
-                                                                }
-                                                                className={`${inputClass} ${over ? "border-rose-400" : ""}`}
-                                                            />
-                                                        </td>
-                                                        <td className="px-3 py-2">
-                                                            <input
-                                                                type="number"
-                                                                min="0"
-                                                                step="0.01"
-                                                                value={
-                                                                    item.unit_price
-                                                                }
-                                                                onChange={(e) =>
-                                                                    updateItem(
-                                                                        item.key,
-                                                                        {
-                                                                            unit_price:
-                                                                                e
-                                                                                    .target
-                                                                                    .value,
-                                                                        },
-                                                                    )
-                                                                }
-                                                                className={
-                                                                    inputClass
-                                                                }
-                                                            />
-                                                        </td>
-                                                        <td className="px-3 py-2">
-                                                            <input
-                                                                type="number"
-                                                                min="0"
-                                                                max="100"
-                                                                step="0.01"
-                                                                value={
-                                                                    item.discount
-                                                                }
-                                                                onChange={(e) =>
-                                                                    updateItem(
-                                                                        item.key,
-                                                                        {
-                                                                            discount:
-                                                                                e
-                                                                                    .target
-                                                                                    .value,
-                                                                        },
-                                                                    )
-                                                                }
-                                                                className={
-                                                                    inputClass
-                                                                }
-                                                            />
-                                                        </td>
-                                                        <td className="px-3 py-2 text-right font-medium">
-                                                            {money(row.total)}
-                                                        </td>
-                                                        <td className="px-3 py-2">
-                                                            <button
-                                                                type="button"
-                                                                onClick={() =>
-                                                                    removeItem(
-                                                                        item.key,
-                                                                    )
-                                                                }
-                                                                className="text-slate-400 hover:text-rose-600"
-                                                            >
-                                                                <FiTrash2 className="h-4 w-4" />
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                );
-                                            })}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            {hasStockError && (
-                                <p className="mt-2 text-sm text-rose-600">
-                                    Check quantities: item quantity must be
-                                    within available stock.
-                                </p>
-                            )}
-                            <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_260px]">
-                                <Field label="Note">
-                                    <textarea
-                                        value={form.note}
-                                        onChange={(e) =>
-                                            setField("note", e.target.value)
-                                        }
-                                        className={inputClass}
-                                        rows={4}
-                                        placeholder="Optional note..."
-                                    />
-                                </Field>
-                                <div className="rounded-xl bg-slate-50 p-4 text-sm ring-1 ring-slate-200">
-                                    <div className="flex justify-between">
-                                        <span className="text-slate-500">
-                                            Subtotal
-                                        </span>
-                                        <span>{money(totals.subtotal)}</span>
+
+                            <div>
+                                <div className="mb-4 flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                    <div>
+                                        <h2 className="text-lg font-semibold text-slate-900">
+                                            Products
+                                        </h2>
+                                        <p className="text-sm text-slate-500">
+                                            Click a product to add it to cart.
+                                        </p>
                                     </div>
-                                    <div className="flex justify-between">
-                                        <span className="text-slate-500">
-                                            Discount
-                                        </span>
-                                        <span>-{money(totals.discount)}</span>
-                                    </div>
-                                    <div className="flex justify-between">
-                                        <span className="text-slate-500">
-                                            VAT (Included)
-                                        </span>
-                                        <span>{money(totals.vat)}</span>
-                                    </div>
-                                    <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
-                                        <span>Grand Total</span>
-                                        <span>{money(totals.total)}</span>
-                                    </div>
-                                    <div className="flex justify-between text-emerald-700">
-                                        <span>Paid</span>
-                                        <span>{money(paidValue)}</span>
-                                    </div>
-                                    <div className="flex justify-between text-amber-700">
-                                        <span>Change</span>
-                                        <span>{money(changeAmount)}</span>
+                                    <div className="relative w-full sm:w-72">
+                                        <FiSearch className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <input
+                                            value={productSearch}
+                                            onChange={(e) =>
+                                                setProductSearch(e.target.value)
+                                            }
+                                            placeholder="Search product / SKU..."
+                                            className={`${inputClass} pl-9`}
+                                        />
                                     </div>
                                 </div>
-                            </div>
-                            <div className="mt-4 flex flex-wrap justify-end gap-2">
-                                <button
-                                    type="button"
-                                    onClick={resetSale}
-                                    className={secondaryButton}
-                                >
-                                    <FiDelete className="h-4 w-4" /> Clear
-                                </button>
-                                <button
-                                    type="button"
-                                    disabled={cannotSave}
-                                    onClick={() =>
-                                        submit(() => saveSale(false))
-                                    }
-                                    className={secondaryButton}
-                                >
-                                    <FiSave className="h-4 w-4" />{" "}
-                                    {isSaving ? "Saving…" : "Sell"}
-                                </button>
-                                <button
-                                    type="button"
-                                    disabled={cannotSave}
-                                    onClick={() => submit(() => saveSale(true))}
-                                    className={primaryButton}
-                                >
-                                    <FiPrinter className="h-4 w-4" />{" "}
-                                    {isSaving
-                                        ? "Saving…"
-                                        : "Print Invoice & Sell"}
-                                </button>
+                                {productError && (
+                                    <div className="mb-3 shrink-0 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                                        {productError}
+                                    </div>
+                                )}
+                                {cartShopMismatch && (
+                                    <div className="mb-3 shrink-0 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
+                                        Cart contains products from different
+                                        shops. A sale can include one
+                                        shop&apos;s products only.
+                                    </div>
+                                )}
+                                {!cartShopMismatch &&
+                                    items.find((i) => i.on_behalf_of) && (
+                                        <div className="mb-3 shrink-0 rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-700">
+                                            Transferred products: this sale will
+                                            be recorded for{" "}
+                                            {
+                                                items.find(
+                                                    (i) => i.on_behalf_of,
+                                                ).on_behalf_of
+                                            }
+                                            , and its stock is reduced there.
+                                        </div>
+                                    )}
+                                {isLoadingProducts ? (
+                                    <div className="flex flex-1 items-center justify-center text-sm text-slate-500">
+                                        Loading products…
+                                    </div>
+                                ) : (
+                                    <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-auto pr-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-2">
+                                        {filteredProducts.map((product) => (
+                                            <ProductCard
+                                                key={product.id}
+                                                product={product}
+                                                onAdd={addProduct}
+                                            />
+                                        ))}
+                                        {filteredProducts.length === 0 && (
+                                            <div className="col-span-full py-16 text-center text-sm text-slate-500">
+                                                No products found.
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </section>
                     <section className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 xl:col-span-3">
-                        <div className="mb-4 flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <h2 className="text-lg font-semibold text-slate-900">
-                                    Products
-                                </h2>
-                                <p className="text-sm text-slate-500">
-                                    Click a product to add it to cart.
-                                </p>
-                            </div>
-                            <div className="relative w-full sm:w-72">
-                                <FiSearch className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                                <input
-                                    value={productSearch}
-                                    onChange={(e) =>
-                                        setProductSearch(e.target.value)
-                                    }
-                                    placeholder="Search product / SKU..."
-                                    className={`${inputClass} pl-9`}
-                                />
+                        <div>
+                            <form
+                                onSubmit={addByBarcode}
+                                className="mb-4 flex gap-2"
+                            >
+                                <div className="relative flex-1">
+                                    <BsUpcScan className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <input
+                                        ref={barcodeRef}
+                                        value={barcode}
+                                        onChange={(e) =>
+                                            setBarcode(e.target.value)
+                                        }
+                                        placeholder="Scan barcode / enter SKU and press Enter"
+                                        className={`${inputClass} pl-9`}
+                                        disabled={isLoadingProducts}
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    className={primaryButton}
+                                    disabled={isLoadingProducts}
+                                >
+                                    <FiPlus className="h-4 w-4" /> Add
+                                </button>
+                            </form>
+                        </div>
+                        <div className="overflow-hidden rounded-xl border border-slate-200">
+                            <div className="max-h-[min(36vh,360px)] overflow-auto">
+                                <table className="min-w-full text-sm">
+                                    <thead className="sticky top-0 bg-slate-50 text-left text-slate-600">
+                                        <tr>
+                                            <th className="px-3 py-2">
+                                                Product
+                                            </th>
+                                            <th className="px-3 py-2 w-20">
+                                                Qty
+                                            </th>
+                                            <th className="px-3 py-2 w-24">
+                                                Price
+                                            </th>
+                                            <th className="px-3 py-2 w-24">
+                                                Disc %
+                                            </th>
+                                            <th className="px-3 py-2 w-24 text-right">
+                                                Total
+                                            </th>
+                                            <th className="px-3 py-2 w-10"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100">
+                                        {items.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={6}
+                                                    className="px-3 py-10 text-center text-slate-400"
+                                                >
+                                                    Scan barcode or click a
+                                                    product to add it.
+                                                </td>
+                                            </tr>
+                                        )}
+                                        {items.map((item) => {
+                                            const row = calculate(item);
+                                            const over =
+                                                Number(item.quantity) >
+                                                Number(item.stock);
+                                            const remaining =
+                                                Number(item.stock) -
+                                                Number(item.quantity);
+                                            const alert =
+                                                Number(item.stock_alert) || 0;
+                                            const lowAfterSale =
+                                                !over &&
+                                                alert > 0 &&
+                                                remaining <= alert;
+                                            const lowNow =
+                                                !lowAfterSale &&
+                                                isLowStock(item);
+                                            return (
+                                                <tr
+                                                    key={item.key}
+                                                    className={
+                                                        over
+                                                            ? "bg-rose-50/40"
+                                                            : lowAfterSale ||
+                                                                lowNow
+                                                              ? "bg-amber-50/40"
+                                                              : ""
+                                                    }
+                                                >
+                                                    <td className="px-3 py-2">
+                                                        <div className="font-medium text-slate-900">
+                                                            {item.product_name}
+                                                        </div>
+                                                        <div className="text-xs text-slate-500">
+                                                            {item.product_sku} ·
+                                                            Stock {item.stock}
+                                                        </div>
+                                                        {(lowAfterSale ||
+                                                            lowNow) && (
+                                                            <div className="mt-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+                                                                <FiAlertTriangle className="h-3 w-3" />
+                                                                {lowAfterSale
+                                                                    ? `After sale: ${remaining} left (alert ${alert})`
+                                                                    : `Low stock · Alert ${alert}`}
+                                                            </div>
+                                                        )}
+                                                    </td>
+                                                    <td className="px-3 py-2">
+                                                        <input
+                                                            type="number"
+                                                            min="1"
+                                                            max={item.stock}
+                                                            value={
+                                                                item.quantity
+                                                            }
+                                                            onChange={(e) =>
+                                                                updateItem(
+                                                                    item.key,
+                                                                    {
+                                                                        quantity:
+                                                                            e
+                                                                                .target
+                                                                                .value,
+                                                                    },
+                                                                )
+                                                            }
+                                                            className={`${inputClass} ${over ? "border-rose-400" : ""}`}
+                                                        />
+                                                    </td>
+                                                    <td className="px-3 py-2">
+                                                        <input
+                                                            type="number"
+                                                            min="0"
+                                                            step="0.01"
+                                                            value={
+                                                                item.unit_price
+                                                            }
+                                                            onChange={(e) =>
+                                                                updateItem(
+                                                                    item.key,
+                                                                    {
+                                                                        unit_price:
+                                                                            e
+                                                                                .target
+                                                                                .value,
+                                                                    },
+                                                                )
+                                                            }
+                                                            className={
+                                                                inputClass
+                                                            }
+                                                        />
+                                                    </td>
+                                                    <td className="px-3 py-2">
+                                                        <input
+                                                            type="number"
+                                                            min="0"
+                                                            max="100"
+                                                            step="0.01"
+                                                            value={
+                                                                item.discount
+                                                            }
+                                                            onChange={(e) =>
+                                                                updateItem(
+                                                                    item.key,
+                                                                    {
+                                                                        discount:
+                                                                            e
+                                                                                .target
+                                                                                .value,
+                                                                    },
+                                                                )
+                                                            }
+                                                            className={
+                                                                inputClass
+                                                            }
+                                                        />
+                                                    </td>
+                                                    <td className="px-3 py-2 text-right font-medium">
+                                                        {money(row.total)}
+                                                    </td>
+                                                    <td className="px-3 py-2">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                removeItem(
+                                                                    item.key,
+                                                                )
+                                                            }
+                                                            className="text-slate-400 hover:text-rose-600"
+                                                        >
+                                                            <FiTrash2 className="h-4 w-4" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
-                        {productError && (
-                            <div className="mb-3 shrink-0 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
-                                {productError}
-                            </div>
+                        {hasStockError && (
+                            <p className="mt-2 text-sm text-rose-600">
+                                Check quantities: item quantity must be within
+                                available stock.
+                            </p>
                         )}
-                        {cartShopMismatch && (
-                            <div className="mb-3 shrink-0 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
-                                Cart contains products from different shops. A
-                                sale can include one shop&apos;s products only.
+                        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_260px]">
+                            <Field label="Note">
+                                <textarea
+                                    value={form.note}
+                                    onChange={(e) =>
+                                        setField("note", e.target.value)
+                                    }
+                                    className={inputClass}
+                                    rows={4}
+                                    placeholder="Optional note..."
+                                />
+                            </Field>
+                            <div className="rounded-xl bg-slate-50 p-4 text-sm ring-1 ring-slate-200">
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500">
+                                        Subtotal
+                                    </span>
+                                    <span>{money(totals.subtotal)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500">
+                                        Discount
+                                    </span>
+                                    <span>-{money(totals.discount)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-slate-500">
+                                        VAT (Included)
+                                    </span>
+                                    <span>{money(totals.vat)}</span>
+                                </div>
+                                <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
+                                    <span>Grand Total</span>
+                                    <span>{money(totals.total)}</span>
+                                </div>
+                                <div className="flex justify-between text-emerald-700">
+                                    <span>Paid</span>
+                                    <span>{money(paidValue)}</span>
+                                </div>
+                                <div className="flex justify-between text-amber-700">
+                                    <span>Change</span>
+                                    <span>{money(changeAmount)}</span>
+                                </div>
                             </div>
-                        )}
-                        {!cartShopMismatch && items.find((i) => i.on_behalf_of) && (
-                            <div className="mb-3 shrink-0 rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-700">
-                                Transferred products: this sale will be recorded
-                                for {items.find((i) => i.on_behalf_of).on_behalf_of}, and
-                                its stock is reduced there.
-                            </div>
-                        )}
-                        {isLoadingProducts ? (
-                            <div className="flex flex-1 items-center justify-center text-sm text-slate-500">
-                                Loading products…
-                            </div>
-                        ) : (
-                            <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-auto pr-1 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
-                                {filteredProducts.map((product) => (
-                                    <ProductCard
-                                        key={product.id}
-                                        product={product}
-                                        onAdd={addProduct}
-                                    />
-                                ))}
-                                {filteredProducts.length === 0 && (
-                                    <div className="col-span-full py-16 text-center text-sm text-slate-500">
-                                        No products found.
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                        </div>
+                        <div className="mt-4 flex flex-wrap justify-end gap-2">
+                            <button
+                                type="button"
+                                onClick={resetSale}
+                                className={secondaryButton}
+                            >
+                                <FiDelete className="h-4 w-4" /> Clear
+                            </button>
+                            <button
+                                type="button"
+                                disabled={cannotSave}
+                                onClick={() => submit(() => saveSale(false))}
+                                className={secondaryButton}
+                            >
+                                <FiSave className="h-4 w-4" />{" "}
+                                {isSaving ? "Saving…" : "Sell"}
+                            </button>
+                            <button
+                                type="button"
+                                disabled={cannotSave}
+                                onClick={() => submit(() => saveSale(true))}
+                                className={primaryButton}
+                            >
+                                <FiPrinter className="h-4 w-4" />{" "}
+                                {isSaving ? "Saving…" : "Print Invoice & Sell"}
+                            </button>
+                        </div>
                     </section>
                 </div>
             </div>
