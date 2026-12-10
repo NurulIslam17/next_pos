@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FiRefreshCw } from 'react-icons/fi';
 import { api } from '../api';
+import { PERIODS, periodRange } from '../dateRange';
 import { DetailPanels, OverviewPanels, SummaryCards } from '../components/ShopSummary';
-import { ErrorBanner, inputClass, PageHeader, secondaryButton } from '../components/ui';
+import { dangerButton, DateInput, ErrorBanner, inputClass, PageHeader, secondaryButton } from '../components/ui';
 
 export default function ShopMonitor() {
     const [shops, setShops] = useState([]);
     const [shopId, setShopId] = useState('');
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
+    const [period, setPeriod] = useState('');
     const [data, setData] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [isLoadingShops, setIsLoadingShops] = useState(true);
@@ -63,8 +65,27 @@ export default function ShopMonitor() {
     }, [shopId, load]);
 
     const clearDates = () => {
+        setPeriod('');
         setDateFrom('');
         setDateTo('');
+    };
+
+    const changePeriod = (value) => {
+        setPeriod(value);
+        const range = periodRange(value);
+
+        if (range) {
+            setDateFrom(range.from);
+            setDateTo(range.to);
+        } else if (value === '') {
+            setDateFrom('');
+            setDateTo('');
+        }
+    };
+
+    const changeDate = (setter) => (event) => {
+        setter(event.target.value);
+        setPeriod('custom');
     };
 
     if (isLoadingShops) {
@@ -115,15 +136,23 @@ export default function ShopMonitor() {
                     </select>
                 </label>
                 <label className="w-40">
+                    <span className="mb-1 block text-xs font-medium text-slate-500">Period</span>
+                    <select value={period} onChange={(event) => changePeriod(event.target.value)} className={inputClass}>
+                        {PERIODS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                    </select>
+                </label>
+                <label className="w-40">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Date from</span>
-                    <input type="date" value={dateFrom} max={dateTo || undefined} onChange={(event) => setDateFrom(event.target.value)} className={inputClass} />
+                    <DateInput value={dateFrom} max={dateTo || undefined} onChange={changeDate(setDateFrom)} className={inputClass} />
                 </label>
                 <label className="w-40">
                     <span className="mb-1 block text-xs font-medium text-slate-500">Date to</span>
-                    <input type="date" value={dateTo} min={dateFrom || undefined} onChange={(event) => setDateTo(event.target.value)} className={inputClass} />
+                    <DateInput value={dateTo} min={dateFrom || undefined} onChange={changeDate(setDateTo)} className={inputClass} />
                 </label>
                 {dateFrom || dateTo ? (
-                    <button type="button" onClick={clearDates} className={secondaryButton}>Clear dates</button>
+                    <button type="button" onClick={clearDates} className={dangerButton}>
+                        Clear Dates
+                    </button>
                 ) : null}
                 <p className="w-full text-xs text-slate-400">The date range filters purchase and sales figures; inventory figures show current stock.</p>
             </div>
