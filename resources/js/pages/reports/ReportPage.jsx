@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { FiChevronLeft, FiChevronRight, FiDownload, FiRefreshCw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../../api';
 import { useAuth } from '../../auth';
-import { DateInput, ErrorBanner, inputClass, PageHeader, secondaryButton, Table, useList } from '../../components/ui';
+import { PERIODS, periodRange } from '../../dateRange';
+import { dangerButton, DateInput, ErrorBanner, inputClass, PageHeader, secondaryButton, Table, useList } from '../../components/ui';
 
 export const money = (value) => Number(value ?? 0).toFixed(2);
 export const number = (value) => Number(value ?? 0).toLocaleString();
@@ -14,6 +15,8 @@ const initialValues = (filters, managerShopId) =>
             filter.key === 'shop_id' && managerShopId ? managerShopId : filter.default ?? '',
         ])
     );
+
+const withoutPeriod = ({ period, ...rest }) => rest;
 
 export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, filters, columns, cards, renderRow, emptyText }) {
     const { user, can } = useAuth();
@@ -59,7 +62,7 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
     const params = useMemo(() => {
         const values = {};
         Object.entries(applied).forEach(([key, value]) => {
-            if (value !== '' && value !== null && value !== undefined) {
+            if (key !== 'period' && value !== '' && value !== null && value !== undefined) {
                 values[key] = value;
             }
         });
@@ -96,10 +99,23 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
     }, [draft, resolvedFilters]);
 
     const updateFilter = (filter, value) => {
-        setDraft((current) => ({ ...current, [filter.key]: value }));
+        let changes = { [filter.key]: value };
+
+        if (filter.type === 'period') {
+            const range = periodRange(value);
+            if (range) {
+                changes = { ...changes, date_from: range.from, date_to: range.to };
+            } else if (value === '') {
+                changes = { ...changes, date_from: '', date_to: '' };
+            }
+        } else if (filter.type === 'date' && resolvedFilters.some((other) => other.type === 'period')) {
+            changes = { ...changes, period: 'custom' };
+        }
+
+        setDraft((current) => ({ ...current, ...changes }));
 
         if (filter.type !== 'search') {
-            setApplied((current) => ({ ...current, [filter.key]: value }));
+            setApplied((current) => ({ ...current, ...changes }));
             setPage(1);
         }
     };
@@ -115,7 +131,7 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
         setExportError('');
 
         try {
-            const blob = await api(exportEndpoint, { params: applied, responseType: 'blob' });
+            const blob = await api(exportEndpoint, { params: withoutPeriod(applied), responseType: 'blob' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'report';
@@ -161,7 +177,13 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
                     return (
                         <label key={filter.key} className={filter.className ?? 'w-44'}>
                             <span className="mb-1 block text-xs font-medium text-slate-500">{filter.label}</span>
-                            {filter.type === 'select' ? (
+                            {filter.type === 'period' ? (
+                                <select {...common}>
+                                    {PERIODS.map((option) => (
+                                        <option key={option.value} value={option.value}>{option.label}</option>
+                                    ))}
+                                </select>
+                            ) : filter.type === 'select' ? (
                                 <select {...common}>
                                     <option value="">{filter.allLabel ?? 'All'}</option>
                                     {filter.options.map((option) => (
@@ -182,7 +204,7 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
                     );
                 })}
                 {hasFilters && (
-                    <button type="button" onClick={clearFilters} className={secondaryButton}>
+                    <button type="button" onClick={clearFilters} className={dangerButton}>
                         <FiX className="h-4 w-4" /> Clear
                     </button>
                 )}
