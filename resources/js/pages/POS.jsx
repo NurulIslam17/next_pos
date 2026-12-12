@@ -37,13 +37,10 @@ const taka = (v) => `${money(v)} Tk`;
 const today = () => new Date().toISOString().slice(0, 10);
 const makeKey = () =>
     globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-const calculate = (item) => {
+const calculate = (item, discountPercent = 0) => {
     const base = round2(Number(item.quantity) * Number(item.unit_price));
-    const discountPercent = Math.min(
-        Math.max(Number(item.discount) || 0, 0),
-        100,
-    );
-    const discount = round2((base * discountPercent) / 100);
+    const pct = Math.min(Math.max(Number(discountPercent) || 0, 0), 100);
+    const discount = round2((base * pct) / 100);
     const net = round2(base - discount);
     const rate = Number(item.vat_rate) || 0;
     const vat = round2(net - net / (1 + rate / 100));
@@ -78,16 +75,15 @@ function writeReceipt(
     const t = receiptTypography(settings);
     const itemRows = (sale.items ?? [])
         .map((item) => {
-            const discount = Number(item.discount ?? 0);
             const vatRate = Number(item.vat_rate ?? 0);
             const vatType = item.vat_type ?? "included";
             const extra =
                 vatRate > 0 ? `VAT ${vatRate}% (${escapeHtml(vatType)})` : "";
-            return `<tr><td class="nm">${escapeHtml(item.product_name)}</td><td class="r">${item.quantity} X ${money(item.unit_price)}</td><td class="r">${Math.round((discount / (Number(item.quantity) * Number(item.unit_price) || 1)) * 10000) / 100}%</td><td class="r">${taka(item.line_total)}</td></tr>${extra ? `<tr><td colspan="4" class="ex">${extra}</td></tr>` : ""}`;
+            return `<tr><td class="nm">${escapeHtml(item.product_name)}</td><td class="r">${item.quantity} X ${money(item.unit_price)}</td><td class="r">${vatRate}%</td><td class="r">${taka(item.line_total)}</td></tr>${extra ? `<tr><td colspan="4" class="ex">${extra}</td></tr>` : ""}`;
         })
         .join("");
     printWindow.document.write(
-        `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>${t.page}*{box-sizing:border-box}body{width:auto;margin:0;${t.body};font-family:Arial,Helvetica,sans-serif;word-break:break-word;color:#000;text-rendering:geometricPrecision;-webkit-font-smoothing:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:${t.title};font-weight:800;margin:0;text-align:center}p{margin:0}.muted{color:#000}.center{text-align:center}.right{text-align:right}.line{border-top:1px solid #000;margin:2px 0}table{width:100%;border-collapse:collapse;table-layout:fixed}.q{width:28%}tr>:nth-child(2){padding-right:4px}.d{width:12%}.t{width:25%}.nm{width:35%;text-align:left;word-break:break-word}.r{text-align:right;white-space:nowrap;padding-left:1px;overflow:visible}.ex{font-size:${t.small};font-weight:800;padding-bottom:2px}th,td{padding:0;line-height:1.1;vertical-align:top}th{font-weight:800;text-align:left;font-size:${t.base};border-bottom:1px solid #000}.totals div{margin:0;display:flex;justify-content:space-between;gap:4px}.grand{font-size:${t.grand};font-weight:800;border-top:1px solid #000;margin-top:1px;padding-top:1px}.footer{margin-top:4px;text-align:center;font-size:${t.base}}@media print{body{width:auto;margin:0;${t.printBody}}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">Disc</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div><div><span>Discount</span><span>-${taka(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${taka(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${taka(sale.total)}</span></div><div><span>Paid</span><span>${taka(paidValue ?? sale.paid_amount)}</span></div><div><span>Change</span><span>${taka(changeAmount)}</span></div><div><span>Due</span><span>${taka(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">${escapeHtml(settings.footer_text ?? "")}</p></body></html>`,
+        `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${escapeHtml(sale.sale_no)}</title><style>${t.page}*{box-sizing:border-box}body{width:auto;margin:0;${t.body};font-family:Arial,Helvetica,sans-serif;word-break:break-word;color:#000;text-rendering:geometricPrecision;-webkit-font-smoothing:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:${t.title};font-weight:800;margin:0;text-align:center}p{margin:0}.muted{color:#000}.center{text-align:center}.right{text-align:right}.line{border-top:1px solid #000;margin:2px 0}table{width:100%;border-collapse:collapse;table-layout:fixed}.q{width:28%}tr>:nth-child(2){padding-right:4px}.d{width:12%}.t{width:25%}.nm{width:35%;text-align:left;word-break:break-word}.r{text-align:right;white-space:nowrap;padding-left:1px;overflow:visible}.ex{font-size:${t.small};font-weight:800;padding-bottom:2px}th,td{padding:0;line-height:1.1;vertical-align:top}th{font-weight:800;text-align:left;font-size:${t.base};border-bottom:1px solid #000}.totals div{margin:0;display:flex;justify-content:space-between;gap:4px}.grand{font-size:${t.grand};font-weight:800;border-top:1px solid #000;margin-top:1px;padding-top:1px}.footer{margin-top:4px;text-align:center;font-size:${t.base}}@media print{body{width:auto;margin:0;${t.printBody}}}</style></head><body><h1>${escapeHtml(sale.shop_name ?? "INVOICE")}</h1><p class="center muted">Sales Invoice</p><div class="line"></div><p>Invoice: ${escapeHtml(sale.sale_no)}</p><p>Date: ${escapeHtml(sale.sale_date)}</p>    <p>Customer: ${escapeHtml(sale.customer_name ?? "Walk-in Customer")}</p><p>Sold By: ${escapeHtml(sale.created_by_name ?? "-")}</p><p>Payment: ${escapeHtml(sale.payment_type_name ?? "-")}</p><div class="line"></div><table><thead><tr><th class="nm">Item</th><th class="r q">Qty X Price</th><th class="r d">VAT%</th><th class="r t">Total</th></tr></thead><tbody>${itemRows}</tbody></table><div class="line"></div><div class="totals"><div><span>Subtotal</span><span>${taka(sale.subtotal)}</span></div><div><span>Discount</span><span>-${taka(sale.discount)}</span></div><div><span>VAT (Included)</span><span>${taka(sale.vat)}</span></div><div class="grand"><span>Grand Total</span><span>${taka(sale.total)}</span></div><div><span>Paid</span><span>${taka(paidValue ?? sale.paid_amount)}</span></div><div><span>Change</span><span>${taka(changeAmount)}</span></div><div><span>Due</span><span>${taka(sale.due_amount)}</span></div></div>    ${printedBy ? `<p class="center muted">Printed By: ${escapeHtml(printedBy)}</p>` : ""}<p class="footer">${escapeHtml(settings.footer_text ?? "")}</p></body></html>`,
     );
     printWindow.document.close();
     printWindow.focus();
@@ -174,6 +170,7 @@ export default function POS() {
         payment_type_id: "",
         reference_no: "",
         note: "",
+        discount_percent: "",
     });
     const posSettings = usePosSettings(form.shop_id);
     const [paidAmount, setPaidAmount] = useState("");
@@ -266,14 +263,18 @@ export default function POS() {
               );
         return filtered.slice(0, 50);
     }, [products, productSearch]);
+    const discountPercent = Math.min(
+        Math.max(Number(form.discount_percent) || 0, 0),
+        100,
+    );
     const totals = useMemo(() => {
-        const rows = items.map(calculate);
+        const rows = items.map((item) => calculate(item, discountPercent));
         const subtotal = round2(rows.reduce((s, r) => s + r.base, 0));
         const discount = round2(rows.reduce((s, r) => s + r.discount, 0));
         const vat = round2(rows.reduce((s, r) => s + r.vat, 0));
         const total = round2(subtotal - discount);
         return { subtotal, discount, vat, total };
-    }, [items]);
+    }, [items, discountPercent]);
     const paidValue =
         paidAmount === "" ? totals.total : round2(Number(paidAmount) || 0);
     const changeAmount = round2(Math.max(paidValue - totals.total, 0));
@@ -321,7 +322,6 @@ export default function POS() {
                     quantity: 1,
                     unit_price: Number(product.price ?? 0),
                     vat_rate: Number(product.vat ?? 0),
-                    discount: 0,
                 },
             ];
         });
@@ -400,6 +400,7 @@ export default function POS() {
             payment_type_id: cashPaymentTypeId,
             reference_no: "",
             note: "",
+            discount_percent: "",
         }));
         setPaidAmount("");
         barcodeRef.current?.focus();
@@ -409,21 +410,22 @@ export default function POS() {
             ? window.open("", "_blank", "width=420,height=720")
             : null;
         let response;
+        const { discount_percent: _discountPercent, ...saleForm } = form;
         try {
             response = await api("/sales", {
                 method: "POST",
                 body: {
-                    ...form,
-                    customer_id: form.customer_id || null,
-                    shop_id: form.shop_id || null,
-                    payment_type_id: form.payment_type_id || null,
+                    ...saleForm,
+                    customer_id: saleForm.customer_id || null,
+                    shop_id: saleForm.shop_id || null,
+                    payment_type_id: saleForm.payment_type_id || null,
                     paid_amount: Math.min(paidValue, totals.total),
                     items: items.map(({ key: _k, stock: _s, ...item }) => ({
                         ...item,
                         quantity: Number(item.quantity),
                         unit_price: Number(item.unit_price),
                         vat_rate: Number(item.vat_rate),
-                        discount: calculate(item).discount,
+                        discount: calculate(item, discountPercent).discount,
                     })),
                 },
             });
@@ -750,8 +752,8 @@ export default function POS() {
                                             <th className="px-3 py-2 w-24">
                                                 Price
                                             </th>
-                                            <th className="px-3 py-2 w-24">
-                                                Disc %
+                                            <th className="px-3 py-2 w-20">
+                                                VAT (%)
                                             </th>
                                             <th className="px-3 py-2 w-24 text-right">
                                                 Total
@@ -864,30 +866,8 @@ export default function POS() {
                                                             }
                                                         />
                                                     </td>
-                                                    <td className="px-3 py-2">
-                                                        <input
-                                                            type="number"
-                                                            min="0"
-                                                            max="100"
-                                                            step="0.01"
-                                                            value={
-                                                                item.discount
-                                                            }
-                                                            onChange={(e) =>
-                                                                updateItem(
-                                                                    item.key,
-                                                                    {
-                                                                        discount:
-                                                                            e
-                                                                                .target
-                                                                                .value,
-                                                                    },
-                                                                )
-                                                            }
-                                                            className={
-                                                                inputClass
-                                                            }
-                                                        />
+                                                    <td className="px-3 py-2 text-sm text-slate-700">
+                                                        {Number(item.vat_rate || 0)}%
                                                     </td>
                                                     <td className="px-3 py-2 text-right font-medium">
                                                         {money(row.total)}
@@ -918,7 +898,7 @@ export default function POS() {
                                 available stock.
                             </p>
                         )}
-                        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_260px]">
+                        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_360px]">
                             <Field label="Note">
                                 <textarea
                                     value={form.note}
@@ -937,11 +917,27 @@ export default function POS() {
                                     </span>
                                     <span>{money(totals.subtotal)}</span>
                                 </div>
-                                <div className="flex justify-between">
+                                <div className="flex items-center justify-between gap-3">
                                     <span className="text-slate-500">
-                                        Discount
+                                        Disc (%)
                                     </span>
-                                    <span>-{money(totals.discount)}</span>
+                                    <div className="flex items-center gap-2">
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            max="100"
+                                            step="0.01"
+                                            value={form.discount_percent}
+                                            onChange={(e) =>
+                                                setField("discount_percent", e.target.value)
+                                            }
+                                            className={`${inputClass} w-24 py-1 text-right`}
+                                            placeholder="0"
+                                        />
+                                        <span className="w-20 text-right text-slate-700">
+                                            -{money(totals.discount)}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-slate-500">

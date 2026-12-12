@@ -18,7 +18,7 @@ const initialValues = (filters, managerShopId) =>
 
 const withoutPeriod = ({ period, ...rest }) => rest;
 
-export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, filters, columns, cards, renderRow, emptyText }) {
+export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, exportFormat = 'csv', filters, columns, cards, renderRow, emptyText }) {
     const { user, can } = useAuth();
     const isManager = user?.role === 'manager' || user?.roles?.includes('manager');
     const managerShopId = user?.shop_id ?? '';
@@ -136,7 +136,7 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
             const link = document.createElement('a');
             const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'report';
             link.href = url;
-            link.download = blob.filename ?? `${slug}.csv`;
+            link.download = blob.filename ?? `${slug}.${exportFormat}`;
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -160,7 +160,7 @@ export default function ReportPage({ title, subtitle, endpoint, exportEndpoint, 
                 </button>
                 {exportEndpoint && (
                     <button type="button" onClick={exportReport} disabled={isExporting} className={secondaryButton}>
-                        <FiDownload className="h-4 w-4" /> {isExporting ? 'Preparing…' : 'Export CSV'}
+                        <FiDownload className="h-4 w-4" /> {isExporting ? 'Preparing…' : `Export ${exportFormat.toUpperCase()}`}
                     </button>
                 )}
             </PageHeader>
