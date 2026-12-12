@@ -66,6 +66,7 @@ export default function RegistrarReport() {
             subtitle="Purchases, sales, and returns in chronological order"
             endpoint="/reports/registrar"
             exportEndpoint="/reports/registrar/export"
+            exportFormat="xlsx"
             filters={filters}
             columns={columns}
             cards={cards}

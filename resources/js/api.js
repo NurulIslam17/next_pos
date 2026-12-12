@@ -24,7 +24,7 @@ export async function api(path, { method = 'GET', body, params, responseType } =
     const response = await fetch(`${BASE}${path}${query}`, {
         method,
         headers: {
-            Accept: responseType === 'blob' ? 'application/pdf' : 'application/json',
+            Accept: responseType === 'blob' ? '*/*' : 'application/json',
             ...(body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
             ...(tokenStore.get() ? { Authorization: `Bearer ${tokenStore.get()}` } : {}),
         },

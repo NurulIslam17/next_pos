@@ -69,6 +69,7 @@ export default function SalesReport() {
             subtitle="Sales performance by date, customer, and status"
             endpoint="/reports/sales"
             exportEndpoint="/reports/sales/export"
+            exportFormat="xlsx"
             filters={filters}
             columns={columns}
             cards={cards}

@@ -116,7 +116,11 @@ class ReportExportService
         'registrar' => RegistrarReportResource::class,
     ];
 
-    public function __construct(protected ReportService $reports) {}
+    public function __construct(
+        protected ReportService $reports,
+        protected SalesReportXlsxExporter $salesXlsxExporter,
+        protected TableXlsxExporter $tableXlsxExporter,
+    ) {}
 
     public function csv(string $report, array $filters): string
     {
@@ -125,11 +129,6 @@ class ReportExportService
         }
 
         $rows = $this->reports->rows($report, $filters);
-
-        if ($report === 'sales') {
-            return $this->salesCsv($rows, $filters);
-        }
-
         $columns = self::COLUMNS[$report];
 
         $handle = fopen('php://temp', 'w+');
@@ -157,6 +156,76 @@ class ReportExportService
         fclose($handle);
 
         return $content === false ? '' : $content;
+    }
+
+    public function salesXlsx(array $filters): string
+    {
+        $rows = $this->reports->rows('sales', $filters);
+
+        return $this->salesXlsxExporter->export($rows, $filters);
+    }
+
+    public function registrarXlsx(array $filters): string
+    {
+        $rows = $this->reports->rows('registrar', $filters);
+        $columns = self::COLUMNS['registrar'];
+
+        $dataRows = [];
+        foreach ($rows as $index => $row) {
+            $data = $this->resourceData('registrar', $row);
+            $line = [$index + 1];
+            foreach (array_values($columns) as $key) {
+                $line[] = $this->xlsxValue($key, $data[$key] ?? null);
+            }
+            $dataRows[] = $line;
+        }
+
+        $headers = array_merge(['SL'], array_keys($columns));
+        $footer = $this->registrarFooterRow($rows);
+
+        return $this->tableXlsxExporter->export('Registrar Report', $headers, $dataRows, $footer);
+    }
+
+    private function registrarFooterRow(Collection $rows): array
+    {
+        $sum = fn (string $key): float => round((float) $rows->sum($key), 2);
+
+        return [
+            '',
+            'Total',
+            '',
+            '',
+            '',
+            '',
+            (int) $rows->sum('item_count'),
+            $sum('subtotal'),
+            $sum('discount'),
+            $sum('vat'),
+            $sum('total'),
+            $sum('paid_amount'),
+            $sum('due_amount'),
+            '',
+            $sum('net_amount'),
+        ];
+    }
+
+    private function xlsxValue(string $key, mixed $value): mixed
+    {
+        if ($value === null || $value === '') {
+            return '';
+        }
+
+        $numericKeys = ['item_count', 'subtotal', 'discount', 'vat', 'total', 'paid_amount', 'due_amount', 'net_amount'];
+        if (in_array($key, $numericKeys, true)) {
+            $n = (float) $value;
+            if (fmod($n, 1.0) === 0.0 && $key === 'item_count') {
+                return (int) $n;
+            }
+
+            return round($n, 2);
+        }
+
+        return (string) $value;
     }
 
     private function totalRow(Collection $rows, array $fields, array $columns): array

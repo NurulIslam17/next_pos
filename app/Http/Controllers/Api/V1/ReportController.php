@@ -139,9 +139,18 @@ class ReportController extends Controller
 
     public function exportSales(Request $request): StreamedResponse
     {
-        return $this->streamCsv('sales', $this->validateFilters($request, [
+        $filters = $this->validateFilters($request, [
             'status' => ['nullable', Rule::in(['all', 'completed', 'returned'])],
-        ]));
+        ]);
+
+        $content = $this->exporter->salesXlsx($filters);
+        $name = $this->exportFilename('sales', $filters, 'xlsx');
+
+        return response()->streamDownload(function () use ($content): void {
+            echo $content;
+        }, $name, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
     }
 
     public function exportSalesReturns(Request $request): StreamedResponse
@@ -151,7 +160,15 @@ class ReportController extends Controller
 
     public function exportRegistrar(Request $request): StreamedResponse
     {
-        return $this->streamCsv('registrar', $this->validateFilters($request));
+        $filters = $this->validateFilters($request);
+        $content = $this->exporter->registrarXlsx($filters);
+        $name = $this->exportFilename('registrar', $filters, 'xlsx');
+
+        return response()->streamDownload(function () use ($content): void {
+            echo $content;
+        }, $name, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
     }
 
     private function streamCsv(string $report, array $filters): StreamedResponse
@@ -160,12 +177,12 @@ class ReportController extends Controller
 
         return response()->streamDownload(function () use ($content): void {
             echo $content;
-        }, $this->exportFilename($report, $filters), [
+        }, $this->exportFilename($report, $filters, 'csv'), [
             'Content-Type' => 'text/csv; charset=utf-8',
         ]);
     }
 
-    private function exportFilename(string $report, array $filters): string
+    private function exportFilename(string $report, array $filters, string $extension = 'csv'): string
     {
         $parts = [$report, 'report', 'exported-'.now()->toDateString()];
 
@@ -177,7 +194,7 @@ class ReportController extends Controller
             $parts[] = 'to-'.$filters['date_to'];
         }
 
-        return implode('-', $parts).'.csv';
+        return implode('-', $parts).'.'.$extension;
     }
 
     private function validateFilters(Request $request, array $rules = []): array

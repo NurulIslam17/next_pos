@@ -389,7 +389,7 @@ class ReportTest extends TestCase
         $this->assertStringContainsString('Total,,,,,150.00,,0.00,150.00,150.00,,3', $content);
     }
 
-    public function test_exports_sales_report_csv(): void
+    public function test_exports_sales_report_xlsx(): void
     {
         $user = $this->userWithPermission();
         $shop = $this->shop('CSV', 'CSV Shop');
@@ -412,18 +412,28 @@ class ReportTest extends TestCase
 
         $response->assertOk()
             ->assertStreamed()
-            ->assertHeader('Content-Type', 'text/csv; charset=utf-8')
-            ->assertHeader('Content-Disposition', 'attachment; filename=sales-report-exported-'.now()->toDateString().'.csv');
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('Content-Disposition', 'attachment; filename=sales-report-exported-'.now()->toDateString().'.xlsx');
 
         $content = $response->streamedContent();
-        $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        $this->assertStringContainsString('Detailed Sale Report', $content);
-        $this->assertStringContainsString('SN,Date,"Invoice No",Customer,"Item Details"', $content);
-        $this->assertStringContainsString('"Purchase Price","Selling Price",Discount,Qty,VAT', $content);
-        $this->assertStringContainsString('(Serial)', $content);
-        $this->assertStringContainsString('CSV-ITEM-SKU', $content);
-        $this->assertStringContainsString('CSV-SAL', $content);
-        $this->assertStringContainsString(',,,,,Total,=SUM(G9:G9),=SUM(H9:H9),=SUM(I9:I9),=SUM(J9:J9),=SUM(K9:K9),=SUM(L9:L9),=SUM(M9:M9),=SUM(N9:N9),=SUM(O9:O9)', $content);
+        $tmp = tempnam(sys_get_temp_dir(), 'xlsx_');
+        file_put_contents($tmp, $content);
+
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($tmp) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        @unlink($tmp);
+
+        $this->assertIsString($sheet);
+        $this->assertStringContainsString('Detailed Sale Report', $sheet);
+        $this->assertStringContainsString('Item Details', $sheet);
+        $this->assertStringContainsString('Purchase Price', $sheet);
+        $this->assertStringContainsString('CSV-ITEM-SKU', $sheet);
+        $this->assertStringContainsString('CSV-SAL', $sheet);
+        $this->assertStringContainsString('mergeCell ref="A6:A8"', $sheet);
+        $this->assertStringContainsString('mergeCell ref="E6:K6"', $sheet);
+        $this->assertStringContainsString('SUM(G9:G9)', $sheet);
     }
 
     public function test_exports_sales_return_report_csv(): void
@@ -472,7 +482,7 @@ class ReportTest extends TestCase
         $this->assertSame('REG-RET', $response->json('data.0.reference_no'));
     }
 
-    public function test_exports_registrar_report_csv(): void
+    public function test_exports_registrar_report_xlsx(): void
     {
         $user = $this->userWithPermission();
         $shop = $this->shop('REG', 'Registrar Shop');
@@ -486,16 +496,29 @@ class ReportTest extends TestCase
 
         $response->assertOk()
             ->assertStreamed()
-            ->assertHeader('Content-Type', 'text/csv; charset=utf-8')
-            ->assertHeader('Content-Disposition', 'attachment; filename=registrar-report-exported-'.now()->toDateString().'-from-2026-11-01-to-2026-11-30.csv');
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('Content-Disposition', 'attachment; filename=registrar-report-exported-'.now()->toDateString().'-from-2026-11-01-to-2026-11-30.xlsx');
 
         $content = $response->streamedContent();
-        $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        $this->assertStringContainsString('Date,Type,"Reference No",Party,Shop,Items', $content);
-        $this->assertStringContainsString('REG-PUR', $content);
-        $this->assertStringContainsString('REG-SAL', $content);
-        $this->assertStringContainsString('REG-RET', $content);
-        $this->assertStringContainsString('Total,,,,,1,200.00,0.00,0.00,250.00,250.00,0.00,,-50.00', $content);
+        $tmp = tempnam(sys_get_temp_dir(), 'xlsx_');
+        file_put_contents($tmp, $content);
+
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($tmp) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $styles = $zip->getFromName('xl/styles.xml');
+        $zip->close();
+        @unlink($tmp);
+
+        $this->assertIsString($sheet);
+        $this->assertIsString($styles);
+        $this->assertStringContainsString('Registrar Report', $sheet);
+        $this->assertStringContainsString('REG-PUR', $sheet);
+        $this->assertStringContainsString('REG-SAL', $sheet);
+        $this->assertStringContainsString('REG-RET', $sheet);
+        $this->assertStringContainsString('Total', $sheet);
+        $this->assertStringContainsString('rgb="FF1F4E78"', $styles); // header color
+        $this->assertStringContainsString('rgb="FFD6DCE4"', $styles); // footer color
     }
 
     private function shop(string $code, string $name): Shop
