@@ -125,16 +125,34 @@ class ReportController extends Controller
 
     public function exportStocks(Request $request): StreamedResponse
     {
-        return $this->streamCsv('stocks', $this->validateFilters($request, [
+        $filters = $this->validateFilters($request, [
             'stock_status' => ['nullable', Rule::in(['all', 'in', 'low', 'out'])],
-        ]));
+        ]);
+
+        $content = $this->exporter->stocksXlsx($filters);
+        $name = $this->exportFilename('stocks', $filters, 'xlsx');
+
+        return response()->streamDownload(function () use ($content): void {
+            echo $content;
+        }, $name, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
     }
 
     public function exportPurchases(Request $request): StreamedResponse
     {
-        return $this->streamCsv('purchases', $this->validateFilters($request, [
+        $filters = $this->validateFilters($request, [
             'status' => ['nullable', Rule::in(['all', 'pending', 'approved'])],
-        ]));
+        ]);
+
+        $content = $this->exporter->purchasesXlsx($filters);
+        $name = $this->exportFilename('purchases', $filters, 'xlsx');
+
+        return response()->streamDownload(function () use ($content): void {
+            echo $content;
+        }, $name, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
     }
 
     public function exportSales(Request $request): StreamedResponse
@@ -155,7 +173,15 @@ class ReportController extends Controller
 
     public function exportSalesReturns(Request $request): StreamedResponse
     {
-        return $this->streamCsv('sales-returns', $this->validateFilters($request));
+        $filters = $this->validateFilters($request);
+        $content = $this->exporter->salesReturnsXlsx($filters);
+        $name = $this->exportFilename('sales-returns', $filters, 'xlsx');
+
+        return response()->streamDownload(function () use ($content): void {
+            echo $content;
+        }, $name, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
     }
 
     public function exportRegistrar(Request $request): StreamedResponse
@@ -168,17 +194,6 @@ class ReportController extends Controller
             echo $content;
         }, $name, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        ]);
-    }
-
-    private function streamCsv(string $report, array $filters): StreamedResponse
-    {
-        $content = $this->exporter->csv($report, $filters);
-
-        return response()->streamDownload(function () use ($content): void {
-            echo $content;
-        }, $this->exportFilename($report, $filters, 'csv'), [
-            'Content-Type' => 'text/csv; charset=utf-8',
         ]);
     }
 

@@ -127,7 +127,6 @@
         <tr><td>Total Expenses</td><td class="right">{{ $summary['expense_total'] }}</td></tr>
         <tr><td>Total Sales Returns</td><td class="right">{{ $summary['return_total'] }}</td></tr>
         <tr><td>Total Sales</td><td class="right">{{ $summary['sales_total'] }}</td></tr>
-        <tr class="total"><td>Net (Sales - Purchases - Expenses - Returns)</td><td class="right">{{ $summary['net_amount'] }}</td></tr>
     </table>
 </body>
 </html>

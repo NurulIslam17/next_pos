@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { FiArrowLeft, FiChevronLeft, FiChevronRight, FiEye, FiPlus, FiPrinter, FiRotateCcw, FiSearch, FiX } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiEye, FiPlus, FiPrinter, FiRotateCcw, FiSearch, FiX } from 'react-icons/fi';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { defaultPosSettings, fetchPosSettings, receiptTypography } from '../posSettings';
 import Modal from '../components/Modal';
-import SaleForm from '../components/SaleForm';
+import POS from './POS';
 import { Badge, ErrorBanner, inputClass, PageHeader, primaryButton, secondaryButton, Table, useList } from '../components/ui';
 
 const money = (value) => Number(value ?? 0).toFixed(2);
@@ -227,15 +227,11 @@ export default function Sales({ returnedOnly = false }) {
 
     if (isCreating) {
         return (
-            <div className="space-y-4">
-                <PageHeader title="New Sale" subtitle="Create a sale and reduce stock immediately">
-                    <button onClick={() => setIsCreating(false)} className={secondaryButton}>
-                        <FiArrowLeft className="h-4 w-4" /> Back
-                    </button>
-                </PageHeader>
-                <SaleForm
+            <div className="fixed inset-0 z-50">
+                <POS
+                    showHeader={false}
+                    onExit={() => setIsCreating(false)}
                     onSaved={() => { setIsCreating(false); reload(); }}
-                    onCancel={() => setIsCreating(false)}
                 />
             </div>
         );

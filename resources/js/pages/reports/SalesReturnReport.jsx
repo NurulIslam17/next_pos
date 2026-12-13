@@ -60,6 +60,7 @@ export default function SalesReturnReport() {
             subtitle="Returned sales and refunded amounts"
             endpoint="/reports/sales-returns"
             exportEndpoint="/reports/sales-returns/export"
+            exportFormat="xlsx"
             filters={filters}
             columns={columns}
             cards={cards}

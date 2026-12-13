@@ -11,7 +11,6 @@ use App\Models\Sale;
 use App\Models\SaleItem;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use InvalidArgumentException;
 
 class ReportExportService
 {
@@ -89,14 +88,6 @@ class ReportExportService
         ],
     ];
 
-    private const PURCHASE_TOTAL_FIELDS = [
-        'subtotal' => 'subtotal',
-        'vat' => 'vat',
-        'total' => 'total',
-        'paid_amount' => 'paid_amount',
-        'item_count' => 'items_count',
-    ];
-
     private const REGISTRAR_TOTAL_FIELDS = [
         'item_count' => 'item_count',
         'subtotal' => 'subtotal',
@@ -122,47 +113,76 @@ class ReportExportService
         protected TableXlsxExporter $tableXlsxExporter,
     ) {}
 
-    public function csv(string $report, array $filters): string
-    {
-        if (! isset(self::COLUMNS[$report], self::RESOURCES[$report])) {
-            throw new InvalidArgumentException("Unknown report: {$report}");
-        }
-
-        $rows = $this->reports->rows($report, $filters);
-        $columns = self::COLUMNS[$report];
-
-        $handle = fopen('php://temp', 'w+');
-        fwrite($handle, "\xEF\xBB\xBF");
-        fputcsv($handle, array_keys($columns));
-
-        foreach ($rows as $row) {
-            $data = $this->resourceData($report, $row);
-            fputcsv($handle, array_map(
-                fn (string $key): string => $this->csvValue($data[$key] ?? null),
-                array_values($columns)
-            ));
-        }
-
-        if ($report === 'purchases') {
-            fputcsv($handle, $this->totalRow($rows, self::PURCHASE_TOTAL_FIELDS, $columns));
-        }
-
-        if ($report === 'registrar') {
-            fputcsv($handle, $this->totalRow($rows, self::REGISTRAR_TOTAL_FIELDS, $columns));
-        }
-
-        rewind($handle);
-        $content = stream_get_contents($handle);
-        fclose($handle);
-
-        return $content === false ? '' : $content;
-    }
-
     public function salesXlsx(array $filters): string
     {
         $rows = $this->reports->rows('sales', $filters);
 
         return $this->salesXlsxExporter->export($rows, $filters);
+    }
+
+    public function purchasesXlsx(array $filters): string
+    {
+        return $this->tableXlsx('purchases', 'Purchase Report', 'Purchase No', [
+            'Subtotal' => 'subtotal',
+            'Discount' => 'discount',
+            'VAT' => 'vat',
+            'Total' => 'total',
+            'Paid' => 'paid_amount',
+            'Due' => 'due_amount',
+            'Items' => 'item_count',
+        ], $filters);
+    }
+
+    public function stocksXlsx(array $filters): string
+    {
+        return $this->tableXlsx('stocks', 'Stock Report', 'SKU', [
+            'Stock' => 'stock',
+            'Stock Value' => 'stock_value',
+        ], $filters);
+    }
+
+    public function salesReturnsXlsx(array $filters): string
+    {
+        return $this->tableXlsx('sales-returns', 'Sales Return Report', 'Sale No', [
+            'Items' => 'item_count',
+            'Total' => 'total',
+            'Refund' => 'refund_amount',
+        ], $filters);
+    }
+
+    /**
+     * A plain worksheet of a report's columns with a numbered first column and a totals row.
+     *
+     * @param  array<string, string>  $totals  header => resource key to sum in the last row
+     * @param  array<string, mixed>  $filters
+     */
+    private function tableXlsx(string $report, string $title, string $totalLabelHeader, array $totals, array $filters): string
+    {
+        $columns = self::COLUMNS[$report];
+        $records = $this->reports->rows($report, $filters)->map(fn ($row): array => $this->resourceData($report, $row));
+
+        $dataRows = [];
+        foreach ($records as $index => $data) {
+            $line = [$index + 1];
+            foreach (array_values($columns) as $key) {
+                $line[] = $this->xlsxValue($key, $data[$key] ?? null);
+            }
+            $dataRows[] = $line;
+        }
+
+        $headers = array_merge(['SL'], array_keys($columns));
+        $footer = [];
+        foreach ($headers as $header) {
+            $footer[] = match (true) {
+                $header === $totalLabelHeader => 'Total',
+                isset($totals[$header]) => in_array($totals[$header], ['item_count', 'stock'], true)
+                    ? (int) $records->sum($totals[$header])
+                    : round((float) $records->sum($totals[$header]), 2),
+                default => '',
+            };
+        }
+
+        return $this->tableXlsxExporter->export($title, $headers, $dataRows, $footer);
     }
 
     public function registrarXlsx(array $filters): string
@@ -215,7 +235,7 @@ class ReportExportService
             return '';
         }
 
-        $numericKeys = ['item_count', 'subtotal', 'discount', 'vat', 'total', 'paid_amount', 'due_amount', 'net_amount'];
+        $numericKeys = ['item_count', 'subtotal', 'discount', 'vat', 'total', 'paid_amount', 'due_amount', 'net_amount', 'refund_amount', 'cost_price', 'price', 'stock', 'stock_alert', 'stock_value'];
         if (in_array($key, $numericKeys, true)) {
             $n = (float) $value;
             if (fmod($n, 1.0) === 0.0 && $key === 'item_count') {

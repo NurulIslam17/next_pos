@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
+use App\Models\Product;
 use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -112,6 +114,39 @@ class ProductCreateTest extends TestCase
     }
 
     /** @return array<string, mixed> */
+    public function test_code_category_and_cost_price_are_locked_while_the_product_has_stock(): void
+    {
+        $shop = Shop::create(['name' => 'Dhaka', 'code' => 'DHK']);
+        $category = Category::factory()->create();
+        $otherCategory = Category::factory()->create();
+        $product = Product::create([
+            'created_by_shop_id' => $shop->id, 'name' => 'Stocked', 'sku' => 'STK-1', 'category_id' => $category->id,
+            'cost_price' => 50, 'price' => 100, 'stock' => 5, 'is_active' => true,
+        ]);
+        $admin = $this->superAdmin();
+
+        $this->actingAs($admin)->putJson("/api/v1/products/{$product->id}", ['sku' => 'STK-2', 'category_id' => $otherCategory->id, 'cost_price' => 60])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['sku', 'category_id', 'cost_price']);
+
+        $this->actingAs($admin)->putJson("/api/v1/products/{$product->id}", ['name' => 'Renamed', 'sku' => 'STK-1', 'category_id' => $category->id, 'cost_price' => 50.00, 'price' => 120])
+            ->assertOk()
+            ->assertJsonPath('data.name', 'Renamed')
+            ->assertJsonPath('data.price', '120.00');
+    }
+
+    public function test_code_category_and_cost_price_can_change_when_stock_is_zero(): void
+    {
+        $shop = Shop::create(['name' => 'Dhaka', 'code' => 'DHK']);
+        $otherCategory = Category::factory()->create();
+        $product = Product::create(['created_by_shop_id' => $shop->id, 'name' => 'Empty', 'sku' => 'EMP-1', 'cost_price' => 50, 'price' => 100, 'stock' => 0, 'is_active' => true]);
+
+        $this->actingAs($this->superAdmin())->putJson("/api/v1/products/{$product->id}", ['sku' => 'EMP-2', 'category_id' => $otherCategory->id, 'cost_price' => 60])
+            ->assertOk()
+            ->assertJsonPath('data.sku', 'EMP-2')
+            ->assertJsonPath('data.category_id', $otherCategory->id);
+    }
+
     private function payload(?int $shopId, string $name): array
     {
         return [

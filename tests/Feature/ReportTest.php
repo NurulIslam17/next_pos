@@ -343,7 +343,7 @@ class ReportTest extends TestCase
             ->assertJsonMissing(['sale_no' => 'SHB-RET']);
     }
 
-    public function test_exports_stock_report_csv(): void
+    public function test_exports_stock_report_xlsx(): void
     {
         $user = $this->userWithPermission();
         $shop = $this->shop('CSV', 'CSV Shop');
@@ -353,17 +353,27 @@ class ReportTest extends TestCase
 
         $response->assertOk()
             ->assertStreamed()
-            ->assertHeader('Content-Type', 'text/csv; charset=utf-8')
-            ->assertHeader('Content-Disposition', 'attachment; filename=stocks-report-exported-'.now()->toDateString().'.csv');
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('Content-Disposition', 'attachment; filename=stocks-report-exported-'.now()->toDateString().'.xlsx');
 
-        $content = $response->streamedContent();
-        $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        $this->assertStringContainsString('SKU,Product,Category,Shop', $content);
-        $this->assertStringContainsString('CSV-SKU', $content);
-        $this->assertStringContainsString('CSV Shop', $content);
+        $tmp = tempnam(sys_get_temp_dir(), 'xlsx_');
+        file_put_contents($tmp, $response->streamedContent());
+
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($tmp) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        @unlink($tmp);
+
+        $this->assertIsString($sheet);
+        $this->assertStringContainsString('Stock Report', $sheet);
+        $this->assertStringContainsString('Stock Value', $sheet);
+        $this->assertStringContainsString('CSV-SKU', $sheet);
+        $this->assertStringContainsString('CSV Shop', $sheet);
+        $this->assertStringContainsString('Total', $sheet);
     }
 
-    public function test_exports_purchase_report_csv(): void
+    public function test_exports_purchase_report_xlsx(): void
     {
         $user = $this->userWithPermission();
         $shop = $this->shop('CSV', 'CSV Shop');
@@ -376,17 +386,27 @@ class ReportTest extends TestCase
 
         $response->assertOk()
             ->assertStreamed()
-            ->assertHeader('Content-Type', 'text/csv; charset=utf-8')
-            ->assertHeader('Content-Disposition', 'attachment; filename=purchases-report-exported-'.now()->toDateString().'-from-2026-11-01-to-2026-11-30.csv');
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('Content-Disposition', 'attachment; filename=purchases-report-exported-'.now()->toDateString().'-from-2026-11-01-to-2026-11-30.xlsx');
 
-        $content = $response->streamedContent();
-        $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        $this->assertStringContainsString('"Purchase No",Date,Supplier,Shop', $content);
-        $this->assertStringNotContainsString('Status', $content);
-        $this->assertStringNotContainsString('Approved At', $content);
-        $this->assertStringContainsString('CSV-PUR', $content);
-        $this->assertStringContainsString('CSV Shop', $content);
-        $this->assertStringContainsString('Total,,,,,150.00,,0.00,150.00,150.00,,3', $content);
+        $tmp = tempnam(sys_get_temp_dir(), 'xlsx_');
+        file_put_contents($tmp, $response->streamedContent());
+
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($tmp) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        @unlink($tmp);
+
+        $this->assertIsString($sheet);
+        $this->assertStringContainsString('Purchase Report', $sheet);
+        $this->assertStringContainsString('Purchase No', $sheet);
+        $this->assertStringNotContainsString('Approved At', $sheet);
+        $this->assertStringContainsString('CSV-PUR', $sheet);
+        $this->assertStringContainsString('CSV-PUR-2', $sheet);
+        $this->assertStringContainsString('CSV Shop', $sheet);
+        $this->assertStringContainsString('Total', $sheet);
+        $this->assertStringContainsString('150', $sheet);
     }
 
     public function test_exports_sales_report_xlsx(): void
@@ -436,7 +456,7 @@ class ReportTest extends TestCase
         $this->assertStringContainsString('SUM(G9:G9)', $sheet);
     }
 
-    public function test_exports_sales_return_report_csv(): void
+    public function test_exports_sales_return_report_xlsx(): void
     {
         $user = $this->userWithPermission();
         $shop = $this->shop('CSV', 'CSV Shop');
@@ -446,14 +466,24 @@ class ReportTest extends TestCase
 
         $response->assertOk()
             ->assertStreamed()
-            ->assertHeader('Content-Type', 'text/csv; charset=utf-8')
-            ->assertHeader('Content-Disposition', 'attachment; filename=sales-returns-report-exported-'.now()->toDateString().'.csv');
+            ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('Content-Disposition', 'attachment; filename=sales-returns-report-exported-'.now()->toDateString().'.xlsx');
 
-        $content = $response->streamedContent();
-        $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        $this->assertStringContainsString('"Sale No","Sale Date","Returned At"', $content);
-        $this->assertStringContainsString('CSV-RET', $content);
-        $this->assertStringContainsString('CSV Shop', $content);
+        $tmp = tempnam(sys_get_temp_dir(), 'xlsx_');
+        file_put_contents($tmp, $response->streamedContent());
+
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($tmp) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        @unlink($tmp);
+
+        $this->assertIsString($sheet);
+        $this->assertStringContainsString('Sales Return Report', $sheet);
+        $this->assertStringContainsString('Returned At', $sheet);
+        $this->assertStringContainsString('CSV-RET', $sheet);
+        $this->assertStringContainsString('CSV Shop', $sheet);
+        $this->assertStringContainsString('Total', $sheet);
     }
 
     public function test_registrar_report_lists_purchases_sales_and_returns(): void
