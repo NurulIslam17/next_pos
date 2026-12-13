@@ -47,9 +47,9 @@ class LandingPage extends Model
             'eyebrow' => 'One workspace for every branch',
             'hero_title' => 'Run every shop from one place.',
             'hero_description' => 'Track sales, purchases, products and stock across all your branches from one fast, simple workspace.',
-            'primary_cta_label' => 'Sign in to POS',
+            'primary_cta_label' => 'POS-এ সাইন ইন করুন',
             'primary_cta_url' => '/login',
-            'secondary_cta_label' => 'Explore features',
+            'secondary_cta_label' => 'ফিচারসমূহ দেখুন',
             'features' => [
                 ['title' => 'Fast checkout', 'description' => 'Build baskets and print invoices in seconds.'],
                 ['title' => 'Live inventory', 'description' => 'See accurate stock levels for every shop.'],
