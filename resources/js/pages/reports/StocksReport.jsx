@@ -67,6 +67,7 @@ export default function StocksReport() {
             subtitle="Current inventory valuation and stock health"
             endpoint="/reports/stocks"
             exportEndpoint="/reports/stocks/export"
+            exportFormat="xlsx"
             filters={filters}
             columns={columns}
             cards={cards}

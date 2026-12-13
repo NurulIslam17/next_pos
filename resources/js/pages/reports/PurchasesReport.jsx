@@ -68,6 +68,7 @@ export default function PurchasesReport() {
             subtitle="Purchase orders by date, supplier, and approval status"
             endpoint="/reports/purchases"
             exportEndpoint="/reports/purchases/export"
+            exportFormat="xlsx"
             filters={filters}
             columns={columns}
             cards={cards}

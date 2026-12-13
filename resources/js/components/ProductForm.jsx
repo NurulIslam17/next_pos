@@ -61,6 +61,7 @@ export default function ProductForm({
     const [errors, setErrors] = useState({});
     const [message, setMessage] = useState("");
     const [isSaving, setIsSaving] = useState(false);
+    const isStockLocked = Boolean(product) && Number(product.stock) > 0;
     const [isSkuAuto, setIsSkuAuto] = useState(!product ? (draft?.isSkuAuto ?? true) : false);
 
     useEffect(() => {
@@ -253,7 +254,7 @@ export default function ProductForm({
                     </div>
                     <input
                         id="sku"
-                        className={`${inputClass} font-mono ${!product && isSkuAuto ? "cursor-not-allowed bg-slate-50 text-slate-600" : ""}`}
+                        className={`${inputClass} font-mono ${(!product && isSkuAuto) || isStockLocked ? "cursor-not-allowed bg-slate-50 text-slate-600" : ""}`}
                         value={form.sku}
                         onChange={set("sku")}
                         placeholder={
@@ -261,7 +262,7 @@ export default function ProductForm({
                                 ? "Generated on save"
                                 : "Enter SKU / Code"
                         }
-                        readOnly={!product && isSkuAuto}
+                        readOnly={(!product && isSkuAuto) || isStockLocked}
                         required={Boolean(product) || !isSkuAuto}
                         maxLength={15}
                     />
@@ -311,6 +312,7 @@ export default function ProductForm({
                         canCreate={can("categories.create")}
                         onCreated={(option) => onOptionCreated?.("categories", option)}
                         placeholder="Select category"
+                        disabled={isStockLocked}
                     />
                 </Field>
                 <Field label="Brand" error={first("brand_id")}>
@@ -343,9 +345,10 @@ export default function ProductForm({
                         type="number"
                         step="0.01"
                         min="0"
-                        className={inputClass}
+                        className={`${inputClass} ${isStockLocked ? "cursor-not-allowed bg-slate-50" : ""}`}
                         value={form.cost_price}
                         onChange={set("cost_price")}
+                        readOnly={isStockLocked}
                     />
                 </Field>
             </div>

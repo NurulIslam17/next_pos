@@ -74,6 +74,8 @@ class ProductService
         unset($data['images'], $data['removed_image_ids']);
 
         return DB::transaction(function () use ($id, $data, $images, $removedIds, $shopCode): Product {
+            $this->guardLockedFields($this->products->findOrFail($id), $data);
+
             $product = $this->products->update($id, $data);
             $remaining = $product->images()->whereKeyNot($removedIds)->count();
 
@@ -85,6 +87,37 @@ class ProductService
 
             return $product->load('images');
         });
+    }
+
+    /**
+     * Once a product holds stock its code, category and cost price are fixed: changing them would
+     * misstate the value of units already on the shelf. Empty the stock first to change them.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function guardLockedFields(Product $product, array $data): void
+    {
+        if ((int) $product->stock === 0) {
+            return;
+        }
+
+        $changed = [];
+
+        if (array_key_exists('sku', $data) && (string) $data['sku'] !== (string) $product->sku) {
+            $changed['sku'] = 'SKU / Code cannot be changed while the product has stock.';
+        }
+
+        if (array_key_exists('category_id', $data) && (int) $data['category_id'] !== (int) $product->category_id) {
+            $changed['category_id'] = 'Category cannot be changed while the product has stock.';
+        }
+
+        if (array_key_exists('cost_price', $data) && round((float) $data['cost_price'], 2) !== round((float) $product->cost_price, 2)) {
+            $changed['cost_price'] = 'Cost price cannot be changed while the product has stock.';
+        }
+
+        if ($changed !== []) {
+            throw ValidationException::withMessages($changed);
+        }
     }
 
     public function delete(int $id): bool

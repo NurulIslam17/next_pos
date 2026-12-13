@@ -92,7 +92,6 @@ export default function DailyRegistrarReport() {
         { label: 'Expenses', value: money(summary.expense_total), isPositive: false },
         { label: 'Sales Returns', value: money(summary.return_total), isPositive: false },
         { label: 'Sales', value: money(summary.sales_total), isPositive: true },
-        { label: 'Net', value: money(summary.net_amount), isPositive: Number(summary.net_amount) > 0 },
     ] : [];
 
     return (
@@ -129,7 +128,7 @@ export default function DailyRegistrarReport() {
             <ErrorBanner message={error} />
 
             {summaryCards.length > 0 && (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {summaryCards.map(({ label, value, isPositive }) => (
                         <div key={label} className={`rounded-xl p-4 ring-1 ${isPositive ? 'bg-emerald-50 ring-emerald-200' : 'bg-red-50 ring-red-200'}`}>
                             <div className={`text-xs ${isPositive ? 'text-emerald-600' : 'text-red-600'}`}>{label}</div>

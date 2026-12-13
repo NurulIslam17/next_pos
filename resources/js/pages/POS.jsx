@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
     FiAlertTriangle,
+    FiArrowLeft,
     FiDelete,
     FiLogOut,
     FiPlus,
@@ -147,7 +148,7 @@ function ProductCard({ product, onAdd }) {
     );
 }
 
-export default function POS() {
+export default function POS({ showHeader = true, onExit = null, onSaved = null } = {}) {
     const { user, can } = useAuth();
     const isManager = user?.role === "manager";
     const barcodeRef = useRef(null);
@@ -452,6 +453,7 @@ export default function POS() {
         })
             .then((r) => setField("sale_no", r.data.sale_no))
             .catch(() => {});
+        onSaved?.(response.data);
     };
 
     const currentShop = shops.find(
@@ -462,51 +464,64 @@ export default function POS() {
 
     return (
         <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
-            <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-                <div className="flex items-center gap-3">
-                    <img
-                        src={logo}
-                        alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম"
-                        className="h-9 w-9 object-contain"
-                    />
-                    <div>
-                        <div className="text-lg font-bold leading-tight text-slate-900">
-                            প্রান্তিক
-                        </div>
-                        <div className="text-xs text-slate-500">
-                            Point of Sale
-                        </div>
-                    </div>
-                </div>
-                <div className="flex items-center gap-4">
-                    <div className="text-right">
-                        <div className="text-sm font-semibold text-slate-900">
-                            {shopLabel}
-                        </div>
-                        <div className="text-xs text-slate-500">
-                            {user?.name}
+            {showHeader && (
+                <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+                    <div className="flex items-center gap-3">
+                        <img
+                            src={logo}
+                            alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের মনোগ্রাম"
+                            className="h-9 w-9 object-contain"
+                        />
+                        <div>
+                            <div className="text-lg font-bold leading-tight text-slate-900">
+                                প্রান্তিক
+                            </div>
+                            <div className="text-xs text-slate-500">
+                                Point of Sale
+                            </div>
                         </div>
                     </div>
-                    <button
-                        type="button"
-                        onClick={() => setShowExitConfirm(true)}
-                        className="inline-flex items-center gap-2 rounded-md border text-amber-50 bg-red-500 px-3 py-2 text-sm font-medium hover:bg-red-400"
-                    >
-                        <FiLogOut className="h-4 w-4 text-amber-50" /> Exit
-                    </button>
-                </div>
-            </header>
+                    <div className="flex items-center gap-4">
+                        <div className="text-right">
+                            <div className="text-sm font-semibold text-slate-900">
+                                {shopLabel}
+                            </div>
+                            <div className="text-xs text-slate-500">
+                                {user?.name}
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowExitConfirm(true)}
+                            className="inline-flex items-center gap-2 rounded-md border text-amber-50 bg-red-500 px-3 py-2 text-sm font-medium hover:bg-red-400"
+                        >
+                            <FiLogOut className="h-4 w-4 text-amber-50" /> Exit
+                        </button>
+                    </div>
+                </header>
+            )}
             <div className="min-h-0 flex-1 p-4">
                 <div className="grid h-full gap-4 xl:grid-cols-5">
                     <section className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 xl:col-span-2">
                         <div className="mb-4 flex shrink-0 items-center justify-between">
-                            <div>
-                                <h1 className="text-xl font-bold text-slate-900">
-                                    POS
-                                </h1>
-                                <p className="text-sm text-slate-500">
-                                    Scan barcode or pick products to sell.
-                                </p>
+                            <div className="flex items-center gap-3">
+                                {!showHeader && onExit && (
+                                    <button
+                                        type="button"
+                                        onClick={onExit}
+                                        className="inline-flex h-9 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                                    >
+                                        <FiArrowLeft className="h-4 w-4" /> Back
+                                    </button>
+                                )}
+                                <div>
+                                    <h1 className="text-xl font-bold text-slate-900">
+                                        POS
+                                    </h1>
+                                    <p className="text-sm text-slate-500">
+                                        Scan barcode or pick products to sell.
+                                    </p>
+                                </div>
                             </div>
                             <div className="rounded-lg bg-emerald-50 px-3 py-2 text-right">
                                 <div className="text-xs text-emerald-700">
