@@ -1,34 +1,108 @@
-import JsBarcode from 'jsbarcode';
-import { useEffect, useRef } from 'react';
+import JsBarcode from "jsbarcode";
+import { useEffect, useRef } from "react";
 
-export const BARCODE_FORMAT = 'CODE128';
+export const BARCODE_FORMAT = "CODE128";
 
-export default function BarcodeLabel({ product, showName, showPrice }) {
+const DEFAULT_BARCODE = { width: 2, height: 50, fontSize: 22, textMargin: 3 };
+const PX_PER_MM = 3.7795;
+
+/**
+ * `fit` is set for small label stock where each label is a whole page: it fixes the label to the
+ * page height and shrinks the barcode and text so nothing spills onto a second page.
+ * `fit = { widthMm, heightMm, barcode: { width, height, fontSize, fillHeight } }`
+ * With `fillHeight` (tall, narrow labels) the bars are stretched so the barcode fills the label height
+ * instead of leaving blank space above and below it.
+ */
+export default function BarcodeLabel({
+    product,
+    showName,
+    showPrice,
+    fit = null,
+}) {
     const svgRef = useRef(null);
+    const barcode = { ...DEFAULT_BARCODE, ...(fit?.barcode ?? {}) };
 
     useEffect(() => {
-        if (!svgRef.current) return;
-        try {
-            JsBarcode(svgRef.current, product.sku, {
+        const svg = svgRef.current;
+        if (!svg) return;
+
+        const draw = (options) =>
+            JsBarcode(svg, product.sku, {
                 format: BARCODE_FORMAT,
-                width: 2,
-                height: 50,
-                fontSize: 14,
-                fontOptions: 'bold',
-                textMargin: 2,
+                width: barcode.width,
+                height: barcode.height,
+                fontSize: barcode.fontSize,
+                fontOptions: "bold",
+                textMargin: barcode.textMargin,
                 margin: 0,
                 displayValue: true,
+                ...options,
             });
+
+        try {
+            draw({});
+
+            if (fit?.barcode?.fillHeight) {
+                // The drawing is shrunk to the label width, so size the bars for that scale: stretch them to
+                // use the label height and keep the code text readable after shrinking.
+                const naturalWidth = parseFloat(svg.getAttribute("width")) || 1;
+                const scale = Math.min(
+                    1,
+                    (fit.widthMm * PX_PER_MM - 8) / naturalWidth,
+                );
+                const reserved = 6 + (showName ? 12 : 0) + (showPrice ? 11 : 0);
+                const fontSize = Math.min(
+                    10 / scale,
+                    naturalWidth / (product.sku.length * 0.65),
+                );
+                const barHeight = Math.max(
+                    (fit.heightMm * PX_PER_MM - reserved - 2) / scale -
+                        fontSize -
+                        barcode.textMargin,
+                    20,
+                );
+
+                draw({
+                    height: Math.floor(barHeight),
+                    fontSize: Math.floor(fontSize),
+                });
+            }
         } catch {
             // Unencodable value: leave the SVG empty rather than crash the page.
         }
-    }, [product.sku]);
+    }, [
+        product.sku,
+        showName,
+        showPrice,
+        fit?.widthMm,
+        fit?.heightMm,
+        fit?.barcode?.fillHeight,
+        barcode.width,
+        barcode.height,
+        barcode.fontSize,
+        barcode.textMargin,
+    ]);
 
     return (
-        <div className="barcode-label flex flex-col items-center justify-center overflow-hidden border border-dashed border-slate-400 bg-white px-2 py-2 text-center text-black">
-            {showName && <div className="mb-1 line-clamp-2 w-full break-words text-[13px] font-bold leading-tight text-black">{product.name}</div>}
-            <svg ref={svgRef} className="max-w-full" />
-            {showPrice && <div className="mt-1 text-[15px] font-extrabold leading-tight text-black">{Number(product.price ?? 0).toFixed(2)} Tk</div>}
+        <div
+            className={`barcode-label flex flex-col items-center justify-center overflow-hidden border border-dashed border-slate-400 bg-white text-center text-black ${fit ? "barcode-label--fit px-1 py-0.5" : "px-2 py-2"}`}
+            style={fit ? { height: `${fit.heightMm}mm` } : undefined}
+        >
+            {showName && (
+                <div
+                    className={`w-full break-words font-bold leading-tight text-black ${fit ? "line-clamp-1 text-[9px]" : "mb-0.5 line-clamp-2 text-[13px]"}`}
+                >
+                    {product.name}
+                </div>
+            )}
+            <svg ref={svgRef} className="h-auto max-w-full" />
+            {showPrice && (
+                <div
+                    className={`font-bold leading-tight text-black ${fit ? "text-[8px]" : "mt-1 text-[11px]"}`}
+                >
+                    {Number(product.price ?? 0).toFixed(2)} Tk
+                </div>
+            )}
         </div>
     );
 }

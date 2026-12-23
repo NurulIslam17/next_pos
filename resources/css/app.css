@@ -28,21 +28,43 @@
         visibility: visible;
     }
 
+    /*
+     * `visibility: hidden` keeps the hidden screen UI in the layout, which pushes the labels onto
+     * extra blank pages. Remove it from the flow instead and print the labels in normal flow.
+     */
+    .no-print,
+    .app-shell > aside,
+    .app-shell header {
+        display: none !important;
+    }
+
     #print-area {
-        position: absolute;
-        inset: 0 auto auto 0;
+        position: static;
         width: 100%;
         gap: 2mm;
     }
 
+    html,
+    body,
     .app-shell,
+    .app-shell > div,
     .app-main {
         display: block;
         height: auto;
+        min-height: 0;
         overflow: visible;
+    }
+
+    .app-main {
+        padding: 0;
     }
 
     .barcode-label {
         break-inside: avoid;
+    }
+
+    /* Label stock: one label per page, with no blank page after the last one. */
+    .barcode-label--fit + .barcode-label--fit {
+        break-before: page;
     }
 }
