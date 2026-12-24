@@ -90,6 +90,8 @@ const PAPER_GROUPS = [
     },
 ];
 
+const BARCODE_WIDTHS = [100, 90, 80, 70, 60, 50];
+
 const CUSTOM_PAPER = "custom";
 const DEFAULT_PAPER = "dk29x90";
 
@@ -113,7 +115,7 @@ const labelScale = (paper) => {
 };
 
 /** Draws every label onto one canvas and returns it as a PNG data URL. */
-function renderSheetPng(labels, { showName, showPrice, paper }) {
+function renderSheetPng(labels, { showName, showPrice, paper, barcodeWidth }) {
     const { width, height } = LABEL;
     const scale = labelScale(paper);
     const columns = paper.columns;
@@ -160,7 +162,8 @@ function renderSheetPng(labels, { showName, showPrice, paper }) {
             });
             const ratio = Math.min(
                 1,
-                (width * scale - 24 * scale) / barcode.width,
+                ((width * scale - 24 * scale) * (barcodeWidth / 100)) /
+                    barcode.width,
             );
             context.drawImage(
                 barcode,
@@ -194,6 +197,7 @@ export default function Barcodes() {
     const [selected, setSelected] = useState([]); // [{ product, copies }]
     const [showName, setShowName] = useState(true);
     const [showPrice, setShowPrice] = useState(true);
+    const [barcodeWidth, setBarcodeWidth] = useState(100); // % of the label width
     const [paperSize, setPaperSize] = useState(DEFAULT_PAPER);
     const [customPaper, setCustomPaper] = useState({
         width: 210,
@@ -301,7 +305,12 @@ export default function Barcodes() {
 
     const download = () => {
         const link = document.createElement("a");
-        link.href = renderSheetPng(generated, { showName, showPrice, paper });
+        link.href = renderSheetPng(generated, {
+            showName,
+            showPrice,
+            paper,
+            barcodeWidth,
+        });
         link.download = `barcodes-${new Date().toISOString().slice(0, 10)}.png`;
         link.click();
     };
@@ -444,6 +453,30 @@ export default function Barcodes() {
                         />{" "}
                         Show price
                     </label>
+                    <div>
+                        <label
+                            htmlFor="barcode-width"
+                            className="block text-sm font-medium text-slate-700"
+                        >
+                            Barcode width
+                        </label>
+                        <select
+                            id="barcode-width"
+                            value={barcodeWidth}
+                            onChange={(event) =>
+                                setBarcodeWidth(Number(event.target.value))
+                            }
+                            className={inputClass}
+                        >
+                            {BARCODE_WIDTHS.map((percent) => (
+                                <option key={percent} value={percent}>
+                                    {percent === 100
+                                        ? "Full label width"
+                                        : `${percent}% of label width`}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
                     <div className="space-y-2 border-t border-slate-100 pt-4">
                         <label
@@ -583,6 +616,7 @@ export default function Barcodes() {
                                 showName={showName}
                                 showPrice={showPrice}
                                 fit={labelFit}
+                                widthPercent={barcodeWidth}
                             />
                         ))}
                     </div>
