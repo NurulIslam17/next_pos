@@ -12,12 +12,14 @@ const PX_PER_MM = 3.7795;
  * `fit = { widthMm, heightMm, barcode: { width, height, fontSize, fillHeight } }`
  * With `fillHeight` (tall, narrow labels) the bars are stretched so the barcode fills the label height
  * instead of leaving blank space above and below it.
+ * `widthPercent` (below 100) makes the barcode narrower than the label.
  */
 export default function BarcodeLabel({
     product,
     showName,
     showPrice,
     fit = null,
+    widthPercent = 100,
 }) {
     const svgRef = useRef(null);
     const barcode = { ...DEFAULT_BARCODE, ...(fit?.barcode ?? {}) };
@@ -46,10 +48,12 @@ export default function BarcodeLabel({
                 // The drawing is shrunk to the label width, so size the bars for that scale: stretch them to
                 // use the label height and keep the code text readable after shrinking.
                 const naturalWidth = parseFloat(svg.getAttribute("width")) || 1;
-                const scale = Math.min(
-                    1,
-                    (fit.widthMm * PX_PER_MM - 8) / naturalWidth,
-                );
+                const availableWidth =
+                    ((fit.widthMm * PX_PER_MM - 8) * widthPercent) / 100;
+                const scale =
+                    widthPercent < 100
+                        ? availableWidth / naturalWidth
+                        : Math.min(1, availableWidth / naturalWidth);
                 const reserved = 6 + (showName ? 12 : 0) + (showPrice ? 11 : 0);
                 const fontSize = Math.min(
                     10 / scale,
@@ -77,6 +81,7 @@ export default function BarcodeLabel({
         fit?.widthMm,
         fit?.heightMm,
         fit?.barcode?.fillHeight,
+        widthPercent,
         barcode.width,
         barcode.height,
         barcode.fontSize,
@@ -95,7 +100,15 @@ export default function BarcodeLabel({
                     {product.name}
                 </div>
             )}
-            <svg ref={svgRef} className="h-auto max-w-full" />
+            <svg
+                ref={svgRef}
+                className="h-auto"
+                style={
+                    widthPercent < 100
+                        ? { width: `${widthPercent}%` }
+                        : { maxWidth: "100%" }
+                }
+            />
             {showPrice && (
                 <div
                     className={`font-bold leading-tight text-black ${fit ? "text-[8px]" : "mt-1 text-[11px]"}`}
